@@ -1,0 +1,9 @@
+Write a Python function `evaluate(expr: str, variables: dict[str, float] | None = None) -> float` that evaluates an arithmetic expression. Do not use eval, exec, compile or the ast module.
+- Operators: + - * / % and ^ (power). Parentheses. Unary + and -.
+- Precedence from low to high: + -, then * / %, then unary + -, then ^. So -2^2 is -4 and 2^-1 is 0.5. ^ is right-associative, the other binary operators are left-associative.
+- % behaves like Python's %.
+- Numbers: 12, 3.5, .5, 1e3, 2.5E-3. Identifiers: letters, digits and underscore, not starting with a digit.
+- Functions: sqrt(x), abs(x), and min and max with 1 or more comma-separated arguments. An identifier followed by ( is a function call, otherwise a variable.
+- Whitespace is ignored between tokens.
+- Syntax errors, unknown variables or functions, and a wrong number of arguments raise ValueError. Division or modulo by zero raises ZeroDivisionError.
+Use only the standard library.

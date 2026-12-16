@@ -1,0 +1,19 @@
+{
+  "ista": {
+    "about": "ISTA-DASLab GSQ-RCO IQ3_XXS, 3-bit (huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)",
+    "gguf": "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "ngram": "models/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file",
+    "args": ["-ot", "per_layer_token_embd=CPU"]
+  },
+  "fable": {
+    "about": "Fable-5 Coding Distilled IQ4_XS, 4-bit community tune (huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF)",
+    "gguf": "models/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-IQ4_XS.gguf",
+    "ngram": "models/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file",
+    "args": ["-ot", "per_layer_token_embd=CPU"]
+  },
+  "stock": {
+    "about": "Stock Q4_K_M, 4-bit, with its own n-gram table inside (huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF)",
+    "gguf": "models/Qwen4-35B-A3B-Q4_K_M.gguf",
+    "args": ["-ot", "per_layer_token_embd=CPU"]
+  }
+}

@@ -1,0 +1,8 @@
+Write a Python function `apply_patch(original: str, patch: str) -> str` that applies a single-file unified diff.
+- The patch may start with `---` and `+++` header lines, which are ignored. Then come one or more hunks with headers `@@ -a,b +c,d @@` (`,b` and `,d` are optional and default to 1; text after the second @@ is ignored).
+- Hunk body lines start with ' ' (context), '-' (delete) or '+' (add). A completely empty line in a hunk body counts as an empty context line.
+- Apply hunks at exactly the positions given by the old line numbers (1-based), with no fuzz. When b is 0, the new lines go AFTER old line a (a = 0 means at the top).
+- Raise ValueError if context or deleted lines do not match the original, if hunk line counts do not match the header, if hunks overlap or are out of order, or if a hunk reaches past the end of the file.
+- Lines are separated by \n. The marker line `\ No newline at end of file` after a hunk line means that line has no trailing newline in its file. The result must have or lack the final newline accordingly. If the patch does not touch the last line, keep the original's final newline state.
+- A patch with no hunks returns the original unchanged.
+Use only the standard library.

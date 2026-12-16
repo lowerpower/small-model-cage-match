@@ -1,0 +1,482 @@
+[
+ {
+  "model": "fable",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6998,
+  "seconds": 42.6,
+  "error": "timed out after 90 seconds"
+ },
+ {
+  "model": "fable",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11002,
+  "seconds": 65.9,
+  "error": ""
+ },
+ {
+  "model": "fable",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2912,
+  "seconds": 17.1,
+  "error": ""
+ },
+ {
+  "model": "fable",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2452,
+  "seconds": 14.3,
+  "error": ""
+ },
+ {
+  "model": "fable",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2564,
+  "seconds": 13.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 85, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                 ^^^^^^^^^^\n  File \"/w/t.py\", line 15, in add\n    i = bisect_right(ivs, (start,), key=lambda t: t[1])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'tuple' and 'int'"
+ },
+ {
+  "model": "fable",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3642,
+  "seconds": 22.3,
+  "error": ""
+ },
+ {
+  "model": "fable",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 762,
+  "seconds": 4.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 72, in <module>\n    assert P('\"\"')==[[\"\"]] and P('\"\",\"\"\\n')==[[\"\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fable",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14028,
+  "seconds": 85.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 75, in <module>\n    assert P(\"a\\n\\nb\")==[[\"a\"],[\"\"],[\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fable",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7238,
+  "seconds": 42.5,
+  "error": "/t.py\", line 96, in <module>\n    assert S(\"1.10.0\",\">=1.9.0 <2.0.0\") and not S(\"2.0.0\",\">=1.9.0 <2.0.0\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 87, in satisfies\n    if tokens and _satisfies_set(version, tokens):\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 72, in _satisfies_set\n    comparators.append((op, _parse_version(match.group('version'))))\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 10, in _parse_version\n    raise ValueError(f'invalid version: {text!r}')\nValueError: invalid version: '=1.9.0'"
+ },
+ {
+  "model": "fable",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5264,
+  "seconds": 31.5,
+  "error": ""
+ },
+ {
+  "model": "fable",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6131,
+  "seconds": 40.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 91, in <module>\n    assert B({\"app\":[\"lib\",\"util\"],\"lib\":[\"core\"],\"util\":[\"core\",\"core\"]})==[[\"core\"],[\"lib\",\"util\"],[\"app\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 66, in build_waves\n    indegree: dict[str, int] = {n: len(graph[n]) for n in nodes}\n                                       ~~~~~^^^\nKeyError: 'core'"
+ },
+ {
+  "model": "fable",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4060,
+  "seconds": 25.2,
+  "error": ""
+ },
+ {
+  "model": "fable",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2091,
+  "seconds": 11.6,
+  "error": " 55, in parse_expr\n    value = parse_term()\n            ^^^^^^^^^^^^\n  File \"/w/t.py\", line 67, in parse_term\n    value = parse_unary()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 88, in parse_unary\n    return parse_power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 91, in parse_power\n    base = parse_primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 137, in parse_primary\n    expect(')')\n  File \"/w/t.py\", line 49, in expect\n    kind, value = tokens[pos]\n                         ^^^\nUnboundLocalError: cannot access local variable 'pos' where it is not associated with a value"
+ },
+ {
+  "model": "fable",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9124,
+  "seconds": 54.2,
+  "error": "(\"2^3^2\"),512)\n                         ^^^^^^^^^^^^\n  File \"/w/t.py\", line 147, in evaluate\n    result = additive()\n             ^^^^^^^^^^\n  File \"/w/t.py\", line 78, in additive\n    value = multiplicative()\n            ^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 86, in multiplicative\n    value = unary()\n            ^^^^^^^\n  File \"/w/t.py\", line 117, in unary\n    return power()\n           ^^^^^^^\n  File \"/w/t.py\", line 103, in power\n    base = primary()\n           ^^^^^^^^^\n  File \"/w/t.py\", line 144, in primary\n    raise ValueError(f'unexpected token {value!r}')\nValueError: unexpected token '('"
+ },
+ {
+  "model": "fable",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16521,
+  "seconds": 108.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 97, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 65, in apply_patch\n    for start, count, _, body, no_nl in _parse_hunks(patch):\n                                        ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 55, in _parse_hunks\n    raise ValueError('hunk line counts do not match header')\nValueError: hunk line counts do not match header"
+ },
+ {
+  "model": "fable",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12840,
+  "seconds": 82.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 102, in <module>\n    assert A(\"a\\nb\",\"@@ -1,2 +1,2 @@\\n a\\n-b\\n\\\\ No newline at end of file\\n+c\\n\")==\"a\\nc\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fable",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4790,
+  "seconds": 30.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 50, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fable",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2523,
+  "seconds": 16.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 50, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fable",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1280,
+  "seconds": 7.2,
+  "error": "t: /w/t.c:81: main: Assertion `ring_read(&r,t,3)==3&&!memcmp(t,\"abc\",3)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "fable",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6161,
+  "seconds": 36.9,
+  "error": ""
+ },
+ {
+  "model": "fable",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1228,
+  "seconds": 6.1,
+  "error": "t: /w/t.c:92: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "fable",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 35475,
+  "seconds": 199.6,
+  "error": "t: /w/t.c:65: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "fable",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5414,
+  "seconds": 35.2,
+  "error": "t: /w/t.c:119: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "fable",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14723,
+  "seconds": 95.4,
+  "error": "t: /w/t.c:139: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10927,
+  "seconds": 67.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 145, in <module>\n    assert next_run(\"0 0 * * *\", D(2026,1,1,0,0)) == D(2026,1,2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16008,
+  "seconds": 98.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 138, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5054,
+  "seconds": 30.8,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3864,
+  "seconds": 22.7,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9308,
+  "seconds": 56.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 118, in <module>\n    assert iv==sorted(iv) and all(x<y for x,y in iv) and all(iv[i][1]<iv[i+1][0] for i in range(len(iv)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9478,
+  "seconds": 59.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6220,
+  "seconds": 38.9,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5364,
+  "seconds": 33.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13629,
+  "seconds": 81.8,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8827,
+  "seconds": 51.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 114, in <module>\n    assert S(\"1.2.9\",\"~1.2.3\") and not S(\"1.3.0\",\"~1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7022,
+  "seconds": 43.9,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6188,
+  "seconds": 38.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11271,
+  "seconds": 70.9,
+  "error": "y\", line 96, in parse_term\n    value = self.parse_unary()\n            ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 118, in parse_unary\n    return self.parse_power()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 121, in parse_power\n    base = self.parse_primary()\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 137, in parse_primary\n    return self.call(str(value))\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 180, in call\n    return float((min if name == 'min' else max)(*args))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'float' object is not iterable"
+ },
+ {
+  "model": "ista",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8493,
+  "seconds": 51.4,
+  "error": "  File \"/w/t.py\", line 113, in parse\n    value = self._additive()\n            ^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 120, in _additive\n    value = self._multiplicative()\n            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 130, in _multiplicative\n    value = self._unary()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 152, in _unary\n    return self._power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 155, in _power\n    base = self._atom()\n           ^^^^^^^^^^^^\n  File \"/w/t.py\", line 172, in _atom\n    raise ValueError(f'unexpected token {value!r}')\nValueError: unexpected token '('"
+ },
+ {
+  "model": "ista",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 22965,
+  "seconds": 151.4,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 40156,
+  "seconds": 259.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 123, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3062,
+  "seconds": 20.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 61, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3191,
+  "seconds": 21.6,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2840,
+  "seconds": 16.1,
+  "error": "t: /w/t.c:89: main: Assertion `ring_read(&r,t,3)==3&&!memcmp(t,\"abc\",3)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5153,
+  "seconds": 32.6,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15289,
+  "seconds": 97.3,
+  "error": "t: /w/t.c:130: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 43643,
+  "seconds": 281.9,
+  "error": "t: /w/t.c:111: main: Assertion `cobs_decode((const uint8_t*)\"\",0,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x03\\x11\",2,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x02\\0\",2,d,9)==-1&&cobs_decode((const uint8_t*)\"\\0\",1,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x03\\x11\\x22\",3,d,1)==-1&&cobs_decode((const uint8_t*)\"\\x01\",1,d,0)==0' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18304,
+  "seconds": 119.1,
+  "error": "t: /w/t.c:207: main: Assertion `hdlc_encode((const uint8_t*)\"123456789\",9,o,12)==0&&hdlc_encode((const uint8_t*)\"123456789\",9,o,13)==13' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 23312,
+  "seconds": 151.1,
+  "error": "t: /w/t.c:199: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ }
+]

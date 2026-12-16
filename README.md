@@ -1,0 +1,115 @@
+# Small model cage match
+
+People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
+
+All three contenders are builds of Qwen4-35B-A3B.
+
+| | ISTA, 3-bit | Stock, 4-bit | Fable, 4-bit |
+|---|---|---|---|
+| **Solved** | **17 of 24** | **18 of 24** | **7 of 24** |
+| Python | 14 of 18 | 16 of 18 | 6 of 18 |
+| C | 3 of 6 | 2 of 6 | 1 of 6 |
+| VRAM with 64K context | 14.6 GB | 21.2 GB | 19.2 GB |
+| Tokens per second | 116 | 124 | 124 |
+| Minutes per solved problem | 3.6 | 2.9 | 3.7 |
+
+- **ISTA** is [ISTA-DASLab's GSQ-RCO IQ3_XXS](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF).
+- **Stock** is the [Q4_K_M from lmstudio-community](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF).
+- **Fable** is a [community coding tune](https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF) at IQ4_XS.
+
+ISTA and stock are one problem apart, which on a test this small is a draw. ISTA got there on about 6 GB less VRAM. Stock and Fable are both 4-bit, so Fable's low score is probably down to the tune, not the bits.
+
+## Check the scores (no GPU)
+
+You need Python 3.9 or newer and Docker. This regrades the saved answers and takes a minute or two.
+
+```bash
+git clone https://github.com/lowerpower/small-model-cage-match
+cd small-model-cage-match
+./cagematch.py selftest     # every reference solution must pass
+./cagematch.py grade        # regrade all 72 answers and print the scoreboard
+```
+
+## Run the match yourself
+
+You need an NVIDIA card with 24 GB (16 GB should do for ISTA), about 32 GB of RAM, and Docker for the grading.
+
+**1. Build llama.cpp.** The match used commit `08c00f2be` (15 December 2026). Qwen4 needs a build from December 2026 or later.
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp
+git checkout 08c00f2be
+cmake -B build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j --target llama-server
+export LLAMA_SERVER=$PWD/build/bin/llama-server
+```
+
+**2. Download a model.** The script checks each file against the SHA-256 of the one I used.
+
+```bash
+./download.sh ista      # or fable, or stock
+```
+
+| Model | Download | Time for 24 runs on a 3090 |
+|---|---|---|
+| `ista` | 27 GB | 61 minutes |
+| `fable` | 31 GB | 26 minutes |
+| `stock` | 36 GB | 53 minutes |
+
+`ista` and `fable` share an 11.5 GB n-gram table, so the second of the two is a smaller download.
+
+**3. Run it and grade it.** Answers are saved one by one. If you stop it, the same command picks up where it left off.
+
+```bash
+./cagematch.py run ista
+./cagematch.py grade --set mine
+```
+
+**What to expect.** Try 1 uses seed 1, try 2 uses seed 2. When I reran two ISTA problems on the same card with the same llama.cpp build, the answers came back word for word the same, reasoning included. A different GPU, driver or build will probably give different answers, because the models run at temperature 1.0, the setting they are made for. A few points either way is normal.
+
+## Test another model
+
+Any OpenAI-compatible server works (llama.cpp, LM Studio, vLLM and so on). Start yours, then:
+
+```bash
+./cagematch.py run my-model --url http://127.0.0.1:1234/v1 --api-model "name-your-server-uses"
+./cagematch.py grade --set mine
+```
+
+Give it at least 64K of context. To have the script start llama.cpp for you instead, add the model to `models.json`.
+
+Useful options: `--task csv_parse` runs one problem, `--tries 5` adds seeds 3 to 5 for a steadier score, and `--set NAME` keeps experiments apart.
+
+## How it works
+
+- **The problems** are in `tasks/`, one folder each, with the prompt, the test and a reference solution. Nine are in Python: a cron scheduler, an expiring cache, an interval set, a CSV parser, version ranges, a build planner, a calculator, a patch tool and a bug hunt. Three are in C: a ring buffer, a COBS codec and PPP framing.
+- **The model** sees only the prompt, once, with no tools and no second chance.
+- **A pass** means every check in that problem's test holds. There is no partial credit.
+- **Settings** are the same for every model: 64K context, q8_0 KV cache, temperature 1.0, top-p 0.95, top-k 20, default reasoning effort, up to 50,000 tokens per answer, seeds 1 and 2, MTP off.
+- **The grader** runs each answer in a container with no network, a read-only disk, no privileges, and limits on memory and time. C code is compiled with the address and undefined-behavior sanitizers.
+- **The benefit of the doubt** goes to the model. Its own demo lines are dropped before grading, and if a C answer leaves out a struct that the prompt already showed, the grader puts it back.
+
+Saved answers are in `answers/match/` (the 72 above) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
+
+## What this doesn't show
+
+- **It is a small test.** With 24 runs each, a gap of a few problems is noise. ISTA against Fable is a real gap. ISTA against stock is not.
+- **It doesn't test the claim that 3-bit matches full precision.** ISTA-DASLab compares against the BF16 model, which needs 69 GB and doesn't fit on this card. They also used the highest reasoning effort and the full-size n-gram table.
+- **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
+- **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
+- **The tests are public now,** so later models may have seen them in training. Trust results from older models more.
+
+## Two things worth a look
+
+**The comment that cost a point.** ISTA's second CSV parser works, but an example in its docstring contains `""hi"""`. Those three quotes end the docstring early, and the file won't run. Take the docstring out and the same code passes every check. It's in `answers/match/ista/csv_parse__2.json`.
+
+**MTP speculative decoding.** It is faster, about 140 to 170 tokens per second here, and it shouldn't change the answers. With it on, ISTA solved 11 instead of 17, while Fable solved 7 both ways. That could still be chance, so the match was run with it off. To try it, add `--mtp`:
+
+```bash
+./cagematch.py grade --set mtp-on               # regrade my MTP runs
+./cagematch.py run ista --mtp --set my-mtp      # do your own
+```
+
+## License
+
+MIT for the code, problems and tests. The saved answers are model output, and the models have their own licenses.

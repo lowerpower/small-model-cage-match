@@ -1,0 +1,13 @@
+S=satisfies
+assert S("1.2.3","1.2.3") and S("1.2.3","=1.2.3") and not S("1.2.4","1.2.3")
+assert S("1.9.0","^1.2.3") and not S("2.0.0","^1.2.3") and not S("1.2.2","^1.2.3")
+assert S("0.2.9","^0.2.3") and not S("0.3.0","^0.2.3") and S("0.0.3","^0.0.3") and not S("0.0.4","^0.0.3")
+assert S("1.2.9","~1.2.3") and not S("1.3.0","~1.2.3")
+assert S("1.10.0",">=1.9.0 <2.0.0") and not S("2.0.0",">=1.9.0 <2.0.0")
+assert S("3.1.0","^1.0.0 || ^3.0.0") and not S("2.1.0","^1.0.0 || ^3.0.0") and S("3.1.0","^1.0.0||^3.0.0")
+assert S("1.2.3-beta.2",">=1.2.3-beta.1") and not S("1.2.4-beta.2",">=1.2.3-beta.1")
+assert not S("1.3.0-alpha","^1.2.3") and S("1.2.3-beta.11",">1.2.3-beta.2")
+assert S("1.2.3",">1.2.3-rc.1") and S("1.2.3-alpha.beta",">1.2.3-alpha.1") and S("1.2.3-alpha.1",">1.2.3-alpha")
+assert not S("2.0.0-rc.1","^1.2.3-beta") and not S("2.0.0-rc.1","<2.0.0") and S("2.0.0-rc.1","<2.0.0-rc.2")
+assert S("1.2.3-beta.3","^1.2.3-beta.2") and S("1.5.0","^1.2.3-beta.2") and not S("1.5.0-beta.3","^1.2.3-beta.2")
+assert S("1.2.3-rc.1","<1.0.0 || >=1.2.3-beta <1.2.3") and not S("1.2.3-Beta",">1.2.3-alpha")

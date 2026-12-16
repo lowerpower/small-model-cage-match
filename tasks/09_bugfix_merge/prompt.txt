@@ -1,0 +1,46 @@
+This Python module has several bugs. Find and fix all of them. Keep every name and signature. Reply with the complete corrected module.
+
+Intended behavior:
+- `merge_sorted(streams, key)` lazily merges already sorted iterables into one sorted iterator. It is stable: equal keys come out in stream order. Items are never compared directly, only their keys. Streams may contain None.
+- `dedupe(items, window)` yields items, skipping an item if an equal one was YIELDED within the last `window` yielded items. window=0 never skips.
+- `batched(items, size, max_bytes, size_of)` groups items in order into lists with at most `size` items and a total size_of at most `max_bytes`. An item larger than max_bytes goes out alone in its own batch. Never yields empty lists.
+
+```python
+import heapq
+from collections import deque
+
+def merge_sorted(streams, key=lambda x: x):
+    heap = []
+    for s in streams:
+        it = iter(s)
+        first = next(it, None)
+        if first is not None:
+            heap.append((key(first), first, it))
+    heapq.heapify(heap)
+    while heap:
+        k, item, it = heapq.heappop(heap)
+        yield item
+        nxt = next(it, None)
+        if nxt is not None:
+            heapq.heappush(heap, (key(nxt), nxt, it))
+
+def dedupe(items, window):
+    recent = deque(maxlen=window)
+    for item in items:
+        recent.append(item)
+        if item in recent:
+            continue
+        yield item
+
+def batched(items, size, max_bytes, size_of=len):
+    batch = []
+    total = 0
+    for item in items:
+        n = size_of(item)
+        if len(batch) > size or total + n > max_bytes:
+            yield batch
+            batch = []
+        batch.append(item)
+        total += n
+    yield batch
+```

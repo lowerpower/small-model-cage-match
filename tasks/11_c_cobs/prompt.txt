@@ -1,0 +1,7 @@
+Write COBS (Consistent Overhead Byte Stuffing) in C99. Reply with one code block containing only these functions (no main). Include what you need.
+
+/* Encodes len bytes. No trailing 0x00 delimiter is written. Returns the encoded length, or 0 if dst_cap is too small. An empty input encodes to the single byte 0x01. Never writes past dst_cap. When the data ends exactly on a full 254-byte group (code 0xFF), do not add a final 0x01 byte. */
+size_t cobs_encode(const uint8_t *src, size_t len, uint8_t *dst, size_t dst_cap);
+
+/* Decodes len encoded bytes (without the 0x00 delimiter). Returns the decoded length, or -1 if the input is empty, contains a 0x00 byte, is truncated, or does not fit in dst_cap. Never reads past src+len or writes past dst_cap. */
+long cobs_decode(const uint8_t *src, size_t len, uint8_t *dst, size_t dst_cap);

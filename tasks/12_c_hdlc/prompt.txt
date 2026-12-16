@@ -1,0 +1,10 @@
+Write PPP HDLC-like framing (RFC 1662, async, 8-bit) in C99. Reply with one code block containing only this code (no main). Include what you need.
+
+/* Builds a frame: 0x7E, the escaped payload, the escaped 16-bit FCS, 0x7E. The FCS is the RFC 1662 FCS-16 over the unescaped payload (init 0xFFFF, reflected polynomial 0x8408, ones complement, low byte first). Escape 0x7E, 0x7D and every byte below 0x20 as 0x7D followed by byte^0x20. Returns the frame length, or 0 if out_cap is too small. */
+size_t hdlc_encode(const uint8_t *payload, size_t len, uint8_t *out, size_t out_cap);
+
+typedef struct { uint8_t *buf; size_t cap; size_t len; int escaped; int overflow; } hdlc_rx_t;
+void hdlc_rx_init(hdlc_rx_t *rx, uint8_t *buf, size_t cap);
+
+/* Feeds one received byte. Returns the payload length (without the FCS) when this byte completes a good frame; the payload is then at rx->buf until the next call. Returns 0 when nothing is complete. Returns -1 when this byte ends a bad frame: wrong FCS, fewer than 3 unescaped bytes, 0x7D directly before 0x7E, or more bytes than cap (payload plus FCS). Back-to-back flags (an empty frame) are silently ignored and return 0. One flag may end one frame and start the next. After any frame, good or bad, the receiver is ready for the next one. Received unescaped bytes below 0x20 are ignored. */
+long hdlc_rx_byte(hdlc_rx_t *rx, uint8_t b);

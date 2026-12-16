@@ -1,0 +1,14 @@
+[
+  {"id": "cron_next", "dir": "01_cron_next", "title": "Cron scheduler", "lang": "python", "defines": ["next_run"]},
+  {"id": "ttl_lru", "dir": "02_ttl_lru", "title": "Expiring cache", "lang": "python", "defines": ["TTLCache"]},
+  {"id": "interval_set", "dir": "03_interval_set", "title": "Interval set", "lang": "python", "defines": ["IntervalSet"]},
+  {"id": "csv_parse", "dir": "04_csv_parse", "title": "CSV parser", "lang": "python", "defines": ["parse_csv"]},
+  {"id": "semver", "dir": "05_semver", "title": "Version ranges", "lang": "python", "defines": ["satisfies"]},
+  {"id": "build_waves", "dir": "06_build_waves", "title": "Build planner", "lang": "python", "defines": ["build_waves", "CycleError"]},
+  {"id": "expr_eval", "dir": "07_expr_eval", "title": "Calculator", "lang": "python", "defines": ["evaluate"]},
+  {"id": "apply_patch", "dir": "08_apply_patch", "title": "Patch tool", "lang": "python", "defines": ["apply_patch"]},
+  {"id": "bugfix_merge", "dir": "09_bugfix_merge", "title": "Bug hunt", "lang": "python", "defines": ["merge_sorted", "dedupe", "batched"]},
+  {"id": "c_ring", "dir": "10_c_ring", "title": "Ring buffer", "lang": "c", "defines": ["ring_init", "ring_write", "ring_read", "ring_peek", "ring_find"], "given": {"type": "ring_t", "code": "typedef struct { uint8_t *buf; size_t cap; size_t head; size_t count; } ring_t;"}},
+  {"id": "c_cobs", "dir": "11_c_cobs", "title": "COBS codec", "lang": "c", "defines": ["cobs_encode", "cobs_decode"]},
+  {"id": "c_hdlc", "dir": "12_c_hdlc", "title": "PPP framing", "lang": "c", "defines": ["hdlc_encode", "hdlc_rx_init", "hdlc_rx_byte"], "given": {"type": "hdlc_rx_t", "code": "typedef struct { uint8_t *buf; size_t cap; size_t len; int escaped; int overflow; } hdlc_rx_t;"}}
+]

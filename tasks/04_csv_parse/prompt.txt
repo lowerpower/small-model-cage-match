@@ -1,0 +1,8 @@
+Write a Python function `parse_csv(text: str, delimiter: str = ",") -> list[list[str]]` WITHOUT importing the csv module.
+- Records end with \n, \r\n or \r. A final line ending does not create an extra record. Empty text returns [].
+- An empty line in the middle is a record with one empty field: [""].
+- A field that starts with a double quote is a quoted field: it can contain delimiters and line endings (kept exactly as they are), and "" inside it means one double quote.
+- A double quote inside an unquoted field raises ValueError.
+- After the closing quote, only a delimiter, a line ending or end of text is allowed; anything else raises ValueError. An unterminated quoted field raises ValueError.
+- Spaces are significant and kept.
+Use only the standard library.

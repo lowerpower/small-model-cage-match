@@ -1,0 +1,8 @@
+Write a Python function `next_run(expr: str, after: datetime) -> datetime` that returns the first minute strictly later than `after` that matches a 5-field cron expression (minute hour day-of-month month day-of-week). The result has second=0 and microsecond=0.
+Rules:
+- Each field supports `*`, single numbers, ranges `a-b`, lists `a,b,c`, and steps `*/n` and `a-b/n`. List items can themselves be ranges or steps.
+- Day-of-week is 0-7, where both 0 and 7 are Sunday.
+- If both day-of-month and day-of-week are restricted (the field is not exactly `*`), a day matches if EITHER matches. If only one is restricted, only that one counts.
+- Raise ValueError if the expression does not have 5 fields or a number is out of range.
+- Raise ValueError if no match exists within 5 years after `after`.
+Use only the standard library.

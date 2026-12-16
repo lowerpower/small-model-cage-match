@@ -1,0 +1,10 @@
+Write a byte ring buffer in C99. Reply with one code block containing only these definitions (no main, no prototypes header needed). Include what you need.
+
+typedef struct { uint8_t *buf; size_t cap; size_t head; size_t count; } ring_t;
+void ring_init(ring_t *r, uint8_t *storage, size_t cap);
+size_t ring_write(ring_t *r, const uint8_t *src, size_t n);  /* writes as much as fits, returns bytes written */
+size_t ring_read(ring_t *r, uint8_t *dst, size_t n);         /* removes up to n bytes; dst may be NULL to discard; returns bytes removed */
+size_t ring_peek(const ring_t *r, size_t offset, uint8_t *dst, size_t n); /* copies up to n bytes starting offset bytes after the read position, removes nothing, returns bytes copied */
+long ring_find(const ring_t *r, uint8_t value);              /* offset from the read position of the first matching byte, or -1 */
+
+The full cap bytes must be usable. `head` is the read position. Copy with memcpy in at most two chunks per call, not byte by byte. cap may be 0.

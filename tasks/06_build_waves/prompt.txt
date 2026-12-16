@@ -1,0 +1,7 @@
+Write a Python function `build_waves(deps: dict[str, list[str]], limit: int | None = None) -> list[list[str]]` that plans a parallel build. `deps[x]` lists the targets that must be built before x. Targets that appear only as dependencies are also targets.
+- Return a list of waves. Every target appears exactly once, and all of its dependencies are in EARLIER waves.
+- Build greedily: each wave takes ready targets in alphabetical order, at most `limit` of them when limit is given. Targets left over stay ready for the next wave and compete alphabetically with newly ready ones.
+- Duplicate entries in a dependency list are allowed and count once.
+- If there is a cycle, raise `CycleError` (define it as a subclass of ValueError) with an attribute `cycle`: a list of targets [t0, t1, ..., t0] that starts and ends with the same target, where each target depends directly on the next one. A self-dependency a -> a gives ["a", "a"].
+- limit below 1 raises ValueError (not CycleError).
+Use only the standard library.

@@ -1,0 +1,9 @@
+Write a Python class `TTLCache(capacity: int, ttl: float, clock)` where `clock` is a zero-argument callable returning the current time in seconds.
+- `get(key, default=None)` returns the value if present and not expired, and marks it most recently used. It does NOT extend the expiry.
+- `put(key, value, ttl=None)` inserts or replaces a value, marks it most recently used and sets its expiry to now + ttl (the per-call ttl if given, otherwise the cache ttl).
+- An entry is expired when now >= expiry.
+- When inserting a new key into a full cache, first drop all expired entries; only if it is still full, evict the least recently used entry.
+- `len(cache)` is the number of unexpired entries. `key in cache` is True only for unexpired entries and does not change recency.
+- `delete(key)` returns True if an unexpired entry was removed, otherwise False.
+- A capacity below 1 raises ValueError.
+Use only the standard library.

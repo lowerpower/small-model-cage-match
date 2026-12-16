@@ -1,0 +1,9 @@
+Write a Python class `IntervalSet` that stores a set of integers as sorted, disjoint, half-open intervals [start, end).
+- `add(start, end)` adds the interval; touching or overlapping intervals are merged.
+- `remove(start, end)` removes the interval, splitting stored intervals when needed.
+- `intervals()` returns a list of (start, end) tuples in ascending order.
+- `x in s` tests whether integer x is covered.
+- `total()` returns how many integers are covered.
+- `gaps(start, end)` returns the uncovered half-open intervals inside [start, end), ascending.
+- add and remove with start >= end do nothing.
+Use only the standard library.
