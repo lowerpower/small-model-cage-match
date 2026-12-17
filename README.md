@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the match:** [ISTA vs Fable](https://x.com/mycal_1/status/2133256626715107708) on X.
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/CnvOViOc99k), then ISTA vs stock on [YouTube](https://youtu.be/iI7XGmk5Gho).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
