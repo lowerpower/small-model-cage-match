@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/CnvOViOc99k), then ISTA vs stock on [YouTube](https://youtu.be/iI7XGmk5Gho).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
@@ -21,7 +21,7 @@ All three contenders are builds of Qwen4-35B-A3B.
 
 ISTA and stock are one problem apart, which on a test this small is a draw. ISTA got there on about 6 GB less VRAM. Stock and Fable are both 4-bit, so Fable's low score is probably down to the tune, not the bits.
 
-**Correction, 17 December 2026:** Fable's score is 8, not the 7 in the first version of this page and the videos. On one problem it wrote a draft, then corrected itself, and the grader tested the draft. No other score changed.
+**Correction, 17 December 2026:** Fable's score is 8, not the 7 in the first version of this page and in the X video. The YouTube videos show the right score. On one problem it wrote a draft, then corrected itself, and the grader tested the draft. No other score changed.
 
 ## Check the scores (no GPU)
 
