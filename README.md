@@ -8,18 +8,20 @@ All three contenders are builds of Qwen4-35B-A3B.
 
 | | ISTA, 3-bit | Stock, 4-bit | Fable, 4-bit |
 |---|---|---|---|
-| **Solved** | **17 of 24** | **18 of 24** | **7 of 24** |
-| Python | 14 of 18 | 16 of 18 | 6 of 18 |
+| **Solved** | **17 of 24** | **18 of 24** | **8 of 24** |
+| Python | 14 of 18 | 16 of 18 | 7 of 18 |
 | C | 3 of 6 | 2 of 6 | 1 of 6 |
 | VRAM with 64K context | 14.6 GB | 21.2 GB | 19.2 GB |
 | Tokens per second | 116 | 124 | 124 |
-| Minutes per solved problem | 3.6 | 2.9 | 3.7 |
+| Minutes per solved problem | 3.6 | 2.9 | 3.2 |
 
 - **ISTA** is [ISTA-DASLab's GSQ-RCO IQ3_XXS](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF).
 - **Stock** is the [Q4_K_M from lmstudio-community](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF).
 - **Fable** is a [community coding tune](https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF) at IQ4_XS.
 
 ISTA and stock are one problem apart, which on a test this small is a draw. ISTA got there on about 6 GB less VRAM. Stock and Fable are both 4-bit, so Fable's low score is probably down to the tune, not the bits.
+
+**Correction, 17 December 2026:** Fable's score is 8, not the 7 in the first version of this page and the videos. On one problem it wrote a draft, then corrected itself, and the grader tested the draft. No other score changed.
 
 ## Check the scores (no GPU)
 
@@ -89,7 +91,7 @@ Useful options: `--task csv_parse` runs one problem, `--tries 5` adds seeds 3 to
 - **A pass** means every check in that problem's test holds. There is no partial credit.
 - **Settings** are the same for every model: 64K context, q8_0 KV cache, temperature 1.0, top-p 0.95, top-k 20, default reasoning effort, up to 50,000 tokens per answer, seeds 1 and 2, MTP off.
 - **The grader** runs each answer in a container with no network, a read-only disk, no privileges, and limits on memory and time. C code is compiled with the address and undefined-behavior sanitizers.
-- **The benefit of the doubt** goes to the model. Its own demo lines are dropped before grading, and if a C answer leaves out a struct that the prompt already showed, the grader puts it back.
+- **The benefit of the doubt** goes to the model. Its own demo lines are dropped before grading, and if a C answer leaves out a struct that the prompt already showed, the grader puts it back. If a model corrects itself, its final version counts, and an answer written in pieces is put back together.
 
 Saved answers are in `answers/match/` (the 72 above) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
 

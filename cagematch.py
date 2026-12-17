@@ -9,7 +9,7 @@
 
 Standard library only. Grading needs Docker, because it runs code that a model wrote.
 """
-import argparse, ast, concurrent.futures, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, ast, builtins, concurrent.futures, dis, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMAGE = "cagematch-grader"
@@ -29,9 +29,42 @@ def task_file(task, name):
 
 # ---------------------------------------------------------------- getting the code out of an answer
 
+def join_pieces(code, blocks):
+    """Put a Python answer back together if its main block needs names that only its other blocks define.
+
+    Only blocks with functions, classes or imports count as pieces, not one-line illustrations."""
+    def names(src):
+        needs, makes, todo = set(), set(), [compile(src, "answer", "exec")]
+        while todo:
+            co = todo.pop()
+            for op in dis.get_instructions(co):
+                if op.opname in ("LOAD_GLOBAL", "LOAD_NAME"):
+                    needs.add(op.argval)
+                elif op.opname == "STORE_NAME" and co.co_name == "<module>":
+                    makes.add(op.argval)
+            todo += [x for x in co.co_consts if hasattr(x, "co_code")]
+        return needs - makes - set(dir(builtins)) - {"__name__", "__file__", "__doc__"}, makes
+    parsed = []
+    for b in blocks:
+        try:
+            if b != code and not any(isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Import, ast.ImportFrom)) for n in ast.parse(b).body):
+                continue
+            parsed.append((b, *names(b)))
+        except (SyntaxError, ValueError):
+            pass
+    missing = next((needs for b, needs, _ in parsed if b == code), set())
+    if not any(missing & makes for b, _, makes in parsed if b != code):
+        return code
+    whole = "\n\n".join([b for b, _, _ in parsed if b != code] + [code])
+    future = re.findall(r"^from __future__ import .*$", whole, re.M)
+    return "\n".join(future) + "\n" + re.sub(r"^from __future__ import .*$", "", whole, flags=re.M)
+
+
 def extract(answer, task):
     """The code block that defines what was asked for.
 
+    If several blocks do, the last one counts (models often correct themselves), ignoring short outlines. If that block
+    uses names that only other blocks define, the answer was written in pieces, so the pieces are joined.
     Python: only imports, definitions and assignments are kept, so a model's own demo or self-test lines can't fail it.
     C: if the answer leaves out a struct that the prompt already showed, it is put back.
     """
@@ -41,7 +74,10 @@ def extract(answer, task):
     else:
         wanted = [re.compile(r"\b" + n + r"\s*\([^;{]*\)\s*\{") for n in task["defines"]]
     complete = [b for b in blocks if all(w.search(b) for w in wanted)]
-    code = complete[0] if complete else max(blocks, key=len)
+    full = [b for b in complete if len(b) * 2 >= max(map(len, complete))]
+    code = full[-1] if full else max(blocks, key=len)
+    if task["lang"] == "python" and len(blocks) > 1:
+        code = join_pieces(code, blocks)
     if task["lang"] == "python":
         try:
             tree = ast.parse(code)
