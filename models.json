@@ -15,5 +15,16 @@
     "about": "Stock Q4_K_M, 4-bit, with its own n-gram table inside (huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF)",
     "gguf": "models/Qwen4-35B-A3B-Q4_K_M.gguf",
     "args": ["-ot", "per_layer_token_embd=CPU"]
+  },
+  "gptoss20": {
+    "about": "gpt-oss-20b MXFP4, OpenAI's own 4-bit format, default (medium) reasoning, OpenAI's sampling (huggingface.co/lmstudio-community/gpt-oss-20b-GGUF)",
+    "gguf": "models/gpt-oss-20b-MXFP4.gguf",
+    "sampling": {"top_p": 1.0, "top_k": 0}
+  },
+  "gptoss20high": {
+    "about": "gpt-oss-20b MXFP4, as gptoss20 but with high reasoning (huggingface.co/lmstudio-community/gpt-oss-20b-GGUF)",
+    "gguf": "models/gpt-oss-20b-MXFP4.gguf",
+    "sampling": {"top_p": 1.0, "top_k": 0},
+    "template": {"reasoning_effort": "high"}
   }
 }

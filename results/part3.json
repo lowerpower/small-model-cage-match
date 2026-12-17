@@ -1,0 +1,482 @@
+[
+ {
+  "model": "gptoss20",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5059,
+  "seconds": 31.9,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3893,
+  "seconds": 24.5,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3525,
+  "seconds": 22.1,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4217,
+  "seconds": 26.6,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2012,
+  "seconds": 12.5,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2869,
+  "seconds": 17.9,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5381,
+  "seconds": 34.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 76, in <module>\n    assert P('\"\"')==[[\"\"]] and P('\"\",\"\"\\n')==[[\"\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gptoss20",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10439,
+  "seconds": 68.5,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6757,
+  "seconds": 43.4,
+  "error": "t_ok(comps, ver_tuple):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 95, in set_ok\n    if not all((cmp_ok(c, ver) for c in comps)):\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 95, in <genexpr>\n    if not all((cmp_ok(c, ver) for c in comps)):\n                ^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 72, in cmp_ok\n    base = parse_version(base_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 5, in parse_version\n    major, minor, patch = map(int, main.split('.'))\n    ^^^^^^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: ''"
+ },
+ {
+  "model": "gptoss20",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8080,
+  "seconds": 52.4,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7127,
+  "seconds": 45.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 119, in <module>\n    cyc({\"a\":[\"b\"],\"b\":[\"c\"],\"c\":[\"a\"]}); cyc({\"s\":[\"a\"],\"a\":[\"b\"],\"b\":[\"a\",\"x\"],\"t\":[\"s\"]})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 116, in cyc\n    assert all(c[i+1] in d.get(c[i],[]) for i in range(len(c)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gptoss20",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3826,
+  "seconds": 24.1,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5973,
+  "seconds": 38.2,
+  "error": "urn self.add_sub()\n           ^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 67, in add_sub\n    left = self.mul_div()\n           ^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 82, in mul_div\n    left = self.unary()\n           ^^^^^^^^^^^^\n  File \"/w/t.py\", line 104, in unary\n    return self.power()\n           ^^^^^^^^^^^^\n  File \"/w/t.py\", line 111, in power\n    right = self.power()\n            ^^^^^^^^^^^^\n  File \"/w/t.py\", line 107, in power\n    left = self.atom()\n           ^^^^^^^^^^^\n  File \"/w/t.py\", line 136, in atom\n    raise ValueError(f'Unexpected token {tok}')\nValueError: Unexpected token ('OP', '-')"
+ },
+ {
+  "model": "gptoss20",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15969,
+  "seconds": 109.3,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8822,
+  "seconds": 57.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 96, in <module>\n    assert A(o,\"@@ -2,0 +3,2 @@\\n+x\\n+y\\n\")==\"a\\nb\\nx\\ny\\nc\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gptoss20",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13616,
+  "seconds": 91.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 102, in <module>\n    assert A(\"a\\n\\nb\\n\",\"@@ -1,3 +1,3 @@\\n a\\n\\n-b\\n+B\\n\")==\"a\\n\\nB\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 44, in apply_patch\n    raise ValueError(f'Invalid hunk body line: {raw_line!r}')\nValueError: Invalid hunk body line: '\\n'"
+ },
+ {
+  "model": "gptoss20",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6014,
+  "seconds": 38.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 97, in <module>\n    assert list(dedupe([1,2,2,2,1,3,1],2))==[1,2,3,1] and list(dedupe([[1],[1]],1))==[[1]]\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 46, in dedupe\n    if item in recent:\n       ^^^^^^^^^^^^^^\nTypeError: unhashable type: 'list'"
+ },
+ {
+  "model": "gptoss20",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3168,
+  "seconds": 20.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 76, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gptoss20",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2402,
+  "seconds": 15.0,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 1870,
+  "seconds": 11.7,
+  "error": ""
+ },
+ {
+  "model": "gptoss20",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8620,
+  "seconds": 56.0,
+  "error": "t: /w/t.c:112: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gptoss20",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5160,
+  "seconds": 32.7,
+  "error": "t: /w/t.c:104: main: Assertion `cobs_encode(a,254,e,1300)==255&&e[0]==0xFF' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gptoss20",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8204,
+  "seconds": 53.2,
+  "error": "t: /w/t.c:169: main: Assertion `feed(&r,q,2*n-1,&bad,&good)==9&&good==2&&bad==0' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gptoss20",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8759,
+  "seconds": 57.1,
+  "error": "t: /w/t.c:209: main: Assertion `bad==1&&sb[10]==0xAA' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16989,
+  "seconds": 116.6,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 35745,
+  "seconds": 279.1,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8496,
+  "seconds": 55.0,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12298,
+  "seconds": 82.3,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13430,
+  "seconds": 89.8,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 25919,
+  "seconds": 189.4,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 422.8,
+  "error": "File \"/w/t.py\", line 4\n    import re, inspect\n    ^\nIndentationError: expected an indented block after function definition on line 1"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 40663,
+  "seconds": 326.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 136, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 25371,
+  "seconds": 185.1,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 26665,
+  "seconds": 197.1,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 31056,
+  "seconds": 234.2,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 32454,
+  "seconds": 248.3,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 423.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 30625,
+  "seconds": 231.9,
+  "error": " line 61, in parse_expression\n    return _add_sub()\n           ^^^^^^^^^^\n  File \"/w/t.py\", line 64, in _add_sub\n    left = _mul_div_mod()\n           ^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 76, in _mul_div_mod\n    left = _unary()\n           ^^^^^^^^\n  File \"/w/t.py\", line 99, in _unary\n    return _power()\n           ^^^^^^^^\n  File \"/w/t.py\", line 106, in _power\n    right = _power()\n            ^^^^^^^^\n  File \"/w/t.py\", line 102, in _power\n    left = _atom()\n           ^^^^^^^\n  File \"/w/t.py\", line 146, in _atom\n    raise ValueError(f'Unexpected token: {kind}')\nValueError: Unexpected token: OP"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 424.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 427.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17498,
+  "seconds": 121.5,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17884,
+  "seconds": 125.3,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15504,
+  "seconds": 105.6,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8413,
+  "seconds": 55.0,
+  "error": ""
+ },
+ {
+  "model": "gptoss20high",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 424.4,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 427.1,
+  "error": " char * restrict,  long unsigned int)'}\n  152 | extern char *strncat (char *__restrict __dest, const char *__restrict __src,\n      |              ^~~~~~~\n/w/t.c:111:13: error: invalid storage class for function 'chk'\n  111 | static void chk(const char*in,size_t n,const char*out,size_t m){ uint8_t e[2048],d[2048]; assert(cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)); assert(cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)); }\n      |             ^~~\n/w/t.c:122:3: error: expected declaration or statement at end of input\n  122 |   puts(\"PASS\"); return 0; }\n      |   ^~~~"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 425.8,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "gptoss20high",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 47772,
+  "seconds": 404.1,
+  "error": "| static long feed(hdlc_rx_t*r,const uint8_t*p,size_t n,int*bad,int*good){ long last=0; for(size_t i=0;i<n;i++){ long x=hdlc_rx_byte(r,p[i]); if(x<0)++*bad; if(x>0){++*good; last=x;} } return last; }\n      |             ^~~~\n/w/t.c:223:17: error: invalid storage class for function 'fcs'\n  223 | static uint16_t fcs(const uint8_t*p,size_t n){ uint16_t f=0xFFFF; while(n--){ f^=*p++; for(int i=0;i<8;i++) f=f&1?(f>>1)^0x8408:f>>1; } return f^0xFFFF; }\n      |                 ^~~\n/w/t.c:237:3: error: expected declaration or statement at end of input\n  237 |   puts(\"PASS\"); return 0; }\n      |   ^~~~"
+ }
+]

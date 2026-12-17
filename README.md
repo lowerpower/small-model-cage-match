@@ -23,6 +23,25 @@ ISTA and stock are one problem apart, which on a test this small is a draw. ISTA
 
 **Correction, 17 December 2026:** Fable's score is 8, not the 7 in the first version of this page and in the X video. The YouTube videos show the right score. On one problem it wrote a draft, then corrected itself, and the grader tested the draft. No other score changed.
 
+## Part three: ISTA vs gpt-oss 20B
+
+gpt-oss 20B is OpenAI's open model from August 2025, and for a long time it was the one to run on a single card. Here it takes on ISTA, sixteen months newer. ISTA's 24 runs are the same ones as above.
+
+| | ISTA, 3-bit | gpt-oss 20B | gpt-oss 20B, high reasoning |
+|---|---|---|---|
+| **Solved** | **17 of 24** | **12 of 24** | 14 of 24 |
+| Python | 14 of 18 | 10 of 18 | 12 of 18 |
+| C | 3 of 6 | 2 of 6 | 2 of 6 |
+| VRAM with 64K context | 14.6 GB | 12.2 GB | 12.2 GB |
+| Time for 24 runs | 61 minutes | 16 minutes | 100 minutes |
+| Minutes per solved problem | 3.6 | 1.4 | 7.2 |
+
+- **gpt-oss 20B** is the [MXFP4 file from lmstudio-community](https://huggingface.co/lmstudio-community/gpt-oss-20b-GGUF), in OpenAI's own 4-bit format.
+- **The match** is gpt-oss at its default reasoning, medium, the same as every other model here. It uses the sampling OpenAI recommends: temperature 1.0, top-p 1.0 and no top-k.
+- **On high reasoning** it solved two more but took six times as long, and seven of its answers ran out of room at 50,000 tokens.
+
+ISTA wins by five, which is a real gap on a test this size. gpt-oss is much quicker, though: 1.4 minutes per solved problem.
+
 ## Check the scores (no GPU)
 
 You need Python 3.9 or newer and Docker. This regrades the saved answers and takes a minute or two.
@@ -32,11 +51,12 @@ git clone https://github.com/lowerpower/small-model-cage-match
 cd small-model-cage-match
 ./cagematch.py selftest     # every reference solution must pass
 ./cagematch.py grade        # regrade all 72 answers and print the scoreboard
+./cagematch.py grade --set part3   # part three: gpt-oss's 48 answers
 ```
 
 ## Run the match yourself
 
-You need an NVIDIA card with 24 GB (16 GB should do for ISTA), about 32 GB of RAM, and Docker for the grading.
+You need an NVIDIA card with 24 GB (16 GB should do for ISTA or gpt-oss), about 32 GB of RAM, and Docker for the grading.
 
 **1. Build llama.cpp.** The match used commit `08c00f2be` (15 December 2026). Qwen4 needs a build from December 2026 or later.
 
@@ -51,7 +71,7 @@ export LLAMA_SERVER=$PWD/build/bin/llama-server
 **2. Download a model.** The script checks each file against the SHA-256 of the one I used.
 
 ```bash
-./download.sh ista      # or fable, or stock
+./download.sh ista      # or fable, stock or gptoss20
 ```
 
 | Model | Download | Time for 24 runs on a 3090 |
@@ -59,6 +79,7 @@ export LLAMA_SERVER=$PWD/build/bin/llama-server
 | `ista` | 27 GB | 61 minutes |
 | `fable` | 31 GB | 26 minutes |
 | `stock` | 36 GB | 53 minutes |
+| `gptoss20` | 12 GB | 16 minutes (100 on high reasoning, as `gptoss20high`) |
 
 `ista` and `fable` share an 11.5 GB n-gram table, so the second of the two is a smaller download.
 
@@ -80,7 +101,7 @@ Any OpenAI-compatible server works (llama.cpp, LM Studio, vLLM and so on). Start
 ./cagematch.py grade --set mine
 ```
 
-Give it at least 64K of context. To have the script start llama.cpp for you instead, add the model to `models.json`.
+Give it at least 64K of context. To have the script start llama.cpp for you instead, add the model to `models.json`. If its makers recommend other sampling settings, put them under `"sampling"`. `"template"` passes options to the chat template, such as gpt-oss's reasoning effort.
 
 Useful options: `--task csv_parse` runs one problem, `--tries 5` adds seeds 3 to 5 for a steadier score, and `--set NAME` keeps experiments apart.
 
@@ -89,11 +110,11 @@ Useful options: `--task csv_parse` runs one problem, `--tries 5` adds seeds 3 to
 - **The problems** are in `tasks/`, one folder each, with the prompt, the test and a reference solution. Nine are in Python: a cron scheduler, an expiring cache, an interval set, a CSV parser, version ranges, a build planner, a calculator, a patch tool and a bug hunt. Three are in C: a ring buffer, a COBS codec and PPP framing.
 - **The model** sees only the prompt, once, with no tools and no second chance.
 - **A pass** means every check in that problem's test holds. There is no partial credit.
-- **Settings** are the same for every model: 64K context, q8_0 KV cache, temperature 1.0, top-p 0.95, top-k 20, default reasoning effort, up to 50,000 tokens per answer, seeds 1 and 2, MTP off.
+- **Settings** are the same for every model: 64K context, q8_0 KV cache, temperature 1.0, top-p 0.95, top-k 20, default reasoning effort, up to 50,000 tokens per answer, seeds 1 and 2, MTP off. The one exception is sampling a model's makers ask for: gpt-oss uses top-p 1.0 and no top-k, as OpenAI recommends.
 - **The grader** runs each answer in a container with no network, a read-only disk, no privileges, and limits on memory and time. C code is compiled with the address and undefined-behavior sanitizers.
 - **The benefit of the doubt** goes to the model. Its own demo lines are dropped before grading, and if a C answer leaves out a struct that the prompt already showed, the grader puts it back. If a model corrects itself, its final version counts, and an answer written in pieces is put back together.
 
-Saved answers are in `answers/match/` (the 72 above) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
+Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/part3/` (gpt-oss, both reasoning levels) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
 
 ## What this doesn't show
 
@@ -103,9 +124,11 @@ Saved answers are in `answers/match/` (the 72 above) and `answers/mtp-on/`, with
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
 - **The tests are public now,** so later models may have seen them in training. Trust results from older models more.
 
-## Two things worth a look
+## Three things worth a look
 
 **The comment that cost a point.** ISTA's second CSV parser works, but an example in its docstring contains `""hi"""`. Those three quotes end the docstring early, and the file won't run. Take the docstring out and the same code passes every check. It's in `answers/match/ista/csv_parse__2.json`.
+
+**The minus sign.** gpt-oss's first calculator can't read `2^-1`. Instead of 0.5 it stops with `Unexpected token ('OP', '-')`. Its second try gets it right. It's in `answers/part3/gptoss20/expr_eval__1.json`.
 
 **MTP speculative decoding.** It is faster, about 140 to 170 tokens per second here, and it shouldn't change the answers. With it on, ISTA solved 11 instead of 17, while Fable solved 7 both ways. That could still be chance, so the match was run with it off. To try it, add `--mtp`:
 

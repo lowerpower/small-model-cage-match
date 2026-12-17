@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IMAGE = "cagematch-grader"
 TASKS = {t["id"]: t for t in json.load(open(os.path.join(HERE, "tasks", "tasks.json")))}
 
-# The settings of the original match. Same for every model.
+# The settings of the original match. A model in models.json can change the sampling ("sampling": {"top_k": 64}) if its makers say so.
 CONTEXT, MAX_TOKENS = 65536, 50000
 SAMPLING = dict(temperature=1.0, top_p=0.95, top_k=20, min_p=0.0)
 
@@ -243,10 +243,12 @@ def start_server(cfg, a):
     sys.exit(f"llama-server was not ready after 10 minutes: see {log_path}")
 
 
-def ask(base, api_model, prompt, seed, local):
-    body = dict(messages=[dict(role="user", content=prompt)], seed=seed, max_tokens=MAX_TOKENS, **SAMPLING)
+def ask(base, api_model, prompt, seed, local, sampling, template):
+    body = dict(messages=[dict(role="user", content=prompt)], seed=seed, max_tokens=MAX_TOKENS, **sampling)
     if api_model:
         body["model"] = api_model
+    if template:
+        body["chat_template_kwargs"] = template   # e.g. {"reasoning_effort": "high"}
     if local:
         body["cache_prompt"] = False         # every answer starts cold
     headers = {"Content-Type": "application/json"}
@@ -278,11 +280,12 @@ def cmd_run(a):
     if not todo:
         print("nothing to do: those answers are already saved in", os.path.relpath(out, HERE))
         return 0
+    sampling = {**SAMPLING, **models.get(a.model, {}).get("sampling", {})}
     proc = None if a.url else start_server(models[a.model], a)
     base = a.url.rstrip("/") if a.url else f"http://127.0.0.1:{a.port}/v1"
     try:
         for k, (t, n) in enumerate(todo, 1):
-            j, secs = ask(base, a.api_model, task_file(TASKS[t], "prompt.txt"), n, not a.url)
+            j, secs = ask(base, a.api_model, task_file(TASKS[t], "prompt.txt"), n, not a.url, sampling, models.get(a.model, {}).get("template"))
             c, u = j["choices"][0], j.get("usage") or {}
             tokens = u.get("completion_tokens", 0)
             rec = dict(model=a.model, gguf=os.path.basename(str(j.get("model", ""))), engine=str(j.get("system_fingerprint") or ""),
