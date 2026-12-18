@@ -145,7 +145,7 @@ Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/
 - **It doesn't test the claim that 3-bit matches full precision.** ISTA-DASLab compares against the BF16 model, which needs 69 GB and doesn't fit on this card. They also used the highest reasoning effort and the full-size n-gram table.
 - **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
-- **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used, so the results check out. The newer file may score differently.
+- **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used. I reran all 24 on the July file, and the answers came back word for word the same, reasoning included, so Gemma's 8 holds on either file.
 - **The tests are public now,** so later models may have seen them in training. Trust results from older models more.
 
 ## Four things worth a look
