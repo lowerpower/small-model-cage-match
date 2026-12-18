@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38
+# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p models
 get() {   # repo, path in the repo, sha256, revision (default main)
@@ -18,5 +18,8 @@ case "${1:-}" in
   bonsai25) get prism-ml/Ternary-Bonsai-2.5-27B-GGUF Ternary-Bonsai-2.5-27B-Q2_0.gguf 84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa ;;                                  # 7.7 GB
   gemma12) get unsloth/gemma-4-12B-it-qat-GGUF gemma-4-12B-it-qat-UD-Q4_K_XL.gguf cc9ff072e0a8203429ed854e6662c17a6c2bc1e5dca5b475dd4736caaacbc165 f18012b8f690e563b7f872cb764b4cb3de90b14a ;;   # 6.7 GB, the June upload
   qwen38) get lmstudio-community/Qwen3.8-27B-GGUF Qwen3.8-27B-Q4_K_M.gguf e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520 ;;                                               # 16.8 GB
-  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38"; exit 2 ;;
+  inkling2) get lmstudio-community/Inkling-2-Mini-GGUF Inkling-2-Mini-Q4_K_M.gguf dac3702abcb5684cbcb1fbd148d94b2d531283be974630ac61964d194db483de ;;                                                 # 17.5 GB
+  qwen4full) for x in 1:395c2816afa6350a6ad980d892c562912962d59c3057bde68c186536ead23bf1 2:abb6e4ca93dbed61788cddb2d27e2c9d1f8b75997a86637c54a234b05d79bbb4 3:44bd68cdb9d018921156a0f8616163ca89876c37f61152f8ecb88f6496d11dc9; do
+      get unsloth/Qwen4-35B-A3B-GGUF "BF16/Qwen4-35B-A3B-BF16-0000${x%%:*}-of-00003.gguf" "${x#*:}"; done ;;                                                            # 113 GB, needs 96 GB of memory
+  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full"; exit 2 ;;
 esac

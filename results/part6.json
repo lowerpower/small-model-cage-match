@@ -1,0 +1,242 @@
+[
+ {
+  "model": "inkling2",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17638,
+  "seconds": 206.7,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18771,
+  "seconds": 220.1,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4647,
+  "seconds": 53.0,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3829,
+  "seconds": 43.5,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19186,
+  "seconds": 225.4,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8152,
+  "seconds": 93.1,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12916,
+  "seconds": 150.0,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16098,
+  "seconds": 187.3,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19967,
+  "seconds": 235.5,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 25831,
+  "seconds": 308.0,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11065,
+  "seconds": 127.7,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13050,
+  "seconds": 151.1,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10973,
+  "seconds": 127.0,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12299,
+  "seconds": 142.1,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 43144,
+  "seconds": 532.1,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 36032,
+  "seconds": 437.5,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16790,
+  "seconds": 196.8,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7892,
+  "seconds": 90.7,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6506,
+  "seconds": 74.3,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3882,
+  "seconds": 44.1,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 624.9,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "inkling2",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 623.9,
+  "error": "1 | ```c\n      |  ^\n/w/t.c:1:3: error: stray '`' in program\n    1 | ```c\n      |   ^\n/w/t.c:1:5: error: expected ';' before 'typedef'\n    1 | ```c\n      |     ^\n      |     ;\n/w/t.c: In function 'cobs_decode':\n/w/t.c:60:13: error: unterminated comment\n   60 |             /* A code-1 segment represents\n      |             ^\n/w/t.c:59:9: error: expected declaration or statement at end of input\n   59 |         if (code == 0x01 && i < len) {\n      |         ^~\n/w/t.c:59:9: error: expected declaration or statement at end of input\n/w/t.c:59:9: error: expected declaration or statement at end of input"
+ },
+ {
+  "model": "inkling2",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 44960,
+  "seconds": 558.2,
+  "error": ""
+ },
+ {
+  "model": "inkling2",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19554,
+  "seconds": 230.2,
+  "error": "t: /w/t.c:142: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ }
+]

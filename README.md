@@ -61,6 +61,43 @@ How low can you go? Bonsai 2.5 takes a 27B model and stores every weight as -1, 
 
 Bonsai wins by six, a bit more than the swing of about five that one run can show. Gemma is much quicker, though, and 7 of Bonsai's 24 answers ran out of room at 50,000 tokens. Crushed to three values, Bonsai kept 14 of its parent's 18, on a little over half the memory.
 
+## Part six: Inkling 2 Mini vs stock Qwen4
+
+Inkling 2 Mini came out of Thinking Machines on 20 November 2026. Here it takes on the stock 4-bit Qwen4 from part two. The stock model's 24 runs are the same ones as above.
+
+| | Inkling 2 Mini, 4-bit | Stock Qwen4, 4-bit |
+|---|---|---|
+| **Solved** | **21 of 24** | **18 of 24** |
+| Python | 18 of 18 | 16 of 18 |
+| C | 3 of 6 | 2 of 6 |
+| VRAM with 64K context | 18.0 GB | 21.2 GB |
+| Time for 24 runs | 95 minutes | 53 minutes |
+| Minutes per solved problem | 4.5 | 2.9 |
+
+- **Inkling 2 Mini** is the [Q4_K_M from lmstudio-community](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF): 26.4B parameters, 3.4B active, with the match's sampling settings.
+- It is the first model here to pass every Python problem on both tries. Both of its COBS answers ran out of room at 50,000 tokens.
+
+Inkling wins by three, which is inside the swing one run can show. The stock model is quicker per solved problem.
+
+## Part seven: ISTA vs full size, on a Mac Studio
+
+ISTA-DASLab's card says their 3-bit build reaches 100.2% of the full-size model's task average. The full-size BF16 model is about 113 GB of files and doesn't fit on a 3090, so this match ran on a Mac Studio (M5 Ultra, 96 GB, the same llama.cpp commit built for Metal), with five tries each instead of two.
+
+| | ISTA, 3-bit | Full size, BF16 |
+|---|---|---|
+| **Solved, all 60 runs** | **33 of 60** | **39 of 60** |
+| Tries 1 and 2 | 12 of 24 | 15 of 24 |
+| Tries 3 to 5 | 21 of 36 | 24 of 36 |
+| Python | 28 of 45 | 34 of 45 |
+| C | 5 of 15 | 5 of 15 |
+| Time for 60 runs | 145 minutes | 220 minutes |
+
+- **Full size led in both batches,** and its whole lead is in Python. ISTA kept about 85% of its score.
+- **Not ISTA-DASLab's setup.** They measured at reasoning effort xhigh with the BF16 n-gram table. This used the default reasoning, and ISTA ran with the smaller IQ4_NL table, as in parts one to three. Full size has its own BF16 table in its files.
+- **The machine matters.** The same ISTA files and seeds scored 17 of 24 on the 3090 and 12 of 24 on the Studio, and none of the 24 answers came out the same. That's why this match used five tries.
+
+Six problems in 60 is a clearer gap than any single 24-run match here, but part of it could still be luck.
+
 ## Check the scores (no GPU)
 
 You need Python 3.9 or newer and Docker. This regrades the saved answers and takes a minute or two.
@@ -72,11 +109,13 @@ cd small-model-cage-match
 ./cagematch.py grade        # regrade all 72 answers and print the scoreboard
 ./cagematch.py grade --set part3   # part three: gpt-oss's 48 answers
 ./cagematch.py grade --set part4   # part four: Bonsai, Gemma and Qwen3.8's 72 answers
+./cagematch.py grade --set part6   # part six: Inkling's 24 answers
+./cagematch.py grade --set part7   # part seven: ISTA and full size, 60 answers each
 ```
 
 ## Run the match yourself
 
-You need an NVIDIA card with 24 GB (16 GB should do for ISTA, gpt-oss, Bonsai or Gemma), about 32 GB of RAM, and Docker for the grading.
+You need an NVIDIA card with 24 GB (16 GB should do for ISTA, gpt-oss, Bonsai or Gemma), about 32 GB of RAM, and Docker for the grading. The full-size model from part seven needs a machine with 96 GB or more; I used a Mac Studio, with llama.cpp built the same way minus `-DGGML_CUDA=ON` (Metal is on by default).
 
 **1. Build llama.cpp.** The match used commit `08c00f2be` (15 December 2026). Qwen4 needs a build from December 2026 or later.
 
@@ -91,7 +130,7 @@ export LLAMA_SERVER=$PWD/build/bin/llama-server
 **2. Download a model.** The script checks each file against the SHA-256 of the one I used.
 
 ```bash
-./download.sh ista      # or fable, stock, gptoss20, bonsai25, gemma12 or qwen38
+./download.sh ista      # or fable, stock, gptoss20, bonsai25, gemma12, qwen38, inkling2 or qwen4full
 ```
 
 | Model | Download | Time for 24 runs on a 3090 |
@@ -103,6 +142,8 @@ export LLAMA_SERVER=$PWD/build/bin/llama-server
 | `bonsai25` | 7.7 GB | 262 minutes |
 | `gemma12` | 6.7 GB | 56 minutes |
 | `qwen38` | 16.8 GB | 379 minutes |
+| `inkling2` | 17.5 GB | 95 minutes |
+| `qwen4full` | 113 GB | doesn't fit; 79 minutes on a Mac Studio (220 for 60 runs) |
 
 `ista` and `fable` share an 11.5 GB n-gram table, so the second of the two is a smaller download.
 
@@ -137,12 +178,12 @@ Useful options: `--task csv_parse` runs one problem, `--tries 5` adds seeds 3 to
 - **The grader** runs each answer in a container with no network, a read-only disk, no privileges, and limits on memory and time. C code is compiled with the address and undefined-behavior sanitizers.
 - **The benefit of the doubt** goes to the model. Its own demo lines are dropped before grading, and if a C answer leaves out a struct that the prompt already showed, the grader puts it back. If a model corrects itself, its final version counts, and an answer written in pieces is put back together.
 
-Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/part3/` (gpt-oss, both reasoning levels), `answers/part4/` (Bonsai, Gemma and Qwen3.8) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
+Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/part3/` (gpt-oss, both reasoning levels), `answers/part4/` (Bonsai, Gemma and Qwen3.8), `answers/part6/` (Inkling), `answers/part7/` (ISTA and full size, five tries each, on the Mac Studio) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
 
 ## What this doesn't show
 
-- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between. Bonsai against Gemma, at six, is probably real.
-- **It doesn't test the claim that 3-bit matches full precision.** ISTA-DASLab compares against the BF16 model, which needs 69 GB and doesn't fit on this card. They also used the highest reasoning effort and the full-size n-gram table.
+- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between. Bonsai against Gemma, at six, is probably real. Inkling against stock, at three, is not.
+- **Part seven only partly tests the claim that 3-bit matches full precision.** The BF16 model doesn't fit on this card, so it ran on a Mac Studio, at the default reasoning, with ISTA on the smaller n-gram table. ISTA-DASLab used the highest reasoning effort and the full-size table.
 - **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
 - **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used. I reran all 24 on the July file, and the answers came back word for word the same, reasoning included, so Gemma's 8 holds on either file.

@@ -1,0 +1,1202 @@
+[
+ {
+  "model": "ista",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13219,
+  "seconds": 134.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 132, in <module>\n    assert next_run(\"0 0 * * *\", D(2026,1,1,0,0)) == D(2026,1,2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12107,
+  "seconds": 121.3,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "cron_next",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12491,
+  "seconds": 125.7,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "cron_next",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21083,
+  "seconds": 212.4,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "cron_next",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17436,
+  "seconds": 174.9,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3012,
+  "seconds": 30.3,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3646,
+  "seconds": 36.5,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "ttl_lru",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4107,
+  "seconds": 41.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "ttl_lru",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7737,
+  "seconds": 77.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "ttl_lru",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6034,
+  "seconds": 60.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8203,
+  "seconds": 82.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 130, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10941,
+  "seconds": 109.4,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "interval_set",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8902,
+  "seconds": 89.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "interval_set",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7080,
+  "seconds": 70.7,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "interval_set",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9284,
+  "seconds": 92.5,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7573,
+  "seconds": 75.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 93, in <module>\n    assert P(\"a\\n\\nb\")==[[\"a\"],[\"\"],[\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7263,
+  "seconds": 72.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 84, in <module>\n    assert bad('a\"b') and bad('\"a\"b') and bad('\"abc') and bad('\"a\" ,b') and bad(' \"a\"')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "csv_parse",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8863,
+  "seconds": 88.8,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "csv_parse",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5721,
+  "seconds": 57.1,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "csv_parse",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14692,
+  "seconds": 147.1,
+  "error": "File \"/w/t.py\", line 40\n    >>> parse_csv('\"he said \"\"hi\"\"\",z')\n                                     ^\nSyntaxError: unterminated string literal (detected at line 40)"
+ },
+ {
+  "model": "ista",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8823,
+  "seconds": 88.6,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11175,
+  "seconds": 112.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 113, in <module>\n    assert S(\"1.9.0\",\"^1.2.3\") and not S(\"2.0.0\",\"^1.2.3\") and not S(\"1.2.2\",\"^1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 106, in satisfies\n    comparators = [_parse_comparator(tok) for tok in group.split()]\n                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 52, in _parse_comparator\n    upper = _Version(v.major + 1, 0, 0)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: _Version.__new__() missing 1 required positional argument: 'prerelease'"
+ },
+ {
+  "model": "ista",
+  "task": "semver",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10092,
+  "seconds": 101.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 118, in <module>\n    assert not S(\"1.3.0-alpha\",\"^1.2.3\") and S(\"1.2.3-beta.11\",\">1.2.3-beta.2\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "semver",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11201,
+  "seconds": 111.9,
+  "error": ".3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 88, in satisfies\n    if all((_holds(ver_key, None, op, cmp_ver) for op, cmp_ver in comparators)):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 88, in <genexpr>\n    if all((_holds(ver_key, None, op, cmp_ver) for op, cmp_ver in comparators)):\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 64, in _holds\n    limit, inclusive = bound\n    ^^^^^^^^^^^^^^^^\nValueError: too many values to unpack (expected 2)"
+ },
+ {
+  "model": "ista",
+  "task": "semver",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8564,
+  "seconds": 85.4,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6086,
+  "seconds": 61.1,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6282,
+  "seconds": 62.7,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "build_waves",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6501,
+  "seconds": 65.1,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "build_waves",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5864,
+  "seconds": 58.6,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "build_waves",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6548,
+  "seconds": 65.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 103, in <module>\n    assert B({})==[] and B({\"a\":[]})==[[\"a\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15548,
+  "seconds": 156.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 243, in <module>\n    eq(E(\" 1e3 + .5 \"),1000.5); eq(E(\"2.5E-3\"),.0025); eq(E(\"min(3, 1+1, 5)\"),2); eq(E(\"max(4)\"),4)\n                                                          ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 231, in evaluate\n    parser = _Parser(_tokenize(expr), dict(variables or {}))\n                     ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 58, in _tokenize\n    raise ValueError(f'syntax error: unexpected character {c!r} at position {i}')\nValueError: syntax error: unexpected character ',' at position 5"
+ },
+ {
+  "model": "ista",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14203,
+  "seconds": 142.3,
+  "error": " value = self._parse_term()\n            ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 104, in _parse_term\n    value = self._parse_unary()\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 123, in _parse_unary\n    return self._parse_power()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 126, in _parse_power\n    base = self._parse_atom()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 141, in _parse_atom\n    result = self._parse_expression()\n             ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: '_Evaluator' object has no attribute '_parse_expression'. Did you mean: 'parse_expression'?"
+ },
+ {
+  "model": "ista",
+  "task": "expr_eval",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11245,
+  "seconds": 112.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 176, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n    ^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 171, in eq\n    def eq(a,b): assert abs(a-b)<1e-9,(a,b)\n                        ^^^^^^^^^^^^^\nAssertionError: (3.0, 7)"
+ },
+ {
+  "model": "ista",
+  "task": "expr_eval",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17131,
+  "seconds": 171.8,
+  "error": "e 156, in _product\n    value = self._unary()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 175, in _unary\n    return self._power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 178, in _power\n    base = self._primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 198, in _primary\n    self._unexpected(\"a number, a variable or '('\")\n  File \"/w/t.py\", line 137, in _unexpected\n    kind, value, pos = self._peek()\n                       ^^^^^^^^^^^^\n  File \"/w/t.py\", line 125, in _peek\n    return self._tokens[self._pos]\n           ~~~~~~~~~~~~^^^^^^^^^^^\nIndexError: list index out of range"
+ },
+ {
+  "model": "ista",
+  "task": "expr_eval",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15779,
+  "seconds": 157.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 235, in <module>\n    eq(E(\" 1e3 + .5 \"),1000.5); eq(E(\"2.5E-3\"),.0025); eq(E(\"min(3, 1+1, 5)\"),2); eq(E(\"max(4)\"),4)\n                                                                                     ^^^^^^^^^^^\n  File \"/w/t.py\", line 224, in evaluate\n    return float(_eval(node))\n                 ^^^^^^^^^^^\n  File \"/w/t.py\", line 206, in _eval\n    return _FUNCTIONS[node[1]](*[_eval(arg) for arg in node[2]])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'float' object is not iterable"
+ },
+ {
+  "model": "ista",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 34908,
+  "seconds": 357.3,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 31022,
+  "seconds": 316.1,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "apply_patch",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 31298,
+  "seconds": 318.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 123, in <module>\n    assert A(\"a\\nb\",\"@@ -1,2 +1,2 @@\\n a\\n-b\\n\\\\ No newline at end of file\\n+c\\n\")==\"a\\nc\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "apply_patch",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 28396,
+  "seconds": 288.1,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "apply_patch",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 30510,
+  "seconds": 309.4,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2579,
+  "seconds": 26.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 49, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5241,
+  "seconds": 52.4,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "bugfix_merge",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3020,
+  "seconds": 30.4,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "bugfix_merge",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3553,
+  "seconds": 35.5,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "bugfix_merge",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3520,
+  "seconds": 35.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 60, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "ista",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3795,
+  "seconds": 38.0,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4387,
+  "seconds": 43.8,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "c_ring",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3318,
+  "seconds": 33.2,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "c_ring",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3307,
+  "seconds": 33.0,
+  "error": "t: /w/t.c:124: main: Assertion `ring_peek(&r,o,t,4)==e&&(e==0||!memcmp(t,m+o,e))' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_ring",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3829,
+  "seconds": 38.3,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10389,
+  "seconds": 104.0,
+  "error": "t: /w/t.c:94: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13407,
+  "seconds": 134.3,
+  "error": "t: /w/t.c:100: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_cobs",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 49954,
+  "seconds": 517.2,
+  "error": "t: /w/t.c:104: main: Assertion `cobs_encode((const uint8_t*)\"\",0,e,0)==0&&cobs_encode((const uint8_t*)\"ab\",2,e,2)==0&&cobs_encode((const uint8_t*)\"ab\",2,e,3)==3' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_cobs",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 29905,
+  "seconds": 303.8,
+  "error": ""
+ },
+ {
+  "model": "ista",
+  "task": "c_cobs",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 515.1,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "ista",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 518.5,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "ista",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 25891,
+  "seconds": 262.5,
+  "error": "t: /w/t.c:254: main: Assertion `feed(&r,o,n,&bad,&good)==(long)m&&good==1&&!bad&&!memcmp(b,p,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_hdlc",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 517.2,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "ista",
+  "task": "c_hdlc",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18903,
+  "seconds": 190.3,
+  "error": "t: /w/t.c:224: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "ista",
+  "task": "c_hdlc",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 21757,
+  "seconds": 218.9,
+  "error": "t: /w/t.c:198: main: Assertion `feed(&r,q,2*n-1,&bad,&good)==9&&good==2&&bad==0' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen4full",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16317,
+  "seconds": 210.0,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12177,
+  "seconds": 158.5,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "cron_next",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15812,
+  "seconds": 206.8,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "cron_next",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 24640,
+  "seconds": 323.2,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "cron_next",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17195,
+  "seconds": 224.4,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4230,
+  "seconds": 55.1,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5005,
+  "seconds": 65.1,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "ttl_lru",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4648,
+  "seconds": 60.6,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "ttl_lru",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6492,
+  "seconds": 84.4,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "ttl_lru",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8377,
+  "seconds": 109.0,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7424,
+  "seconds": 96.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 119, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen4full",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15133,
+  "seconds": 197.6,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "interval_set",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12711,
+  "seconds": 166.0,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "interval_set",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10449,
+  "seconds": 136.2,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "interval_set",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19116,
+  "seconds": 250.0,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6719,
+  "seconds": 87.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 92, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n                               ^^^^^^\n  File \"/w/t.py\", line 37, in parse_csv\n    if text[pos] == '\"':\n       ~~~~^^^^^\nIndexError: string index out of range"
+ },
+ {
+  "model": "qwen4full",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6109,
+  "seconds": 79.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 82, in <module>\n    assert P('\"x,\"\"y\"\"\\r\\nz\",2')==[['x,\"y\"\\r\\nz',\"2\"]]\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 49, in parse_csv\n    raise ValueError(f'unexpected character {text[pos]!r} after closing quote at position {pos}')\nValueError: unexpected character '\"' after closing quote at position 4"
+ },
+ {
+  "model": "qwen4full",
+  "task": "csv_parse",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9106,
+  "seconds": 118.6,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "csv_parse",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8991,
+  "seconds": 116.8,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "csv_parse",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7053,
+  "seconds": 91.7,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8307,
+  "seconds": 108.3,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10750,
+  "seconds": 140.1,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "semver",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15041,
+  "seconds": 196.6,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "semver",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12296,
+  "seconds": 160.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 123, in <module>\n    assert S(\"1.2.9\",\"~1.2.3\") and not S(\"1.3.0\",\"~1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen4full",
+  "task": "semver",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9811,
+  "seconds": 127.6,
+  "error": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 88, in <genexpr>\n    return all((_matches_comparator(version, op, target) for op, target in comparators))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 73, in _matches_comparator\n    return _cmp(version, target) >= 0 and _cmp(version, _caret_upper(target)) < 0\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 57, in _cmp\n    return _cmp_prerelease(a[3], b[3])\n                                 ~^^^\nIndexError: tuple index out of range"
+ },
+ {
+  "model": "qwen4full",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7474,
+  "seconds": 97.5,
+  "error": "Killed"
+ },
+ {
+  "model": "qwen4full",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6076,
+  "seconds": 79.2,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "build_waves",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8453,
+  "seconds": 110.1,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "build_waves",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4886,
+  "seconds": 63.7,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "build_waves",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6936,
+  "seconds": 90.3,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14388,
+  "seconds": 185.2,
+  "error": " line 92, in _expression\n    value = self._term()\n            ^^^^^^^^^^^^\n  File \"/w/t.py\", line 105, in _term\n    value = self._unary()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 128, in _unary\n    return self._power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 131, in _power\n    base = self._primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 147, in _primary\n    return self._call(token.value, token.pos)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 179, in _call\n    return func(*args)\n           ^^^^^^^^^^^\nTypeError: 'float' object is not iterable"
+ },
+ {
+  "model": "qwen4full",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15930,
+  "seconds": 207.7,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "expr_eval",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18431,
+  "seconds": 241.3,
+  "error": "/w/t.py\", line 112, in _expression\n    value = self._term()\n            ^^^^^^^^^^^^\n  File \"/w/t.py\", line 120, in _term\n    value = self._unary()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 137, in _unary\n    return self._power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 140, in _power\n    value = self._atom()\n            ^^^^^^^^^^^^\n  File \"/w/t.py\", line 154, in _atom\n    return self._call(token, pos)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 185, in _call\n    return float(function(*args))\n                 ^^^^^^^^^^^^^^^\nTypeError: 'float' object is not iterable"
+ },
+ {
+  "model": "qwen4full",
+  "task": "expr_eval",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19152,
+  "seconds": 250.4,
+  "error": "           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 87, in _multiplicative\n    value = self._unary()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 106, in _unary\n    return self._power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 109, in _power\n    base = self._primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 123, in _primary\n    return self._call(token.value)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 155, in _call\n    return (min if name == 'min' else max)(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'float' object is not iterable"
+ },
+ {
+  "model": "qwen4full",
+  "task": "expr_eval",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13589,
+  "seconds": 177.2,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 32845,
+  "seconds": 431.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 133, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 62, in apply_patch\n    raise ValueError('malformed hunk header: %r' % (line,))\nValueError: malformed hunk header: '@@ -2,2 +2,2 @@ ctx'"
+ },
+ {
+  "model": "qwen4full",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 33400,
+  "seconds": 441.8,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "apply_patch",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 33244,
+  "seconds": 439.8,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "apply_patch",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 36276,
+  "seconds": 480.5,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "apply_patch",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 27424,
+  "seconds": 360.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 141, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 124, in apply_patch\n    raise ValueError('hunk @@ -%d,%d @@: line %d is %r, but %r is expected' % (old_start, old_count, old_start + offset, found, entry[0]))\nValueError: hunk @@ -2,2 @@: line 2 is 'b', but '' is expected"
+ },
+ {
+  "model": "qwen4full",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4032,
+  "seconds": 52.6,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9983,
+  "seconds": 130.1,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "bugfix_merge",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6471,
+  "seconds": 84.4,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "bugfix_merge",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5749,
+  "seconds": 75.0,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "bugfix_merge",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4083,
+  "seconds": 53.3,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4613,
+  "seconds": 60.1,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3255,
+  "seconds": 42.3,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_ring",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3366,
+  "seconds": 43.9,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_ring",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4213,
+  "seconds": 54.8,
+  "error": "t: /w/t.c:100: main: Assertion `ring_read(&r,t,3)==3&&!memcmp(t,\"abc\",3)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_ring",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5260,
+  "seconds": 68.4,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 31146,
+  "seconds": 411.3,
+  "error": ""
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 37134,
+  "seconds": 491.7,
+  "error": "t: /w/t.c:127: main: Assertion `cobs_encode(a,255,e,1300)==257&&e[255]==1&&e[256]==1' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_cobs",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 668.7,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_cobs",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 43603,
+  "seconds": 580.9,
+  "error": "t: /w/t.c:128: main: Assertion `cobs_decode((const uint8_t*)\"\",0,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x03\\x11\",2,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x02\\0\",2,d,9)==-1&&cobs_decode((const uint8_t*)\"\\0\",1,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x03\\x11\\x22\",3,d,1)==-1&&cobs_decode((const uint8_t*)\"\\x01\",1,d,0)==0' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_cobs",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 669.6,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 29760,
+  "seconds": 392.5,
+  "error": "t: /w/t.c:224: main: Assertion `feed(&r,q,2*n-1,&bad,&good)==9&&good==2&&bad==0' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 37899,
+  "seconds": 502.6,
+  "error": "t: /w/t.c:193: main: Assertion `hdlc_encode((const uint8_t*)\"123456789\",9,o,12)==0&&hdlc_encode((const uint8_t*)\"123456789\",9,o,13)==13' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_hdlc",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 669.3,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_hdlc",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18238,
+  "seconds": 238.6,
+  "error": "t: /w/t.c:230: main: Assertion `hdlc_encode((const uint8_t*)\"123456789\",9,o,12)==0&&hdlc_encode((const uint8_t*)\"123456789\",9,o,13)==13' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen4full",
+  "task": "c_hdlc",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 668.0,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ }
+]

@@ -58,5 +58,17 @@
   "qwen38": {
     "about": "Qwen3.8-27B Q4_K_M, 4-bit, dense, Bonsai 2.5's parent (huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF)",
     "gguf": "models/Qwen3.8-27B-Q4_K_M.gguf"
+  },
+  "inkling2": {
+    "about": "Inkling 2 Mini Q4_K_M, 4-bit, from Thinking Machines: 26.4B parameters, 3.4B active (huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF)",
+    "gguf": "models/Inkling-2-Mini-Q4_K_M.gguf"
+  },
+  "qwen4full": {
+    "about": "Qwen4-35B-A3B at full size, BF16, with its BF16 n-gram table in the files: about 113 GB, needs a machine with 96 GB or more; part seven ran it on a Mac Studio (huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)",
+    "gguf": "models/Qwen4-35B-A3B-BF16-00001-of-00003.gguf",
+    "args": [
+      "-ot",
+      "per_layer_token_embd=CPU"
+    ]
   }
 }
