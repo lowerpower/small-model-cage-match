@@ -40,7 +40,7 @@ gpt-oss 20B is OpenAI's open model from August 2025, and for a long time it was 
 - **The match** is gpt-oss at its default reasoning, medium, the same as every other model here. It uses the sampling OpenAI recommends: temperature 1.0, top-p 1.0 and no top-k.
 - **On high reasoning** it solved two more but took six times as long, and seven of its answers ran out of room at 50,000 tokens.
 
-ISTA wins by five, which is a real gap on a test this size. gpt-oss is much quicker, though: 1.4 minutes per solved problem.
+ISTA wins by five. On a test this size, one run can swing by about that much, so part of that lead may be luck. gpt-oss is much quicker, though: 1.4 minutes per solved problem.
 
 ## Check the scores (no GPU)
 
@@ -90,7 +90,7 @@ export LLAMA_SERVER=$PWD/build/bin/llama-server
 ./cagematch.py grade --set mine
 ```
 
-**What to expect.** Try 1 uses seed 1, try 2 uses seed 2. When I reran two ISTA problems on the same card with the same llama.cpp build, the answers came back word for word the same, reasoning included. A different GPU, driver or build will probably give different answers, because the models run at temperature 1.0, the setting they are made for. A few points either way is normal.
+**What to expect.** Try 1 uses seed 1, try 2 uses seed 2. When I reran two ISTA problems on the same card with the same llama.cpp build, the answers came back word for word the same, reasoning included. A different GPU, driver or build will probably give different answers, because the models run at temperature 1.0, the setting they are made for. Up to about five points either way is normal.
 
 ## Test another model
 
@@ -118,7 +118,7 @@ Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/
 
 ## What this doesn't show
 
-- **It is a small test.** With 24 runs each, a gap of a few problems is noise. ISTA against Fable is a real gap. ISTA against stock is not.
+- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between.
 - **It doesn't test the claim that 3-bit matches full precision.** ISTA-DASLab compares against the BF16 model, which needs 69 GB and doesn't fit on this card. They also used the highest reasoning effort and the full-size n-gram table.
 - **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
