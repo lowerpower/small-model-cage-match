@@ -42,6 +42,25 @@ gpt-oss 20B is OpenAI's open model from August 2025, and for a long time it was 
 
 ISTA wins by five. On a test this size, one run can swing by about that much, so part of that lead may be luck. gpt-oss is much quicker, though: 1.4 minutes per solved problem.
 
+## Part four: Bonsai 2.5 vs Gemma 4 12B
+
+How low can you go? Bonsai 2.5 takes a 27B model and stores every weight as -1, 0 or +1. Gemma 4 12B is less than half its size, at a normal 4 bits. Bonsai's parent, Qwen3.8 27B at 4 bits, ran too, for scale.
+
+| | Bonsai 2.5, ternary | Gemma 4 12B, 4-bit | Qwen3.8 27B, 4-bit (Bonsai's parent) |
+|---|---|---|---|
+| **Solved** | **14 of 24** | **8 of 24** | 18 of 24 |
+| Python | 11 of 18 | 7 of 18 | 14 of 18 |
+| C | 3 of 6 | 1 of 6 | 4 of 6 |
+| VRAM with 64K context | 9.9 GB | 7.7 GB | 17.8 GB |
+| Time for 24 runs | 262 minutes | 56 minutes | 379 minutes |
+| Minutes per solved problem | 18.7 | 7.0 | 21.0 |
+
+- **Bonsai 2.5** is [PrismML's Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF), the Q2_0 file, which runs in stock llama.cpp.
+- **Gemma 4 12B** is [Unsloth's UD-Q4_K_XL](https://huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF) of Google's QAT model, which was trained for 4 bits. It uses the sampling Google recommends: top-k 64.
+- **Qwen3.8 27B** is the [Q4_K_M from lmstudio-community](https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF).
+
+Bonsai wins by six, a bit more than the swing of about five that one run can show. Gemma is much quicker, though, and 7 of Bonsai's 24 answers ran out of room at 50,000 tokens. Crushed to three values, Bonsai kept 14 of its parent's 18, on a little over half the memory.
+
 ## Check the scores (no GPU)
 
 You need Python 3.9 or newer and Docker. This regrades the saved answers and takes a minute or two.
@@ -52,11 +71,12 @@ cd small-model-cage-match
 ./cagematch.py selftest     # every reference solution must pass
 ./cagematch.py grade        # regrade all 72 answers and print the scoreboard
 ./cagematch.py grade --set part3   # part three: gpt-oss's 48 answers
+./cagematch.py grade --set part4   # part four: Bonsai, Gemma and Qwen3.8's 72 answers
 ```
 
 ## Run the match yourself
 
-You need an NVIDIA card with 24 GB (16 GB should do for ISTA or gpt-oss), about 32 GB of RAM, and Docker for the grading.
+You need an NVIDIA card with 24 GB (16 GB should do for ISTA, gpt-oss, Bonsai or Gemma), about 32 GB of RAM, and Docker for the grading.
 
 **1. Build llama.cpp.** The match used commit `08c00f2be` (15 December 2026). Qwen4 needs a build from December 2026 or later.
 
@@ -71,7 +91,7 @@ export LLAMA_SERVER=$PWD/build/bin/llama-server
 **2. Download a model.** The script checks each file against the SHA-256 of the one I used.
 
 ```bash
-./download.sh ista      # or fable, stock or gptoss20
+./download.sh ista      # or fable, stock, gptoss20, bonsai25, gemma12 or qwen38
 ```
 
 | Model | Download | Time for 24 runs on a 3090 |
@@ -80,6 +100,9 @@ export LLAMA_SERVER=$PWD/build/bin/llama-server
 | `fable` | 31 GB | 26 minutes |
 | `stock` | 36 GB | 53 minutes |
 | `gptoss20` | 12 GB | 16 minutes (100 on high reasoning, as `gptoss20high`) |
+| `bonsai25` | 7.7 GB | 262 minutes |
+| `gemma12` | 6.7 GB | 56 minutes |
+| `qwen38` | 16.8 GB | 379 minutes |
 
 `ista` and `fable` share an 11.5 GB n-gram table, so the second of the two is a smaller download.
 
@@ -110,25 +133,28 @@ Useful options: `--task csv_parse` runs one problem, `--tries 5` adds seeds 3 to
 - **The problems** are in `tasks/`, one folder each, with the prompt, the test and a reference solution. Nine are in Python: a cron scheduler, an expiring cache, an interval set, a CSV parser, version ranges, a build planner, a calculator, a patch tool and a bug hunt. Three are in C: a ring buffer, a COBS codec and PPP framing.
 - **The model** sees only the prompt, once, with no tools and no second chance.
 - **A pass** means every check in that problem's test holds. There is no partial credit.
-- **Settings** are the same for every model: 64K context, q8_0 KV cache, temperature 1.0, top-p 0.95, top-k 20, default reasoning effort, up to 50,000 tokens per answer, seeds 1 and 2, MTP off. The one exception is sampling a model's makers ask for: gpt-oss uses top-p 1.0 and no top-k, as OpenAI recommends.
+- **Settings** are the same for every model: 64K context, q8_0 KV cache, temperature 1.0, top-p 0.95, top-k 20, default reasoning effort, up to 50,000 tokens per answer, seeds 1 and 2, MTP off. The one exception is sampling a model's makers ask for: gpt-oss uses top-p 1.0 and no top-k, as OpenAI recommends, and Gemma uses top-k 64, as Google recommends.
 - **The grader** runs each answer in a container with no network, a read-only disk, no privileges, and limits on memory and time. C code is compiled with the address and undefined-behavior sanitizers.
 - **The benefit of the doubt** goes to the model. Its own demo lines are dropped before grading, and if a C answer leaves out a struct that the prompt already showed, the grader puts it back. If a model corrects itself, its final version counts, and an answer written in pieces is put back together.
 
-Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/part3/` (gpt-oss, both reasoning levels) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
+Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/part3/` (gpt-oss, both reasoning levels), `answers/part4/` (Bonsai, Gemma and Qwen3.8) and `answers/mtp-on/`, with the model's reasoning included. Grades are in `results/`.
 
 ## What this doesn't show
 
-- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between.
+- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between. Bonsai against Gemma, at six, is probably real.
 - **It doesn't test the claim that 3-bit matches full precision.** ISTA-DASLab compares against the BF16 model, which needs 69 GB and doesn't fit on this card. They also used the highest reasoning effort and the full-size n-gram table.
 - **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
+- **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used, so the results check out. The newer file may score differently.
 - **The tests are public now,** so later models may have seen them in training. Trust results from older models more.
 
-## Three things worth a look
+## Four things worth a look
 
 **The comment that cost a point.** ISTA's second CSV parser works, but an example in its docstring contains `""hi"""`. Those three quotes end the docstring early, and the file won't run. Take the docstring out and the same code passes every check. It's in `answers/match/ista/csv_parse__2.json`.
 
 **The minus sign.** gpt-oss's first calculator can't read `2^-1`. Instead of 0.5 it stops with `Unexpected token ('OP', '-')`. Its second try gets it right. It's in `answers/part3/gptoss20/expr_eval__1.json`.
+
+**Sixteen minutes, no code.** Bonsai's first cron scheduler thinks for 16 minutes, reaches the 50,000-token limit and never writes any code. Gemma solves the same problem in under three. It's in `answers/part4/bonsai25/cron_next__1.json`.
 
 **MTP speculative decoding.** It is faster, about 140 to 170 tokens per second here, and it shouldn't change the answers. With it on, ISTA solved 11 instead of 17, while Fable solved 7 both ways. That could still be chance, so the match was run with it off. To try it, add `--mtp`:
 

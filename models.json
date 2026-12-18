@@ -3,28 +3,60 @@
     "about": "ISTA-DASLab GSQ-RCO IQ3_XXS, 3-bit (huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)",
     "gguf": "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
     "ngram": "models/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file",
-    "args": ["-ot", "per_layer_token_embd=CPU"]
+    "args": [
+      "-ot",
+      "per_layer_token_embd=CPU"
+    ]
   },
   "fable": {
     "about": "Fable-5 Coding Distilled IQ4_XS, 4-bit community tune (huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF)",
     "gguf": "models/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-IQ4_XS.gguf",
     "ngram": "models/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file",
-    "args": ["-ot", "per_layer_token_embd=CPU"]
+    "args": [
+      "-ot",
+      "per_layer_token_embd=CPU"
+    ]
   },
   "stock": {
     "about": "Stock Q4_K_M, 4-bit, with its own n-gram table inside (huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF)",
     "gguf": "models/Qwen4-35B-A3B-Q4_K_M.gguf",
-    "args": ["-ot", "per_layer_token_embd=CPU"]
+    "args": [
+      "-ot",
+      "per_layer_token_embd=CPU"
+    ]
   },
   "gptoss20": {
     "about": "gpt-oss-20b MXFP4, OpenAI's own 4-bit format, default (medium) reasoning, OpenAI's sampling (huggingface.co/lmstudio-community/gpt-oss-20b-GGUF)",
     "gguf": "models/gpt-oss-20b-MXFP4.gguf",
-    "sampling": {"top_p": 1.0, "top_k": 0}
+    "sampling": {
+      "top_p": 1.0,
+      "top_k": 0
+    }
   },
   "gptoss20high": {
     "about": "gpt-oss-20b MXFP4, as gptoss20 but with high reasoning (huggingface.co/lmstudio-community/gpt-oss-20b-GGUF)",
     "gguf": "models/gpt-oss-20b-MXFP4.gguf",
-    "sampling": {"top_p": 1.0, "top_k": 0},
-    "template": {"reasoning_effort": "high"}
+    "sampling": {
+      "top_p": 1.0,
+      "top_k": 0
+    },
+    "template": {
+      "reasoning_effort": "high"
+    }
+  },
+  "bonsai25": {
+    "about": "Ternary Bonsai 2.5 27B Q2_0 from PrismML: weights -1, 0 or +1 in a 2-bit file for stock llama.cpp, made from Qwen3.8-27B (huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF)",
+    "gguf": "models/Ternary-Bonsai-2.5-27B-Q2_0.gguf"
+  },
+  "gemma12": {
+    "about": "Gemma 4 12B QAT, Unsloth UD-Q4_K_XL, 4-bit, Google's sampling; the June 2026 upload, before Unsloth's July chat template update (huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF)",
+    "gguf": "models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "qwen38": {
+    "about": "Qwen3.8-27B Q4_K_M, 4-bit, dense, Bonsai 2.5's parent (huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF)",
+    "gguf": "models/Qwen3.8-27B-Q4_K_M.gguf"
   }
 }
