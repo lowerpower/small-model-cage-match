@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
@@ -25,7 +25,7 @@ ISTA and stock are one problem apart, which on a test this small is a draw. ISTA
 
 ## Part three: ISTA vs gpt-oss 20B
 
-gpt-oss 20B is OpenAI's open model from August 2025, and for a long time it was the one to run on a single card. Here it takes on ISTA, sixteen months newer. ISTA's 24 runs are the same ones as above.
+gpt-oss 20B is OpenAI's open model from August 2025, and for a long time it was the one to run on a single card. Here it takes on ISTA, sixteen months newer. ISTA's 24 runs are the same ones as above. Watch it on [YouTube](https://youtu.be/dos02w2hEp0).
 
 | | ISTA, 3-bit | gpt-oss 20B | gpt-oss 20B, high reasoning |
 |---|---|---|---|
