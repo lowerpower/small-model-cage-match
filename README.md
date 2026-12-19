@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
@@ -44,7 +44,7 @@ ISTA wins by five. On a test this size, one run can swing by about that much, so
 
 ## Part four: Bonsai 2.5 vs Gemma 4 12B
 
-How low can you go? Bonsai 2.5 takes a 27B model and stores every weight as -1, 0 or +1. Gemma 4 12B is less than half its size, at a normal 4 bits. Bonsai's parent, Qwen3.8 27B at 4 bits, ran too, for scale.
+How low can you go? Bonsai 2.5 takes a 27B model and stores every weight as -1, 0 or +1. Gemma 4 12B is less than half its size, at a normal 4 bits. Bonsai's parent, Qwen3.8 27B at 4 bits, ran too, for scale. Watch it on [YouTube](https://youtu.be/hTZU7lmeg18).
 
 | | Bonsai 2.5, ternary | Gemma 4 12B, 4-bit | Qwen3.8 27B, 4-bit (Bonsai's parent) |
 |---|---|---|---|
