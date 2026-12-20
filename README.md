@@ -61,6 +61,32 @@ How low can you go? Bonsai 2.5 takes a 27B model and stores every weight as -1, 
 
 Bonsai wins by six, a bit more than the swing of about five that one run can show. Gemma is much quicker, though, and 7 of Bonsai's 24 answers ran out of room at 50,000 tokens. Crushed to three values, Bonsai kept 14 of its parent's 18, on a little over half the memory.
 
+## Part five: DeepSeek R1 Distill 14B vs Gemma 4 12B
+
+In January 2025, DeepSeek's R1 Distill models put R1's reasoning into small Qwen models, and the name was everywhere. Here the 14B takes on Gemma 4 12B, part four's loser. Gemma's 24 runs are the same ones as in part four.
+
+| | R1 Distill 14B, 4-bit | Gemma 4 12B, 4-bit |
+|---|---|---|
+| **Solved** | **2 of 24** | **8 of 24** |
+| Python | 2 of 18 | 7 of 18 |
+| C | 0 of 6 | 1 of 6 |
+| VRAM with 64K context | 15.1 GB | 7.7 GB |
+| Time for 24 runs | 85 minutes | 56 minutes |
+
+- **R1 Distill 14B** is the [Q4_K_M from lmstudio-community](https://huggingface.co/lmstudio-community/DeepSeek-R1-Distill-Qwen-14B-GGUF), at temperature 0.6 as DeepSeek recommends. It solved only the expiring cache, on both tries.
+- **Every DeepSeek-named model scored 0 to 3:**
+
+| Model | Solved |
+|---|---|
+| R1 Distill 7B, 6-bit | 0 of 24 |
+| DeepSeek V4 Pro on Qwen3.5 4B, 4-bit (community distill) | 0 of 24 |
+| DeepSeek V4 Pro on Qwen3.5 9B, 4-bit (community distill, the original upload) | 0 of 24 |
+| DeepSeek V4 Pro on Qwen3.5 9B, 6-bit (its uncensored remix) | 0 of 24 |
+| R1 Distill 14B, 4-bit | 2 of 24 |
+| R1 Distill 32B, 4-bit (on the Mac Studio: it doesn't fit a 24 GB card at 64K context) | 3 of 24 |
+
+The "DeepSeek V4 Pro" models are community distills onto Qwen3.5, not DeepSeek's own releases. All their answers are in `answers/part5`.
+
 ## Part six: Inkling 2 Mini vs stock Qwen4
 
 Inkling 2 Mini came out of Thinking Machines on 20 November 2026. Here it takes on the stock 4-bit Qwen4 from part two. The stock model's 24 runs are the same ones as above.
@@ -98,6 +124,29 @@ ISTA-DASLab's card says their 3-bit build reaches 100.2% of the full-size model'
 
 Six problems in 60 is a clearer gap than any single 24-run match here, but part of it could still be luck.
 
+## Part eight: Glimmer 1.5 vs Inkling 2 Mini, for the title
+
+Meta released Muse Glimmer 1.5, a dense 30B open-weights model, on 18 December 2026. Two days later it took on the champ, Inkling 2 Mini, on the same RTX 3090, with five tries each for the title. Inkling's tries 1 and 2 are the same runs as in part six.
+
+| | Glimmer 1.5, 4-bit | Inkling 2 Mini, 4-bit |
+|---|---|---|
+| **Solved, all 60 runs** | **58 of 60** | **50 of 60** |
+| Tries 1 and 2 | 23 of 24 | 21 of 24 |
+| Tries 3 to 5 | 35 of 36 | 29 of 36 |
+| Python | 44 of 45 | 41 of 45 |
+| C | 14 of 15 | 9 of 15 |
+| Runs at the 50,000-token limit | 0 | 7 |
+| Tokens, all 60 runs | 655,286 | 1,299,318 |
+| VRAM with 64K context | 15.0 GB | 18.0 GB |
+| Time for 60 runs | 255 minutes | 260 minutes |
+
+- **Glimmer 1.5** is [Meta's own INT4 GGUF](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) (Q4_K), at top-k 64 as Meta recommends, with its speed-up draft model off. Its chat template defaults to reasoning effort xhigh, so the default reasoning here is its highest setting.
+- **The COBS codec decided it.** Glimmer passed it on 4 of 5 tries. Inkling went 0 for 5: four answers ran out of room at 50,000 tokens and one failed a test. They're in `answers/part8/*/c_cobs__*.json`.
+- **Full size, on the Mac Studio:** the [BF16 GGUF](https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF) solved all 24 of tries 1 and 2. Meta's 4-bit file solved 23.
+- **Meta's chart** has Glimmer 1.5 at 74.1 and Inkling at 48.2 on DeepSWE v1.1, a different test. Here the gap is smaller, but the winner is the same.
+
+Eight problems in 60 is wider than part seven's six, and Glimmer led in both batches.
+
 ## Check the scores (no GPU)
 
 You need Python 3.9 or newer and Docker. This regrades the saved answers and takes a minute or two.
@@ -109,8 +158,10 @@ cd small-model-cage-match
 ./cagematch.py grade        # regrade all 72 answers and print the scoreboard
 ./cagematch.py grade --set part3   # part three: gpt-oss's 48 answers
 ./cagematch.py grade --set part4   # part four: Bonsai, Gemma and Qwen3.8's 72 answers
+./cagematch.py grade --set part5   # part five: the DeepSeek-named models, 24 answers each
 ./cagematch.py grade --set part6   # part six: Inkling's 24 answers
 ./cagematch.py grade --set part7   # part seven: ISTA and full size, 60 answers each
+./cagematch.py grade --set part8   # part eight: Glimmer 1.5 and Inkling, 60 each, and Glimmer at BF16, 24
 ```
 
 ## Run the match yourself
@@ -182,12 +233,12 @@ Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/
 
 ## What this doesn't show
 
-- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between. Bonsai against Gemma, at six, is probably real. Inkling against stock, at three, is not.
+- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between. Bonsai against Gemma, at six, is probably real. Inkling against stock, at three, is not. Glimmer against Inkling, 58 to 50 over 60 runs each, is real.
 - **Part seven only partly tests the claim that 3-bit matches full precision.** The BF16 model doesn't fit on this card, so it ran on a Mac Studio, at the default reasoning, with ISTA on the smaller n-gram table. ISTA-DASLab used the highest reasoning effort and the full-size table.
 - **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
 - **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used. I reran all 24 on the July file, and the answers came back word for word the same, reasoning included, so Gemma's 8 holds on either file.
-- **The tests are public now,** so later models may have seen them in training. Trust results from older models more.
+- **The tests are public now,** so later models may have seen them in training. Trust results from older models more. They went public on 16 December 2026, two days before Glimmer 1.5 came out.
 
 ## Four things worth a look
 

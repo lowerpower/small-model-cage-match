@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full
+# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p models
 get() {   # repo, path in the repo, sha256, revision (default main)
@@ -21,5 +21,13 @@ case "${1:-}" in
   inkling2) get lmstudio-community/Inkling-2-Mini-GGUF Inkling-2-Mini-Q4_K_M.gguf dac3702abcb5684cbcb1fbd148d94b2d531283be974630ac61964d194db483de ;;                                                 # 17.5 GB
   qwen4full) for x in 1:395c2816afa6350a6ad980d892c562912962d59c3057bde68c186536ead23bf1 2:abb6e4ca93dbed61788cddb2d27e2c9d1f8b75997a86637c54a234b05d79bbb4 3:44bd68cdb9d018921156a0f8616163ca89876c37f61152f8ecb88f6496d11dc9; do
       get unsloth/Qwen4-35B-A3B-GGUF "BF16/Qwen4-35B-A3B-BF16-0000${x%%:*}-of-00003.gguf" "${x#*:}"; done ;;                                                            # 113 GB, needs 96 GB of memory
-  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full"; exit 2 ;;
+  r1d14) get lmstudio-community/DeepSeek-R1-Distill-Qwen-14B-GGUF DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf 4b90205bacb6938e72196dbb84cd2a79987b2f93efc270496832963e8d0f56af ;;   # 9.0 GB
+  r1d7) get lmstudio-community/DeepSeek-R1-Distill-Qwen-7B-GGUF DeepSeek-R1-Distill-Qwen-7B-Q6_K.gguf b05e9a3c531cf0ff7ba3ab96c78bfdb68a664e50859ac1245d6322873ff21a7b ;;   # 6.3 GB
+  r1d32) get lmstudio-community/DeepSeek-R1-Distill-Qwen-32B-GGUF DeepSeek-R1-Distill-Qwen-32B-Q4_K_M.gguf d0f0b016bb20e4e9f4978ef82123240a7f31750f675154e469664b8f292a0f1a ;;   # 19.9 GB, run on a Mac Studio
+  deepseek4) get mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-i1-GGUF DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.i1-Q4_K_S.gguf 91cabe9561127ba98dfed2125d9f5dd79af6882ded94e50e30e68b083cd823fc ;;   # 2.6 GB
+  deepseek9orig) get Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B-MTP-GGUF DeepSeek-V4-Pro-Qwen3.5-9B-MTP-Q4_K_M.gguf afa0567da6353443c40b2560c20f52ed743a7a105dedf288fb26be00fb78e176 ;;   # 5.8 GB
+  deepseek9) get mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q6_K.gguf a0abb45272377b819c80dcf666e32f5249e7afda1f22cd1bed930baa35a785da ;;   # 7.6 GB
+  glimmer15) get meta-models/Muse-Glimmer-1.5-30B-GGUF Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91 ;;   # 15.7 GB
+  glimmer15bf16) get ggml-org/Muse-Glimmer-1.5-30B-GGUF Muse-Glimmer-1.5-30B-BF16.gguf 651f3e7ef198452db679b9c8d45f77a04dc74d8a8d60df0a569a4440044deecb ;;   # 55.7 GB, run on a Mac Studio
+  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16"; exit 2 ;;
 esac

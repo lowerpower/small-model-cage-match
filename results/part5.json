@@ -1,0 +1,1442 @@
+[
+ {
+  "model": "deepseek4",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 325.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^\nNameError: name 'next_run' is not defined"
+ },
+ {
+  "model": "deepseek4",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 45207,
+  "seconds": 289.1,
+  "error": "File \"/w/t.py\", line 6\n    raise ValueError(\"Empty field\")\n    ^\nIndentationError: expected an indented block after 'if' statement on line 5"
+ },
+ {
+  "model": "deepseek4",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20546,
+  "seconds": 117.7,
+  "error": "File \"/w/t.py\", line 10\n    if capacity < 1:\n    ^\nIndentationError: expected an indented block after function definition on line 9"
+ },
+ {
+  "model": "deepseek4",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13810,
+  "seconds": 76.9,
+  "error": "File \"/w/t.py\", line 8\n    if capacity < 1:\n    ^\nIndentationError: expected an indented block after function definition on line 7"
+ },
+ {
+  "model": "deepseek4",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 40398,
+  "seconds": 252.2,
+  "error": "File \"/w/t.py\", line 5\n    self.intervals = []\n    ^\nIndentationError: expected an indented block after function definition on line 4"
+ },
+ {
+  "model": "deepseek4",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 24198,
+  "seconds": 141.1,
+  "error": "File \"/w/t.py\", line 7\n    self.intervals = []\n    ^\nIndentationError: expected an indented block after function definition on line 6"
+ },
+ {
+  "model": "deepseek4",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 40313,
+  "seconds": 252.4,
+  "error": "File \"/w/t.py\", line 33\n    char = text[pos]\n    ^\nIndentationError: expected an indented block after 'while' statement on line 32"
+ },
+ {
+  "model": "deepseek4",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 326.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "deepseek4",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 39487,
+  "seconds": 246.4,
+  "error": "File \"/w/t.py\", line 5\n    core, prerelease_str = version.split('-', 1)\n    ^\nIndentationError: expected an indented block after 'if' statement on line 4"
+ },
+ {
+  "model": "deepseek4",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 42854,
+  "seconds": 271.8,
+  "error": "File \"/w/t.py\", line 14\n    part = part.strip()\n    ^\nIndentationError: expected an indented block after 'for' statement on line 13"
+ },
+ {
+  "model": "deepseek4",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 41598,
+  "seconds": 261.7,
+  "error": "File \"/w/t.py\", line 8\n    super().__init__(cycle)\n    ^\nIndentationError: expected an indented block after function definition on line 7"
+ },
+ {
+  "model": "deepseek4",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20967,
+  "seconds": 120.5,
+  "error": "File \"/w/t.py\", line 4\n    super().__init__(str(cycle))\n    ^\nIndentationError: expected an indented block after function definition on line 3"
+ },
+ {
+  "model": "deepseek4",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 36877,
+  "seconds": 227.6,
+  "error": "File \"/w/t.py\", line 14\n    variables = {}\n    ^\nIndentationError: expected an indented block after 'if' statement on line 13"
+ },
+ {
+  "model": "deepseek4",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 326.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "deepseek4",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 325.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "deepseek4",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 326.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "deepseek4",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 30856,
+  "seconds": 185.8,
+  "error": "File \"/w/t.py\", line 8\n    it = iter(s)\n    ^\nIndentationError: expected an indented block after 'for' statement on line 7"
+ },
+ {
+  "model": "deepseek4",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 32375,
+  "seconds": 196.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 53, in <module>\n    assert list(M([[1,4],[2,3],[]]))==[1,2,3,4] and list(M([]))==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "deepseek4",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20467,
+  "seconds": 117.0,
+  "error": "     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:108:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:111:5: error: unknown type name 'uint8_t'\n  111 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:111:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "deepseek4",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 47147,
+  "seconds": 304.7,
+  "error": "presents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==12==ABORTING"
+ },
+ {
+  "model": "deepseek4",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 325.4,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "deepseek4",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19234,
+  "seconds": 109.6,
+  "error": "t: /w/t.c:56: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "deepseek4",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 326.5,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "deepseek4",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 46377,
+  "seconds": 298.7,
+  "error": "/w/t.c: In function 'hdlc_unescape':\n/w/t.c:12:7: error: too many decimal points in number\n   12 |  case 0x10..0x1F: /* < 0x20 */\n      |       ^~~~~~~~~~\n/w/t.c: In function 'main':\n/w/t.c:195:12: warning: implicit declaration of function 'hdlc_encode' [-Wimplicit-function-declaration]\n  195 |   size_t n=hdlc_encode((const uint8_t*)\"123456789\",9,o,sizeof o); assert(n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90); assert(fcs((const uint8_t*)\"123456789\",9)==0x906E);\n      |            ^~~~~~~~~~~"
+ },
+ {
+  "model": "deepseek9",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 22394,
+  "seconds": 227.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 96, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 85, in next_run\n    if matches(start_dt):\n       ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 74, in matches\n    minute_ok = parsed_fields[0][0] is not None and dt.minute in parsed_fields[0][0]\n                ~~~~~~~~~~~~~^^^\nIndexError: list index out of range"
+ },
+ {
+  "model": "deepseek9",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20070,
+  "seconds": 201.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 102, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 73, in next_run\n    raise ValueError(f'Expression must have 5 fields, got {len(parts)}')\nValueError: Expression must have 5 fields, got 1"
+ },
+ {
+  "model": "deepseek9",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9204,
+  "seconds": 90.6,
+  "error": "File \"/w/t.py\", line 7\n    if capacity < 1:\n    ^\nIndentationError: expected an indented block after function definition on line 6"
+ },
+ {
+  "model": "deepseek9",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6426,
+  "seconds": 62.3,
+  "error": "File \"/w/t.py\", line 13\n    if capacity < 1:\n    ^\nIndentationError: expected an indented block after function definition on line 12"
+ },
+ {
+  "model": "deepseek9",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18998,
+  "seconds": 191.1,
+  "error": "File \"/w/t.py\", line 7\n    self.intervals = [] # list of (start, end)\n    ^\nIndentationError: expected an indented block after function definition on line 6"
+ },
+ {
+  "model": "deepseek9",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 543.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "deepseek9",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 545.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "deepseek9",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 41864,
+  "seconds": 445.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 61, in <module>\n    assert P(\"\")==[] and P(\"a,b\\n\")==[[\"a\",\"b\"]] and P(\"a,b\")==[[\"a\",\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "deepseek9",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20746,
+  "seconds": 209.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 155, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 2, in satisfies\n    v = _parse_version(version)\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 37, in _parse_version\n    return (major_int, minor_int, patch_int, prerelease)\n            ^^^^^^^^^\nUnboundLocalError: cannot access local variable 'major_int' where it is not associated with a value"
+ },
+ {
+  "model": "deepseek9",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 24015,
+  "seconds": 244.2,
+  "error": "File \"/w/t.py\", line 31\n    \"\"\"\n    ^\nIndentationError: expected an indented block after function definition on line 30"
+ },
+ {
+  "model": "deepseek9",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16851,
+  "seconds": 168.2,
+  "error": "timed out after 90 seconds"
+ },
+ {
+  "model": "deepseek9",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17665,
+  "seconds": 176.3,
+  "error": "File \"/w/t.py\", line 4\n    super().__init__(f\"Cycle detected: {cycle}\")\n    ^\nIndentationError: expected an indented block after function definition on line 3"
+ },
+ {
+  "model": "deepseek9",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 545.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "deepseek9",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18942,
+  "seconds": 189.9,
+  "error": "File \"/w/t.py\", line 5\n    variables = {}\n    ^\nIndentationError: expected an indented block after 'if' statement on line 4"
+ },
+ {
+  "model": "deepseek9",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 31812,
+  "seconds": 331.0,
+  "error": "File \"/w/t.py\", line 13\n    line = lines[i]\n    ^\nIndentationError: expected an indented block after 'while' statement on line 12"
+ },
+ {
+  "model": "deepseek9",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 35444,
+  "seconds": 371.6,
+  "error": "File \"/w/t.py\", line 17\n    line = patch_lines[i]\n    ^\nIndentationError: expected an indented block after 'while' statement on line 16"
+ },
+ {
+  "model": "deepseek9",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 545.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    M=merge_sorted\n      ^^^^^^^^^^^^\nNameError: name 'merge_sorted' is not defined"
+ },
+ {
+  "model": "deepseek9",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15463,
+  "seconds": 153.8,
+  "error": "File \"/w/t.py\", line 8\n    it = iter(s)\n    ^\nIndentationError: expected an indented block after 'for' statement on line 7"
+ },
+ {
+  "model": "deepseek9",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11394,
+  "seconds": 111.9,
+  "error": "     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:107:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:110:5: error: unknown type name 'uint8_t'\n  110 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:110:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "deepseek9",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15296,
+  "seconds": 151.7,
+  "error": " wchar_t *__restrict __src,\n      | ^~~~~\n/usr/include/x86_64-linux-gnu/bits/stdlib.h:143:1: error: static declaration of 'wcstombs' follows non-static declaration\n/usr/include/stdlib.h:1077:15: note: previous declaration of 'wcstombs' with type 'size_t(char * restrict,  const wchar_t * restrict,  size_t)' {aka 'long unsigned int(char * restrict,  const int * restrict,  long unsigned int)'}\n 1077 | extern size_t wcstombs (char *__restrict __s,\n      |               ^~~~~~~~\n/w/t.c:158:3: error: expected declaration or statement at end of input\n  158 |   puts(\"PASS\"); return 0; }\n      |   ^~~~"
+ },
+ {
+  "model": "deepseek9",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20824,
+  "seconds": 210.1,
+  "error": "t: /w/t.c:73: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "deepseek9",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 32728,
+  "seconds": 340.7,
+  "error": "ning: assignment to 'size_t' {aka 'long unsigned int'} from 'uint8_t *' {aka 'unsigned char *'} makes integer from pointer without a cast [-Wint-conversion]\n   53 |  out = buffer_start;\n      |      ^\n/w/t.c:57:5: error: array subscript is not an integer\n   57 |  dst[data_ptr] = c;\n      |     ^\n/w/t.c:64:47: warning: comparison between pointer and integer\n   64 |  if (buffer_start - 1 < 0 || buffer_start - 1 >= dst_cap) return 0;\n      |                                               ^~\n/w/t.c:66:5: error: array subscript is not an integer\n   66 |  dst[buffer_start - 1] = header;\n      |     ^"
+ },
+ {
+  "model": "deepseek9",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 545.5,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "deepseek9",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 545.7,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 29364,
+  "seconds": 257.5,
+  "error": "File \"/w/t.py\", line 15\n    field = field.strip()\n    ^\nIndentationError: expected an indented block after function definition on line 14"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 467.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^\nNameError: name 'next_run' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5589,
+  "seconds": 45.6,
+  "error": "File \"/w/t.py\", line 8\n    if capacity < 1:\n    ^\nIndentationError: expected an indented block after function definition on line 7"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 467.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 6, in <module>\n    c=C(); k=TTLCache(2,10,c)\n             ^^^^^^^^\nNameError: name 'TTLCache' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 37273,
+  "seconds": 334.3,
+  "error": "File \"/w/t.py\", line 3\n    self._intervals = []\n    ^\nIndentationError: expected an indented block after function definition on line 2"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 22739,
+  "seconds": 196.1,
+  "error": "File \"/w/t.py\", line 3\n    self._intervals = []\n    ^\nIndentationError: expected an indented block after function definition on line 2"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 467.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 467.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 468.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 3, in <module>\n    S=satisfies\n      ^^^^^^^^^\nNameError: name 'satisfies' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12597,
+  "seconds": 105.5,
+  "error": "File \"/w/t.py\", line 22\n    return False\n    ^\nIndentationError: expected an indented block after 'if' statement on line 21"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16332,
+  "seconds": 137.8,
+  "error": "File \"/w/t.py\", line 4\n    super().__init__(\"Cycle detected\")\n    ^\nIndentationError: expected an indented block after function definition on line 3"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19666,
+  "seconds": 167.6,
+  "error": "File \"/w/t.py\", line 7\n    self.cycle = cycle\n    ^\nIndentationError: expected an indented block after function definition on line 6"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 467.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 467.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 27564,
+  "seconds": 241.2,
+  "error": "File \"/w/t.py\", line 16\n    orig_lines = []\n    ^\nIndentationError: expected an indented block after 'if' statement on line 11"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 36544,
+  "seconds": 328.8,
+  "error": "File \"/w/t.py\", line 9\n    original_lines = original.split('\\n')\n    ^\nIndentationError: expected an indented block after 'if' statement on line 8"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15811,
+  "seconds": 133.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 60, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 468.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    M=merge_sorted\n      ^^^^^^^^^^^^\nNameError: name 'merge_sorted' is not defined"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2895,
+  "seconds": 23.5,
+  "error": "     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:103:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:106:5: error: unknown type name 'uint8_t'\n  106 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:106:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 468.4,
+  "error": "xt+0x3af): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:16:(.text+0x3d6): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:17:(.text+0x409): undefined reference to `ring_init'\n/usr/bin/ld: /w/t.c:19:(.text+0x701): undefined reference to `ring_write'\n/usr/bin/ld: /w/t.c:21:(.text+0xa1d): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:22:(.text+0xbcf): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:20:(.text+0xc4e): undefined reference to `ring_read'\n/usr/bin/ld: /w/t.c:21:(.text+0xd80): undefined reference to `ring_peek'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 467.5,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 32272,
+  "seconds": 287.1,
+  "error": "                                                      ^~~~~~~~~~~\n/w/t.c:97:173: warning: implicit declaration of function 'cobs_decode' [-Wimplicit-function-declaration]\n   97 | static void chk(const char*in,size_t n,const char*out,size_t m){ uint8_t e[2048],d[2048]; assert(cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)); assert(cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)); }\n      |                                                                                                                                                                             ^~~~~~~~~~~"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3908,
+  "seconds": 32.0,
+  "error": "| static long feed(hdlc_rx_t*r,const uint8_t*p,size_t n,int*bad,int*good){ long last=0; for(size_t i=0;i<n;i++){ long x=hdlc_rx_byte(r,p[i]); if(x<0)++*bad; if(x>0){++*good; last=x;} } return last; }\n      |             ^~~~\n/w/t.c:243:17: error: invalid storage class for function 'fcs'\n  243 | static uint16_t fcs(const uint8_t*p,size_t n){ uint16_t f=0xFFFF; while(n--){ f^=*p++; for(int i=0;i<8;i++) f=f&1?(f>>1)^0x8408:f>>1; } return f^0xFFFF; }\n      |                 ^~~\n/w/t.c:257:3: error: expected declaration or statement at end of input\n  257 |   puts(\"PASS\"); return 0; }\n      |   ^~~~"
+ },
+ {
+  "model": "deepseek9orig",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 22939,
+  "seconds": 198.2,
+  "error": "| static long feed(hdlc_rx_t*r,const uint8_t*p,size_t n,int*bad,int*good){ long last=0; for(size_t i=0;i<n;i++){ long x=hdlc_rx_byte(r,p[i]); if(x<0)++*bad; if(x>0){++*good; last=x;} } return last; }\n      |             ^~~~\n/w/t.c:211:17: error: invalid storage class for function 'fcs'\n  211 | static uint16_t fcs(const uint8_t*p,size_t n){ uint16_t f=0xFFFF; while(n--){ f^=*p++; for(int i=0;i<8;i++) f=f&1?(f>>1)^0x8408:f>>1; } return f^0xFFFF; }\n      |                 ^~~\n/w/t.c:225:3: error: expected declaration or statement at end of input\n  225 |   puts(\"PASS\"); return 0; }\n      |   ^~~~"
+ },
+ {
+  "model": "r1d14",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11741,
+  "seconds": 190.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 97, in <module>\n    assert next_run(\"*/15 9-17 * * 1-5\", D(2026,12,18,17,45)) == D(2026,12,21,9,0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d14",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13143,
+  "seconds": 221.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 92, in <module>\n    assert next_run(\"*/15 9-17 * * 1-5\", D(2026,12,18,17,45)) == D(2026,12,21,9,0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 47, in next_run\n    allowed_minutes = parse_field(fields[0], 0, 59)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 21, in parse_field\n    start = int(base_part)\n            ^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '*'"
+ },
+ {
+  "model": "r1d14",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10714,
+  "seconds": 173.5,
+  "error": ""
+ },
+ {
+  "model": "r1d14",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10343,
+  "seconds": 167.2,
+  "error": ""
+ },
+ {
+  "model": "r1d14",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9076,
+  "seconds": 143.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 104, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "r1d14",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9690,
+  "seconds": 154.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 94, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "r1d14",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17640,
+  "seconds": 315.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 94, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d14",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19028,
+  "seconds": 347.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 86, in <module>\n    assert P(\"\")==[] and P(\"a,b\\n\")==[[\"a\",\"b\"]] and P(\"a,b\")==[[\"a\",\"b\"]]\n                                                     ^^^^^^^^\n  File \"/w/t.py\", line 55, in parse_csv\n    elif delimiter_pos < line_end_pos:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'int' and 'NoneType'"
+ },
+ {
+  "model": "r1d14",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16572,
+  "seconds": 293.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 170, in <module>\n    assert S(\"1.9.0\",\"^1.2.3\") and not S(\"2.0.0\",\"^1.2.3\") and not S(\"1.2.2\",\"^1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d14",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20729,
+  "seconds": 388.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 162, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n                                  ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 134, in satisfies\n    comp_version = parse_version(comp_version_str)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 5, in parse_version\n    main_parts = list(map(int, main_part.split('.')))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '=1'"
+ },
+ {
+  "model": "r1d14",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12591,
+  "seconds": 210.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 112, in <module>\n    cyc({\"a\":[\"b\"],\"b\":[\"c\"],\"c\":[\"a\"]}); cyc({\"s\":[\"a\"],\"a\":[\"b\"],\"b\":[\"a\",\"x\"],\"t\":[\"s\"]})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 109, in cyc\n    assert all(c[i+1] in d.get(c[i],[]) for i in range(len(c)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d14",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11548,
+  "seconds": 190.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 75, in <module>\n    assert B({\"app\":[\"lib\",\"util\"],\"lib\":[\"core\"],\"util\":[\"core\",\"core\"]})==[[\"core\"],[\"lib\",\"util\"],[\"app\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 56, in build_waves\n    in_degree = {x: len(set(deps[x])) for x in all_targets}\n                            ~~~~^^^\nKeyError: 'core'"
+ },
+ {
+  "model": "r1d14",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17355,
+  "seconds": 309.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 200, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n       ^^^^^^^^^^\n  File \"/w/t.py\", line 189, in evaluate\n    tokens = tokenize(expr)\n             ^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 28, in tokenize\n    c = expr[i]\n        ~~~~^^^\nIndexError: string index out of range"
+ },
+ {
+  "model": "r1d14",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14482,
+  "seconds": 249.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 194, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n       ^^^^^^^^^^\n  File \"/w/t.py\", line 185, in evaluate\n    return evaluate_postfix(postfix, variables)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 179, in evaluate_postfix\n    raise ValueError('Invalid expression')\nValueError: Invalid expression"
+ },
+ {
+  "model": "r1d14",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 21017,
+  "seconds": 394.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 114, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 98, in apply_patch\n    raise ValueError('Context line does not match original')\nValueError: Context line does not match original"
+ },
+ {
+  "model": "r1d14",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16343,
+  "seconds": 288.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 103, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 57, in apply_patch\n    raise ValueError('Hunk starts outside the file')\nValueError: Hunk starts outside the file"
+ },
+ {
+  "model": "r1d14",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8479,
+  "seconds": 134.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 60, in <module>\n    assert list(M([[None,1],[0,2]],key=lambda x:-1 if x is None else x))==[None,0,1,2]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d14",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6917,
+  "seconds": 107.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 46, in <module>\n    assert [(d[\"k\"],d[\"s\"]) for d in M([a,b],key=lambda d:d[\"k\"])]==[(1,\"a\"),(1,\"b\"),(2,\"a\"),(2,\"b\")]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 11, in merge_sorted\n    heapq.heapify(heap)\nTypeError: '<' not supported between instances of 'dict' and 'dict'"
+ },
+ {
+  "model": "r1d14",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6600,
+  "seconds": 101.0,
+  "error": "/w/t.c:1:10: fatal error:  memcpy.h: No such file or directory\n    1 | #include < memcpy.h>\n      |          ^~~~~~~~~~~\ncompilation terminated."
+ },
+ {
+  "model": "r1d14",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1462,
+  "seconds": 20.8,
+  "error": "/w/t.c:1:10: fatal error:  memcpy.h: No such file or directory\n    1 | #include < memcpy.h>\n      |          ^~~~~~~~~~~\ncompilation terminated."
+ },
+ {
+  "model": "r1d14",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12557,
+  "seconds": 209.6,
+  "error": "                                            ^~~~~~~\n/w/t.c:157:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:157:83: error: unknown type name 'uint8_t'\n  157 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:157:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "r1d14",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11025,
+  "seconds": 180.3,
+  "error": "t: /w/t.c:118: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "r1d14",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10571,
+  "seconds": 172.6,
+  "error": "/w/t.c: In function 'hdlc_encode':\n/w/t.c:14:13: error: unknown type name 'bool'\n   14 |             bool b = (byte >> bit) & 1;\n      |             ^~~~\n/w/t.c:4:1: note: 'bool' is defined in header '<stdbool.h>'; did you forget to '#include <stdbool.h>'?\n    3 | #include <string.h>\n  +++ |+#include <stdbool.h>\n    4 | \n/w/t.c: In function 'hdlc_rx_byte':\n/w/t.c:121:17: error: unknown type name 'bool'\n  121 |                 bool b = (byte >> bit) & 1;\n      |                 ^~~~\n/w/t.c:121:17: note: 'bool' is defined in header '<stdbool.h>'; did you forget to '#include <stdbool.h>'?"
+ },
+ {
+  "model": "r1d14",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9902,
+  "seconds": 160.5,
+  "error": "declaration of function 'hdlc_encode' [-Wimplicit-function-declaration]\n  180 |   size_t n=hdlc_encode((const uint8_t*)\"123456789\",9,o,sizeof o); assert(n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90); assert(fcs((const uint8_t*)\"123456789\",9)==0x906E);\n      |            ^~~~~~~~~~~\n/w/t.c:183:3: warning: implicit declaration of function 'hdlc_rx_init'; did you mean 'hdlc_rx_byte'? [-Wimplicit-function-declaration]\n  183 |   hdlc_rx_init(&r,b,sizeof b); assert(feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4));\n      |   ^~~~~~~~~~~~\n      |   hdlc_rx_byte"
+ },
+ {
+  "model": "r1d32",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14588,
+  "seconds": 376.9,
+  "error": ""
+ },
+ {
+  "model": "r1d32",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12614,
+  "seconds": 321.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 111, in <module>\n    assert next_run(\"30 6 * * 7\", D(2026,12,15)) == D(2026,12,20,6,30)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 97, in next_run\n    raise ValueError('No match within 5 years.')\nValueError: No match within 5 years."
+ },
+ {
+  "model": "r1d32",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8902,
+  "seconds": 221.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 83, in <module>\n    k.put(\"c\",3); assert \"b\" not in k and k.get(\"a\")==1 and k.get(\"c\")==3\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d32",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9207,
+  "seconds": 229.5,
+  "error": ""
+ },
+ {
+  "model": "r1d32",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12205,
+  "seconds": 309.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 75, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "r1d32",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8072,
+  "seconds": 199.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 86, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "r1d32",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12901,
+  "seconds": 329.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 63, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d32",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10293,
+  "seconds": 258.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 64, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d32",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18337,
+  "seconds": 485.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 128, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d32",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18037,
+  "seconds": 476.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 146, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d32",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13960,
+  "seconds": 358.9,
+  "error": ""
+ },
+ {
+  "model": "r1d32",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12375,
+  "seconds": 314.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 91, in <module>\n    cyc({\"a\":[\"b\"],\"b\":[\"c\"],\"c\":[\"a\"]}); cyc({\"s\":[\"a\"],\"a\":[\"b\"],\"b\":[\"a\",\"x\"],\"t\":[\"s\"]})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 88, in cyc\n    assert all(c[i+1] in d.get(c[i],[]) for i in range(len(c)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d32",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14676,
+  "seconds": 379.0,
+  "error": "rse_term()\n          ^^^^^^^^^^^^\n  File \"/w/t.py\", line 32, in parse_term\n    while peek() in '*%/':\n          ^^^^^^^^^^^^^^^\nTypeError: 'in <string>' requires string as left operand, not NoneType\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/w/t.py\", line 208, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n       ^^^^^^^^^^\n  File \"/w/t.py\", line 145, in evaluate\n    raise ValueError('Internal error during evaluation')\nValueError: Internal error during evaluation"
+ },
+ {
+  "model": "r1d32",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1573.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "r1d32",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16259,
+  "seconds": 424.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 73, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 12, in apply_patch\n    old_part, new_part = header.split(' +')\n    ^^^^^^^^^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 1)"
+ },
+ {
+  "model": "r1d32",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20248,
+  "seconds": 541.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 123, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 94, in apply_patch\n    raise ValueError('Context line in new part does not match new_block')\nValueError: Context line in new part does not match new_block"
+ },
+ {
+  "model": "r1d32",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6499,
+  "seconds": 159.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 52, in <module>\n    assert [(d[\"k\"],d[\"s\"]) for d in M([a,b],key=lambda d:d[\"k\"])]==[(1,\"a\"),(1,\"b\"),(2,\"a\"),(2,\"b\")]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 11, in merge_sorted\n    heapq.heapify(heap)\nTypeError: '<' not supported between instances of 'dict' and 'dict'"
+ },
+ {
+  "model": "r1d32",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7117,
+  "seconds": 175.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 54, in <module>\n    assert list(M([[None,1],[0,2]],key=lambda x:-1 if x is None else x))==[None,0,1,2]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d32",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1429,
+  "seconds": 34.4,
+  "error": "t: /w/t.c:92: main: Assertion `ring_read(&r,t,3)==3&&!memcmp(t,\"abc\",3)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "r1d32",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1683,
+  "seconds": 40.5,
+  "error": "|     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:99:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:102:5: error: unknown type name 'uint8_t'\n  102 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:102:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "r1d32",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6141,
+  "seconds": 150.1,
+  "error": "                                            ^~~~~~~\n/w/t.c:106:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:106:83: error: unknown type name 'uint8_t'\n  106 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:106:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "r1d32",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8491,
+  "seconds": 210.7,
+  "error": "                                               ^~~~~~~\n/w/t.c:86:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:86:83: error: unknown type name 'uint8_t'\n   86 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:86:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "r1d32",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2021,
+  "seconds": 48.7,
+  "error": "t: /w/t.c:151: main: Assertion `hdlc_encode((const uint8_t*)\"123456789\",9,o,12)==0&&hdlc_encode((const uint8_t*)\"123456789\",9,o,13)==13' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "r1d32",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1747,
+  "seconds": 42.2,
+  "error": "t: /w/t.c:136: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "r1d7",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16541,
+  "seconds": 168.3,
+  "error": "File \"/w/t.py\", line 99\n    cron\u8868\u8fbe parsing issues, but assuming cron_fields is correctly split\n           ^^^^^^^\nSyntaxError: invalid syntax"
+ },
+ {
+  "model": "r1d7",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16920,
+  "seconds": 172.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 193, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 178, in next_run\n    if not matches_hour(hour_val, expr[1]):\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 66, in matches_hour\n    elif int(part) == value:\n         ^^^^^^^^^\nValueError: invalid literal for int() with base 10: ''"
+ },
+ {
+  "model": "r1d7",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10903,
+  "seconds": 104.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 54, in <module>\n    k.put(\"c\",3); assert \"b\" not in k and k.get(\"a\")==1 and k.get(\"c\")==3\n                         ^^^^^^^^^^^^\nTypeError: argument of type 'TTLCache' is not iterable"
+ },
+ {
+  "model": "r1d7",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8894,
+  "seconds": 83.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 72, in <module>\n    k.put(\"a\",1); k.put(\"b\",2); assert k.get(\"a\")==1\n                                       ^^^^^^^^^^\n  File \"/w/t.py\", line 21, in get\n    self._order.pop(index)\nTypeError: deque.pop() takes no arguments (1 given)"
+ },
+ {
+  "model": "r1d7",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14508,
+  "seconds": 144.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 98, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                 ^^^^^^^^^^\n  File \"/w/t.py\", line 20, in add\n    self.intervals[pos] = (merged_start, merged_end)\n    ~~~~~~~~~~~~~~^^^^^\nIndexError: list assignment index out of range"
+ },
+ {
+  "model": "r1d7",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17690,
+  "seconds": 181.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 70, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                 ^^^^^^^^^^\n  File \"/w/t.py\", line 20, in add\n    current_start, current_end = self.intervals[insert_pos]\n                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^\nIndexError: list index out of range"
+ },
+ {
+  "model": "r1d7",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 678.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "r1d7",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13025,
+  "seconds": 127.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 52, in <module>\n    assert P(\"\")==[] and P(\"a,b\\n\")==[[\"a\",\"b\"]] and P(\"a,b\")==[[\"a\",\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d7",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12952,
+  "seconds": 128.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 92, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^\nTypeError: satisfies() missing 2 required positional arguments: 'version_info' and 'prerelease'"
+ },
+ {
+  "model": "r1d7",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18049,
+  "seconds": 187.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 97, in <module>\n    S=satisfies\n      ^^^^^^^^^\nNameError: name 'satisfies' is not defined"
+ },
+ {
+  "model": "r1d7",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13708,
+  "seconds": 136.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 87, in <module>\n    assert B({})==[] and B({\"a\":[]})==[[\"a\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d7",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15236,
+  "seconds": 153.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 62, in <module>\n    assert B({})==[] and B({\"a\":[]})==[[\"a\"]]\n                         ^^^^^^^^^^^\n  File \"/w/t.py\", line 46, in build_waves\n    while heap and len(wave) < limit:\n                   ^^^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'int' and 'NoneType'"
+ },
+ {
+  "model": "r1d7",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17882,
+  "seconds": 184.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 1, in <module>\n    def evaluate(expr: str, variables: dict) -> Union[float, str, int, None, ...]:\n                                                ^^^^^\nNameError: name 'Union' is not defined"
+ },
+ {
+  "model": "r1d7",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16032,
+  "seconds": 162.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 139, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n       ^^^^^^^^^^\nTypeError: evaluate() missing 1 required positional argument: 'variables'"
+ },
+ {
+  "model": "r1d7",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18550,
+  "seconds": 193.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 68, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "r1d7",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18559,
+  "seconds": 193.4,
+  "error": "timed out after 90 seconds"
+ },
+ {
+  "model": "r1d7",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9568,
+  "seconds": 91.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 65, in <module>\n    assert list(M([[1,4],[2,3],[]]))==[1,2,3,4] and list(M([]))==[]\n                ^^^^^^^^^^^^^^^^^^^\nTypeError: merge_sorted() missing 2 required positional arguments: 'size' and 'max_bytes'"
+ },
+ {
+  "model": "r1d7",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10519,
+  "seconds": 101.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 54, in <module>\n    assert list(M([[1,4],[2,3],[]]))==[1,2,3,4] and list(M([]))==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 14, in merge_sorted\n    nxt = next(it, None)\n          ^^^^^^^^^^^^^^\nTypeError: 'int' object is not an iterator"
+ },
+ {
+  "model": "r1d7",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1255,
+  "seconds": 10.9,
+  "error": "     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:110:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:113:5: error: unknown type name 'uint8_t'\n  113 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:113:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "r1d7",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1984,
+  "seconds": 17.4,
+  "error": "     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:190:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:193:5: error: unknown type name 'uint8_t'\n  193 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:193:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "r1d7",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1954,
+  "seconds": 17.0,
+  "error": "                                               ^~~~~~~\n/w/t.c:82:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:82:83: error: unknown type name 'uint8_t'\n   82 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:82:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "r1d7",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1900,
+  "seconds": 16.5,
+  "error": "/w/t.c:1:10: fatal error:  summer.h: No such file or directory\n    1 | #include < summer.h>\n      |          ^~~~~~~~~~~\ncompilation terminated."
+ },
+ {
+  "model": "r1d7",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1341,
+  "seconds": 11.7,
+  "error": "feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4));\n      |   ^~~~~~~~~~~~\n/usr/bin/ld: /tmp/ccmGCxTx.o: in function `feed':\n/w/t.c:65:(.text+0xa3): undefined reference to `hdlc_rx_byte'\n/usr/bin/ld: /tmp/ccmGCxTx.o: in function `main':\n/w/t.c:71:(.text+0xa5c): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:78:(.text+0x1448): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:78:(.text+0x151f): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:79:(.text+0x1672): undefined reference to `hdlc_rx_init'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "r1d7",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1170,
+  "seconds": 10.2,
+  "error": "feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4));\n      |   ^~~~~~~~~~~~\n/usr/bin/ld: /tmp/ccMVd61i.o: in function `feed':\n/w/t.c:54:(.text+0xa3): undefined reference to `hdlc_rx_byte'\n/usr/bin/ld: /tmp/ccMVd61i.o: in function `main':\n/w/t.c:60:(.text+0xbd2): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:67:(.text+0x15be): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:67:(.text+0x1695): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:68:(.text+0x17e8): undefined reference to `hdlc_rx_init'\ncollect2: error: ld returned 1 exit status"
+ }
+]
