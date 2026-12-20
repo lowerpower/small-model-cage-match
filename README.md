@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
@@ -63,7 +63,7 @@ Bonsai wins by six, a bit more than the swing of about five that one run can sho
 
 ## Part five: DeepSeek R1 Distill 14B vs Gemma 4 12B
 
-In January 2025, DeepSeek's R1 Distill models put R1's reasoning into small Qwen models, and the name was everywhere. Here the 14B takes on Gemma 4 12B, part four's loser. Gemma's 24 runs are the same ones as in part four.
+In January 2025, DeepSeek's R1 Distill models put R1's reasoning into small Qwen models, and the name was everywhere. Here the 14B takes on Gemma 4 12B, part four's loser. Watch it on [YouTube](https://youtu.be/yA9dnKtXjI4). Gemma's 24 runs are the same ones as in part four.
 
 | | R1 Distill 14B, 4-bit | Gemma 4 12B, 4-bit |
 |---|---|---|
