@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
@@ -89,7 +89,7 @@ The "DeepSeek V4 Pro" models are community distills onto Qwen3.5, not DeepSeek's
 
 ## Part six: Inkling 2 Mini vs stock Qwen4
 
-Inkling 2 Mini came out of Thinking Machines on 20 November 2026. Here it takes on the stock 4-bit Qwen4 from part two. The stock model's 24 runs are the same ones as above.
+Inkling 2 Mini came out of Thinking Machines on 20 November 2026. Here it takes on the stock 4-bit Qwen4 from part two. Watch it on [YouTube](https://youtu.be/ShCzqCvW1Bk). The stock model's 24 runs are the same ones as above.
 
 | | Inkling 2 Mini, 4-bit | Stock Qwen4, 4-bit |
 |---|---|---|
