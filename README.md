@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
@@ -107,7 +107,7 @@ Inkling wins by three, which is inside the swing one run can show. The stock mod
 
 ## Part seven: ISTA vs full size, on a Mac Studio
 
-ISTA-DASLab's card says their 3-bit build reaches 100.2% of the full-size model's task average. The full-size BF16 model is about 113 GB of files and doesn't fit on a 3090, so this match ran on a Mac Studio (M5 Ultra, 96 GB, the same llama.cpp commit built for Metal), with five tries each instead of two.
+ISTA-DASLab's card says their 3-bit build reaches 100.2% of the full-size model's task average. The full-size BF16 model is about 113 GB of files and doesn't fit on a 3090, so this match ran on a Mac Studio (M5 Ultra, 96 GB, the same llama.cpp commit built for Metal), with five tries each instead of two. Watch it on [YouTube](https://youtu.be/0HGwlbl6jQg).
 
 | | ISTA, 3-bit | Full size, BF16 |
 |---|---|---|
