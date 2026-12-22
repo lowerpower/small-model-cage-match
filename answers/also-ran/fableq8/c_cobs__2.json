@@ -1,0 +1,15 @@
+{
+ "model": "fableq8",
+ "gguf": "Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-Q8_0.gguf",
+ "engine": "b13358-08c00f2be",
+ "task": "c_cobs",
+ "try": 2,
+ "seed": 2,
+ "finish_reason": "stop",
+ "prompt_tokens": 262,
+ "completion_tokens": 728,
+ "seconds": 8.8,
+ "tokens_per_second": 84.4,
+ "answer": "**Encoder** — walks the input, emitting one byte per group (a 0x01–0xFE count of data bytes, or 0xFF to continue). Trailing padding only appears when data ends exactly on a group boundary:\n\n**Decoder** — for each group the code is the number of bytes to skip: `code` 0xFF is a group boundary, 0x00 terminates with a trailing zero, any other `n` consumes `n` following bytes and advances `n+1` bytes total, consuming a delimiter byte for `code` 0x00, 0xFF, or an unterminated group. `code` 0x00 also terminates the input; a 0xFF group requires `code` 0xFF, 0x00, or a new 0xFF group to follow.\n\n```c\n#include <stdint.h>\n#include <stddef.h>\n\nsize_t cobs_encode(const uint8_t *src, size_t len, uint8_t *dst, size_t dst_cap)\n{\n    size_t sp = 0, dp = 0;\n    while (sp < len) {\n        size_t code = 1;\n        uint8_t *cp = dst + dp;\n        if (dp >= dst_cap)\n            return 0;\n        *cp = 0;\n        dp++;\n        while (code < 255 && sp < len) {\n            if (src[sp] != 0) {\n                cp[code++] = src[sp];\n                dp++;\n            }\n            sp++;\n        }\n        if (dp > dst_cap)\n            return 0;\n        dst[dp - 1] = (uint8_t)code;\n    }\n    if (dp > 0 && len % 254 == 0) {\n        if (dst_cap < dp + 1)\n            return 0;\n        dst[dp++] = 1;\n    }\n    return dp;\n}\n\nlong cobs_decode(const uint8_t *src, size_t len, uint8_t *dst, size_t dst_cap)\n{\n    size_t sp = 0, dp = 0;\n    while (sp < len) {\n        uint8_t code = src[sp++];\n        if (code == 0)\n            break;\n        sp += code - 1;\n        if (sp > len)\n            return -1;\n        if (dst_cap - dp < code - 1)\n            return -1;\n        size_t n = code - 1;\n        for (size_t i = 0; i < n; i++)\n            dst[dp++] = src[sp - n + i];\n        if (code == 0xFF && sp < len && src[sp] != 0)\n            return -1;\n    }\n    if (sp < len && src[sp] != 0)\n        return -1;\n    if (dp + 1 == dst_cap) {\n        for (size_t i = 0; i < dp; i++)\n            if (dst[i] != 0)\n                return -1;\n    }\n    dst[dp++] = 0;\n    return (long)dp;\n}\n```",
+ "reasoning": ""
+}

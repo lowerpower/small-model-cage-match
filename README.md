@@ -231,6 +231,20 @@ Posts on X called Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) the best local
 - **A newer llama.cpp.** The match build (`08c00f2be`, 15 December) is older than the model, so this ran on `50283ac0e` (21 December). Every other model here ran on `08c00f2be`, and each answer file records its commit.
 - **On this test,** a 95B model at near full precision solved one problem fewer than Glimmer 1.5's 23, at 4-bit or at 2-bit on a 3090.
 
+## Also ran
+
+Three more runs that didn't get a video.
+
+| | Where | Solved | Python | C |
+|---|---|---|---|---|
+| Fable 5 Coding Distilled, 8-bit | Mac Studio | **9 of 24** | 8 of 18 | 1 of 6 |
+| Gemma 4 12B QAT, Unsloth's July upload | RTX 3090 | **8 of 24** | 7 of 18 | 1 of 6 |
+| poolside Laguna-S 2.1, 4-bit | Mac Studio | **6 of 24** | 5 of 18 | 1 of 6 |
+
+- **Fable at 8-bit** solved 9, against 8 at 4-bit in part one, which backs up the guess that Fable's low score is the tune, not the bits. It ran on the Mac Studio, and part seven shows the same files can score differently there, so take the one-point difference loosely.
+- **Gemma's July upload** is the rerun mentioned under "What this doesn't show": all 24 answers are word for word the same as part four's, reasoning included.
+- **Laguna-S 2.1** is 71 GB at 4-bit, so it only fits the Mac Studio. One of its answers ran out of room at 50,000 tokens.
+
 ## Check the scores (no GPU)
 
 You need Python 3.9 or newer and Docker. This regrades the saved answers and takes a minute or two.
@@ -250,6 +264,7 @@ cd small-model-cage-match
 ./cagematch.py grade --set glimmer-lowbit   # Glimmer 1.5 at 3-bit and 2-bit, 60 each
 ./cagematch.py grade --set cascade3         # Cascade 3 at 4-bit and full size, 24 each
 ./cagematch.py grade --set nemochonk        # Mistral 5 Nano, 24 answers
+./cagematch.py grade --set also-ran         # also ran: Fable at 8-bit, Gemma's July upload, Laguna-S 2.1
 ```
 
 ## Run the match yourself
@@ -328,7 +343,7 @@ Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/
 - **Mistral 5 Nano ran on a newer llama.cpp** than every other model, because the match build is older than it.
 - **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
-- **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used. I reran all 24 on the July file, and the answers came back word for word the same, reasoning included, so Gemma's 8 holds on either file.
+- **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used. I reran all 24 on the July file, and the answers came back word for word the same, reasoning included, so Gemma's 8 holds on either file. Those answers are in `answers/also-ran/gemma12new`.
 - **The tests are public now,** so later models may have seen them in training. Trust results from older models more. They went public on 16 December 2026, two days before Glimmer 1.5 came out.
 
 ## Four things worth a look

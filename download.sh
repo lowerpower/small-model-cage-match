@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk
+# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk|gemma12new|fableq8|laguna
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p models
 get() {   # repo, path in the repo, sha256, revision (default main)
@@ -46,5 +46,9 @@ case "${1:-}" in
   cascade3bf16) echo "There is no GGUF to download: convert Nvidia's weights yourself, as the Cascade 3 section of README.md says."; exit 2 ;;
   nemochonk) for x in 1:6ec65a7884ab65aa334d30bdfd8f918a779ee9d35745221f1950abf883701392 2:9186494fce5b6b12c1dd8a3dfc8ce05d28cc10bd8b6d5e82c95be21d1b286c26; do
       get unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF "UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q8_K_XL-0000${x%%:*}-of-00002.gguf" "${x#*:}"; done ;;   # 58.1 GB, run on a Mac Studio
-  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk"; exit 2 ;;
+  gemma12new) get unsloth/gemma-4-12B-it-qat-GGUF gemma-4-12B-it-qat-UD-Q4_K_XL.gguf 90fd44e29e0d7cffeb0fd00dc73cfdab9ed0b0e95306ecf7821ea634c940c370 980b060c40a8539ac159e0501a3e0f66a6365af3 ;;   # 6.7 GB, the July upload
+  fableq8) get banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-Q8_0.gguf ea0c8acee4956d221c2f203792110028f823dcc4d6adf0991fff36909cde6fb0; ngram ;;   # 39.6 GB, run on a Mac Studio
+  laguna) for x in 1:49ab96cc27e2198a076085a9c4316fae2316e0f21879568f097e11a204f3a9a2 2:f6a0356469e49f5918408c9d1d68eb8afd261c2228bde6ac9d537d14fa54cebf; do
+      get lmstudio-community/Laguna-S-2.1-GGUF "Laguna-S-2.1-Q4_K_M-0000${x%%:*}-of-00002.gguf" "${x#*:}"; done ;;   # 71.2 GB, run on a Mac Studio
+  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk|gemma12new|fableq8|laguna"; exit 2 ;;
 esac

@@ -1,0 +1,722 @@
+[
+ {
+  "model": "fableq8",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4097,
+  "seconds": 49.9,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4603,
+  "seconds": 55.5,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 730,
+  "seconds": 8.9,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 1873,
+  "seconds": 22.7,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7019,
+  "seconds": 84.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 107, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fableq8",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 1281,
+  "seconds": 15.5,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1855,
+  "seconds": 22.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 89, in <module>\n    assert P(\"\")==[] and P(\"a,b\\n\")==[[\"a\",\"b\"]] and P(\"a,b\")==[[\"a\",\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fableq8",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3484,
+  "seconds": 42.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 78, in <module>\n    assert P('\"\"')==[[\"\"]] and P('\"\",\"\"\\n')==[[\"\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fableq8",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2210,
+  "seconds": 26.9,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3214,
+  "seconds": 38.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 104, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fableq8",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 989,
+  "seconds": 12.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 97, in <module>\n    assert B({\"app\":[\"lib\",\"util\"],\"lib\":[\"core\"],\"util\":[\"core\",\"core\"]})==[[\"core\"],[\"lib\",\"util\"],[\"app\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 47, in build_waves\n    raise CycleError(_find_cycle(targets, ready))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 92, in _find_cycle\n    visit(x)\n  File \"/w/t.py\", line 86, in visit\n    for y in deps[x]:\n             ^^^^\nNameError: name 'deps' is not defined"
+ },
+ {
+  "model": "fableq8",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2629,
+  "seconds": 31.8,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5311,
+  "seconds": 64.2,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2076,
+  "seconds": 25.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 207, in <module>\n    eq(E(\"10-4-3\"),3); eq(E(\"100/10/5\"),2); eq(E(\"-7%3\"),2); eq(E(\"2*-3\"),-6); eq(E(\"--3\"),3); eq(E(\"2^-2^2\"),2**-4)\n    ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 201, in eq\n    def eq(a,b): assert abs(a-b)<1e-9,(a,b)\n                        ^^^^^^^^^^^^^\nAssertionError: (9.0, 3)"
+ },
+ {
+  "model": "fableq8",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5762,
+  "seconds": 69.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 99, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fableq8",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13009,
+  "seconds": 157.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 97, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 30, in apply_patch\n    d = int(m.group(5)) if m.group(5) is not None else 1\n                           ^^^^^^^^^^\nIndexError: no such group"
+ },
+ {
+  "model": "fableq8",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 323,
+  "seconds": 4.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 53, in <module>\n    assert list(M([[None,1],[0,2]],key=lambda x:-1 if x is None else x))==[None,0,1,2]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fableq8",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1204,
+  "seconds": 14.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 52, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "fableq8",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1015,
+  "seconds": 12.3,
+  "error": "g_find':\n/w/t.c:83:54: warning: passing argument 1 of 'wrap' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]\n   83 |     while (p == NULL || (size_t)(p - r->buf) >= wrap(r, r->head + r->count)) {\n      |                                                      ^\n/w/t.c:7:28: note: expected 'ring_t *' but argument is of type 'const ring_t *'\n    7 | static size_t wrap(ring_t *r, size_t idx) { return idx >= r->cap ? idx - r->cap : idx; }\n      |                    ~~~~~~~~^\n/w/t.c:79:24: runtime error: null pointer passed as argument 1, which is declared to never be null"
+ },
+ {
+  "model": "fableq8",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2311,
+  "seconds": 27.9,
+  "error": ""
+ },
+ {
+  "model": "fableq8",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1257,
+  "seconds": 15.3,
+  "error": "t: /w/t.c:75: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "fableq8",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 728,
+  "seconds": 8.8,
+  "error": "t: /w/t.c:67: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "fableq8",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3616,
+  "seconds": 43.7,
+  "error": "/w/t.c: In function 'hdlc_emit':\n/w/t.c:24:20: warning: comparison between pointer and integer\n   24 |             if (*o >= *cap) { *full = 1; return; }\n      |                    ^~\n/w/t.c:27:24: warning: comparison between pointer and integer\n   27 |             if (*o + 2 > *cap) { *full = 1; return; }\n      |                        ^\nt: /w/t.c:112: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "fableq8",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4973,
+  "seconds": 60.0,
+  "error": "t: /w/t.c:144: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma12new",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12770,
+  "seconds": 155.9,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13458,
+  "seconds": 164.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 105, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 61, in next_run\n    parsed_sets.append(parse_field(fields[i], bounds[i][0], bounds[i][1]))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 55, in parse_field\n    result_set.add(int(part))\n                   ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '*'"
+ },
+ {
+  "model": "gemma12new",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3255,
+  "seconds": 38.8,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8945,
+  "seconds": 108.2,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11437,
+  "seconds": 139.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 106, in <module>\n    assert iv==sorted(iv) and all(x<y for x,y in iv) and all(iv[i][1]<iv[i+1][0] for i in range(len(iv)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma12new",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3782,
+  "seconds": 45.1,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11150,
+  "seconds": 135.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 88, in <module>\n    assert P(\"\")==[] and P(\"a,b\\n\")==[[\"a\",\"b\"]] and P(\"a,b\")==[[\"a\",\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma12new",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12504,
+  "seconds": 152.7,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14699,
+  "seconds": 180.4,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12932,
+  "seconds": 158.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 152, in <module>\n    assert S(\"1.9.0\",\"^1.2.3\") and not S(\"2.0.0\",\"^1.2.3\") and not S(\"1.2.2\",\"^1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 117, in satisfies\n    if compare_versions(v, cv) < 0 or compare_versions(v, Version(str(max_mmp))) >= 0:\n                                                          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 10, in __init__\n    mmp = tuple(map(int, main_part.split('.')))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '(2, 0, 0)'"
+ },
+ {
+  "model": "gemma12new",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8276,
+  "seconds": 99.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 1, in <module>\n    from typing import dict, list, Optional\nImportError: cannot import name 'dict' from 'typing' (/usr/lib/python3.12/typing.py). Did you mean: 'Dict'?"
+ },
+ {
+  "model": "gemma12new",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10760,
+  "seconds": 131.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 113, in <module>\n    cyc({\"r\":[\"q\"],\"q\":[\"m\",\"n\"],\"n\":[\"q\"],\"m\":[]})\n  File \"/w/t.py\", line 108, in cyc\n    assert len(c)>=2 and c[0]==c[-1] and len(set(c[:-1]))==len(c)-1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma12new",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9258,
+  "seconds": 112.4,
+  "error": "^^^^^^^^^^^\n  File \"/w/t.py\", line 37, in parse_expr\n    node = parse_term()\n           ^^^^^^^^^^^^\n  File \"/w/t.py\", line 45, in parse_term\n    node = parse_unary()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 58, in parse_unary\n    return parse_power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 64, in parse_power\n    right = parse_power()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 61, in parse_power\n    node = parse_primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 89, in parse_primary\n    raise ValueError(f'Unexpected token: {value}')\nValueError: Unexpected token: -"
+ },
+ {
+  "model": "gemma12new",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19239,
+  "seconds": 239.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 161, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n    ^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 156, in eq\n    def eq(a,b): assert abs(a-b)<1e-9,(a,b)\n                        ^^^^^^^^^^^^^\nAssertionError: (1.0, 7)"
+ },
+ {
+  "model": "gemma12new",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 22009,
+  "seconds": 275.4,
+  "error": "File \"/w/t.py\", line 75\n    if '\\No newline at end of file' in content:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 0-1: malformed \\N character escape"
+ },
+ {
+  "model": "gemma12new",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18029,
+  "seconds": 223.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 161, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 100, in apply_patch\n    b = int(parts[1].split(',')[1]) if len(parts) > 1 else 1\n            ~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range"
+ },
+ {
+  "model": "gemma12new",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4106,
+  "seconds": 49.3,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6145,
+  "seconds": 73.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 72, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma12new",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6246,
+  "seconds": 75.3,
+  "error": "t: /w/t.c:91: main: Assertion `ring_read(&r,t,3)==3&&!memcmp(t,\"abc\",3)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma12new",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5409,
+  "seconds": 64.8,
+  "error": ""
+ },
+ {
+  "model": "gemma12new",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17335,
+  "seconds": 214.5,
+  "error": "t: /w/t.c:104: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma12new",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17006,
+  "seconds": 209.6,
+  "error": "t: /w/t.c:86: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma12new",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12174,
+  "seconds": 148.8,
+  "error": "t: /w/t.c:137: main: Assertion `bad==2&&!good' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma12new",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13004,
+  "seconds": 159.1,
+  "error": "t: /w/t.c:160: main: Assertion `feed(&r,o,n,&bad,&good)==9&&bad==2' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "laguna",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19186,
+  "seconds": 256.9,
+  "error": ""
+ },
+ {
+  "model": "laguna",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1607,
+  "seconds": 20.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 113, in <module>\n    assert next_run(\"30 6 * * 7\", D(2026,12,15)) == D(2026,12,20,6,30)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 101, in next_run\n    raise ValueError(\"No matching time found within 5 years after 'after'\")\nValueError: No matching time found within 5 years after 'after'"
+ },
+ {
+  "model": "laguna",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 603,
+  "seconds": 8.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 73, in <module>\n    k.put(\"c\",3); assert k.get(\"a\")==1 and k.get(\"c\")==3 and len(k)==2\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "laguna",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 1094,
+  "seconds": 14.3,
+  "error": ""
+ },
+ {
+  "model": "laguna",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1370,
+  "seconds": 17.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 76, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "laguna",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15674,
+  "seconds": 207.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 92, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "laguna",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 721.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "laguna",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19193,
+  "seconds": 256.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 71, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "laguna",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18487,
+  "seconds": 247.1,
+  "error": ""
+ },
+ {
+  "model": "laguna",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21901,
+  "seconds": 295.3,
+  "error": ""
+ },
+ {
+  "model": "laguna",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18383,
+  "seconds": 245.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 102, in <module>\n    cyc({\"a\":[\"b\"],\"b\":[\"c\"],\"c\":[\"a\"]}); cyc({\"s\":[\"a\"],\"a\":[\"b\"],\"b\":[\"a\",\"x\"],\"t\":[\"s\"]})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 99, in cyc\n    assert all(c[i+1] in d.get(c[i],[]) for i in range(len(c)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "laguna",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17535,
+  "seconds": 233.7,
+  "error": ""
+ },
+ {
+  "model": "laguna",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 25198,
+  "seconds": 342.4,
+  "error": "in parse_add\n    left = parse_mul()\n           ^^^^^^^^^^^\n  File \"/w/t.py\", line 96, in parse_mul\n    left = parse_unary()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 93, in parse_unary\n    return parse_power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 82, in parse_power\n    right = parse_power()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 79, in parse_power\n    left = parse_primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 76, in parse_primary\n    raise ValueError(f'Unexpected token at position {pos[0]}: {tok}')\nValueError: Unexpected token at position 2: ('op', '-')"
+ },
+ {
+  "model": "laguna",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 21926,
+  "seconds": 295.5,
+  "error": "    ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 48, in parse_multiplicative\n    result = parse_unary()\n             ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 74, in parse_unary\n    return sign * parse_power()\n                  ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 80, in parse_power\n    exponent = parse_power()\n               ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 77, in parse_power\n    base = parse_primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 134, in parse_primary\n    raise ValueError(f\"Unexpected token '{tok[1]}' at position {current}\")\nValueError: Unexpected token '-' at position 2"
+ },
+ {
+  "model": "laguna",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2354,
+  "seconds": 30.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 173, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 15, in apply_patch\n    raise ValueError(f'Invalid hunk header: {line!r}')\nValueError: Invalid hunk header: '@@ -2,2 +2,2 @@ ctx'"
+ },
+ {
+  "model": "laguna",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 26536,
+  "seconds": 362.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 144, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 92, in apply_patch\n    hunks = parse_patch(patch_lines)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 63, in parse_patch\n    raise ValueError('Hunk old line count mismatch')\nValueError: Hunk old line count mismatch"
+ },
+ {
+  "model": "laguna",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12211,
+  "seconds": 160.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 46, in <module>\n    assert [(d[\"k\"],d[\"s\"]) for d in M([a,b],key=lambda d:d[\"k\"])]==[(1,\"a\"),(1,\"b\"),(2,\"a\"),(2,\"b\")]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 11, in merge_sorted\n    heapq.heappush(heap, (key(first), first, it))\nTypeError: '<' not supported between instances of 'dict' and 'dict'"
+ },
+ {
+  "model": "laguna",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12792,
+  "seconds": 168.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 46, in <module>\n    assert [(d[\"k\"],d[\"s\"]) for d in M([a,b],key=lambda d:d[\"k\"])]==[(1,\"a\"),(1,\"b\"),(2,\"a\"),(2,\"b\")]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 11, in merge_sorted\n    heapq.heappush(heap, (key(first), first, it))\nTypeError: '<' not supported between instances of 'dict' and 'dict'"
+ },
+ {
+  "model": "laguna",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 859,
+  "seconds": 11.4,
+  "error": ""
+ },
+ {
+  "model": "laguna",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 841,
+  "seconds": 11.2,
+  "error": "presents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==12==ABORTING"
+ },
+ {
+  "model": "laguna",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 25128,
+  "seconds": 341.2,
+  "error": "/w/t.c: In function 'cobs_decode':\n/w/t.c:72:9: error: unknown type name 'bool'\n   72 |         bool is_last = (next_i == len);\n      |         ^~~~\n/w/t.c:3:1: note: 'bool' is defined in header '<stdbool.h>'; did you forget to '#include <stdbool.h>'?\n    2 | #include <string.h>\n  +++ |+#include <stdbool.h>\n    3 |"
+ },
+ {
+  "model": "laguna",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 22829,
+  "seconds": 308.3,
+  "error": "t: /w/t.c:79: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "laguna",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3130,
+  "seconds": 40.4,
+  "error": "t: /w/t.c:184: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "laguna",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 21894,
+  "seconds": 295.3,
+  "error": "t: /w/t.c:153: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ }
+]

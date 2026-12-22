@@ -1,0 +1,15 @@
+{
+ "model": "fableq8",
+ "gguf": "Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-Q8_0.gguf",
+ "engine": "b13358-08c00f2be",
+ "task": "bugfix_merge",
+ "try": 1,
+ "seed": 1,
+ "finish_reason": "stop",
+ "prompt_tokens": 463,
+ "completion_tokens": 323,
+ "seconds": 4.1,
+ "tokens_per_second": 84.5,
+ "answer": "```python\nimport heapq\nfrom collections import deque\n\ndef merge_sorted(streams, key=lambda x: x):\n    heap = []\n    for i, s in enumerate(streams):\n        it = iter(s)\n        first = next(it, None)\n        if first is not None:\n            heap.append((key(first), i, first, it))\n    heapq.heapify(heap)\n    while heap:\n        k, i, item, it = heapq.heappop(heap)\n        yield item\n        nxt = next(it, None)\n        if nxt is not None:\n            heapq.heappush(heap, (key(nxt), i, nxt, it))\n\ndef dedupe(items, window):\n    seen = deque()\n    if window == 0:\n        for item in items:\n            yield item\n        return\n    for item in items:\n        if item in seen:\n            continue\n        yield item\n        seen.append(item)\n        if len(seen) > window:\n            seen.popleft()\n\ndef batched(items, size, max_bytes, size_of=len):\n    batch = []\n    total = 0\n    for item in items:\n        n = size_of(item)\n        if batch and (len(batch) >= size or total + n > max_bytes):\n            yield batch\n            batch = []\n            total = 0\n        batch.append(item)\n        total += n\n    if batch:\n        yield batch\n```",
+ "reasoning": ""
+}

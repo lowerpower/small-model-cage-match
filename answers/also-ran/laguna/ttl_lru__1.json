@@ -1,0 +1,15 @@
+{
+ "model": "laguna",
+ "gguf": "Laguna-S-2.1-Q4_K_M-00001-of-00002.gguf",
+ "engine": "b13358-08c00f2be",
+ "task": "ttl_lru",
+ "try": 1,
+ "seed": 1,
+ "finish_reason": "stop",
+ "prompt_tokens": 262,
+ "completion_tokens": 603,
+ "seconds": 8.1,
+ "tokens_per_second": 77.6,
+ "answer": "Here is one possible implementation of the TTL Cache:\n\n```python\nfrom collections import OrderedDict\nfrom time import time\nclass TTLCache:\n    def __init__(self, capacity: int, ttl: float, clock):\n        if capacity < 1:\n            raise ValueError(\"Capacity should be at least 1\")\n        self.capacity = capacity\n        self.ttl = ttl\n        self.clock = clock\n        self.cache = OrderedDict()\n\n    def get(self, key, default=None):\n        if key not in self.cache:\n            return default\n        expiry, value = self.cache.pop(key)\n        if self.clock() >= expiry:\n            return default\n        # Mark as most recently used\n        self.cache[key] = (expiry, value)\n        return value\n\n    def put(self, key, value, ttl=None):\n        if ttl is None:\n            ttl = self.ttl\n        expiry = self.clock() + ttl\n        if key in self.cache:\n            self.cache.pop(key)  # Remove old entry\n        self.cache[key] = (expiry, value)\n        if len(self.cache) > self.capacity:\n            # Drop expired entries first\n            self._drop_expired()\n            # If still full, evict LRU\n            if len(self.cache) >= self.capacity:\n                self.cache.popitem(last=False)\n\n    def __contains__(self, key):\n        if key not in self.cache:\n            return False\n        expiry, _ = self.cache[key]\n        if self.clock() >= expiry:\n            del self.cache[key]\n            return False\n        return True\n\n    def __len__(self):\n        self._drop_expired()\n        return len(self.cache)\n\n    def delete(self, key):\n        if key not in self.cache:\n            return False\n        expiry, _ = self.cache[key]\n        if self.clock() >= expiry:\n            del self.cache[key]\n            return False\n        del self.cache[key]\n        return True\n\n    def _drop_expired(self):\n        now = self.clock()\n        keys_to_delete = [k for k, (exp, v) in self.cache.items() if now >= exp]\n        for k in keys_to_delete:\n            del self.cache[k]\n```\n\nThis class uses Python's built-in `OrderedDict` from the `collections` module to maintain insertion order (which allows us to use it as an LRU cache). Each entry in the dictionary consists of a tuple containing the expiration time and the actual value. The `_drop_expired()` method iterates through all items in the cache and removes any that have expired according to the provided clock function. This is called whenever necessary (during `put`, `__len__`, etc.) to ensure that expired entries don't count towards the total size or affect eviction decisions.",
+ "reasoning": ""
+}

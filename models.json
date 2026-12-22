@@ -216,5 +216,25 @@
       "top_k": 0,
       "min_p": 0.005
     }
+  },
+  "gemma12new": {
+    "about": "Gemma 4 12B QAT UD-Q4_K_XL, Unsloth's July 2026 upload with Google's official chat template (part four used the June upload); top-k 64 (huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF)",
+    "gguf": "models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "fableq8": {
+    "about": "Fable-5 Coding Distilled Q8_0, 8-bit, the same community tune as fable, run on a Mac Studio; 39.6 GB (huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF)",
+    "gguf": "models/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-Q8_0.gguf",
+    "ngram": "models/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file",
+    "args": [
+      "-ot",
+      "per_layer_token_embd=CPU"
+    ]
+  },
+  "laguna": {
+    "about": "poolside's Laguna-S 2.1 Q4_K_M, 4-bit, 71.2 GB in two files, run on a Mac Studio (huggingface.co/lmstudio-community/Laguna-S-2.1-GGUF)",
+    "gguf": "models/Laguna-S-2.1-Q4_K_M-00001-of-00002.gguf"
   }
 }

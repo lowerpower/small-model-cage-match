@@ -1,0 +1,15 @@
+{
+ "model": "laguna",
+ "gguf": "Laguna-S-2.1-Q4_K_M-00001-of-00002.gguf",
+ "engine": "b13358-08c00f2be",
+ "task": "c_ring",
+ "try": 1,
+ "seed": 1,
+ "finish_reason": "stop",
+ "prompt_tokens": 316,
+ "completion_tokens": 859,
+ "seconds": 11.4,
+ "tokens_per_second": 78.2,
+ "answer": "```c\n#include <stdint.h>\n#include <string.h>\n#include <stdbool.h>\n\ntypedef struct { uint8_t *buf; size_t cap; size_t head; size_t count; } ring_t;\n\nvoid ring_init(ring_t *r, uint8_t *storage, size_t cap) {\n    r->buf = storage;\n    r->cap = cap;\n    r->head = 0;\n    r->count = 0;\n}\n\nsize_t ring_write(ring_t *r, const uint8_t *src, size_t n) {\n    if (r->cap == 0 || n == 0 || src == NULL) return 0;\n    size_t avail = r->cap - r->count;\n    if (n > avail) n = avail;\n    if (n == 0) return 0;\n\n    size_t tail = (r->head + r->count) % r->cap;\n    size_t first_chunk = r->cap - tail;\n    if (first_chunk > n) first_chunk = n;\n\n    memcpy(r->buf + tail, src, first_chunk);\n    if (n > first_chunk) {\n        memcpy(r->buf, src + first_chunk, n - first_chunk);\n    }\n\n    r->count += n;\n    return n;\n}\n\nsize_t ring_read(ring_t *r, uint8_t *dst, size_t n) {\n    if (r->cap == 0 || r->count == 0 || n == 0) return 0;\n    if (n > r->count) n = r->count;\n\n    if (dst != NULL) {\n        size_t first_chunk = r->cap - r->head;\n        if (first_chunk > n) first_chunk = n;\n\n        memcpy(dst, r->buf + r->head, first_chunk);\n        if (n > first_chunk) {\n            memcpy(dst + first_chunk, r->buf, n - first_chunk);\n        }\n    }\n\n    r->head = (r->head + n) % r->cap;\n    r->count -= n;\n    return n;\n}\n\nsize_t ring_peek(const ring_t *r, size_t offset, uint8_t *dst, size_t n) {\n    if (r->cap == 0 || offset >= r->count || n == 0 || dst == NULL) return 0;\n    size_t avail = r->count - offset;\n    if (n > avail) n = avail;\n    if (n == 0) return 0;\n\n    size_t pos = (r->head + offset) % r->cap;\n    size_t first_chunk = r->cap - pos;\n    if (first_chunk > n) first_chunk = n;\n\n    memcpy(dst, r->buf + pos, first_chunk);\n    if (n > first_chunk) {\n        memcpy(dst + first_chunk, r->buf, n - first_chunk);\n    }\n\n    return n;\n}\n\nlong ring_find(const ring_t *r, uint8_t value) {\n    if (r->cap == 0 || r->count == 0) return -1;\n\n    size_t i = r->head;\n    size_t checked = 0;\n\n    while (checked < r->count) {\n        size_t chunk = r->cap - i;\n        if (chunk > r->count - checked) chunk = r->count - checked;\n\n        uint8_t *p = memchr(r->buf + i, value, chunk);\n        if (p != NULL) {\n            return (long)(p - (r->buf + i)) + (long)checked;\n        }\n\n        i = (i + chunk) % r->cap;\n        checked += chunk;\n    }\n\n    return -1;\n}\n```",
+ "reasoning": ""
+}
