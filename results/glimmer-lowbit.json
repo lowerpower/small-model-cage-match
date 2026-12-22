@@ -1,0 +1,1202 @@
+[
+ {
+  "model": "glimmer15iq2",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16291,
+  "seconds": 349.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 20600,
+  "seconds": 451.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "cron_next",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 22536,
+  "seconds": 502.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "cron_next",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21764,
+  "seconds": 483.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "cron_next",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18430,
+  "seconds": 406.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10612,
+  "seconds": 224.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13830,
+  "seconds": 298.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "ttl_lru",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8267,
+  "seconds": 178.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "ttl_lru",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12225,
+  "seconds": 265.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "ttl_lru",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8906,
+  "seconds": 191.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12823,
+  "seconds": 273.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12432,
+  "seconds": 267.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "interval_set",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8523,
+  "seconds": 183.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "interval_set",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10770,
+  "seconds": 233.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "interval_set",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10071,
+  "seconds": 217.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15243,
+  "seconds": 327.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10949,
+  "seconds": 234.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "csv_parse",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6890,
+  "seconds": 148.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "csv_parse",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7674,
+  "seconds": 164.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "csv_parse",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14451,
+  "seconds": 315.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13655,
+  "seconds": 292.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17880,
+  "seconds": 391.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "semver",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18660,
+  "seconds": 413.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "semver",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13710,
+  "seconds": 299.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "semver",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15455,
+  "seconds": 338.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14757,
+  "seconds": 316.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7823,
+  "seconds": 166.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "build_waves",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16882,
+  "seconds": 372.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "build_waves",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8371,
+  "seconds": 180.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "build_waves",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10291,
+  "seconds": 221.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17543,
+  "seconds": 379.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17795,
+  "seconds": 389.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "expr_eval",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16318,
+  "seconds": 358.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "expr_eval",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16037,
+  "seconds": 352.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "expr_eval",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16062,
+  "seconds": 351.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 44965,
+  "seconds": 1035.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 40663,
+  "seconds": 938.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "apply_patch",
+  "try": 3,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1186.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "apply_patch",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 34815,
+  "seconds": 799.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "apply_patch",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 38934,
+  "seconds": 897.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11068,
+  "seconds": 236.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7826,
+  "seconds": 167.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "bugfix_merge",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9639,
+  "seconds": 208.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "bugfix_merge",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6712,
+  "seconds": 144.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "bugfix_merge",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9372,
+  "seconds": 201.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4944,
+  "seconds": 103.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5040,
+  "seconds": 106.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_ring",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8482,
+  "seconds": 182.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_ring",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6532,
+  "seconds": 140.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_ring",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8144,
+  "seconds": 174.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 30611,
+  "seconds": 685.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 30933,
+  "seconds": 698.8,
+  "error": "t: /w/t.c:143: main: Assertion `cobs_encode(a,255,e,1300)==257&&e[255]==1&&e[256]==1' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_cobs",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 36557,
+  "seconds": 838.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_cobs",
+  "try": 4,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1187.0,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_cobs",
+  "try": 5,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1180.7,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 38293,
+  "seconds": 873.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19824,
+  "seconds": 437.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_hdlc",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 33038,
+  "seconds": 754.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_hdlc",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 22303,
+  "seconds": 497.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq2",
+  "task": "c_hdlc",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 31515,
+  "seconds": 714.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15399,
+  "seconds": 361.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15529,
+  "seconds": 370.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "cron_next",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18598,
+  "seconds": 444.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "cron_next",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16761,
+  "seconds": 408.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "cron_next",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18023,
+  "seconds": 439.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5931,
+  "seconds": 137.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5467,
+  "seconds": 127.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "ttl_lru",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5333,
+  "seconds": 124.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "ttl_lru",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5776,
+  "seconds": 137.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "ttl_lru",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5270,
+  "seconds": 124.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7899,
+  "seconds": 184.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6170,
+  "seconds": 144.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "interval_set",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7311,
+  "seconds": 171.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "interval_set",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7064,
+  "seconds": 168.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "interval_set",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8126,
+  "seconds": 194.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5835,
+  "seconds": 135.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6810,
+  "seconds": 159.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "csv_parse",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6204,
+  "seconds": 146.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "csv_parse",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8610,
+  "seconds": 206.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "csv_parse",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6040,
+  "seconds": 143.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12652,
+  "seconds": 300.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10452,
+  "seconds": 247.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "semver",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13956,
+  "seconds": 335.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "semver",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12950,
+  "seconds": 313.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "semver",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9983,
+  "seconds": 240.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11910,
+  "seconds": 282.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7186,
+  "seconds": 168.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "build_waves",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10013,
+  "seconds": 239.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "build_waves",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8311,
+  "seconds": 199.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "build_waves",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4943,
+  "seconds": 117.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10433,
+  "seconds": 245.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15500,
+  "seconds": 370.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "expr_eval",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14641,
+  "seconds": 354.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "expr_eval",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14481,
+  "seconds": 351.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "expr_eval",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12250,
+  "seconds": 296.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 39479,
+  "seconds": 989.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 151, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 64, in apply_patch\n    raise ValueError('Hunk line counts do not match header')\nValueError: Hunk line counts do not match header"
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 37972,
+  "seconds": 952.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "apply_patch",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 37137,
+  "seconds": 943.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "apply_patch",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 29736,
+  "seconds": 747.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "apply_patch",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 37363,
+  "seconds": 954.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12576,
+  "seconds": 298.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6454,
+  "seconds": 151.7,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "bugfix_merge",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9071,
+  "seconds": 217.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "bugfix_merge",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11764,
+  "seconds": 285.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "bugfix_merge",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8878,
+  "seconds": 214.0,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4804,
+  "seconds": 111.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3953,
+  "seconds": 92.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_ring",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4342,
+  "seconds": 102.9,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_ring",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5307,
+  "seconds": 126.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_ring",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5249,
+  "seconds": 125.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10292,
+  "seconds": 242.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16286,
+  "seconds": 390.5,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_cobs",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11938,
+  "seconds": 288.2,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_cobs",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17277,
+  "seconds": 422.4,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_cobs",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21471,
+  "seconds": 531.6,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15354,
+  "seconds": 366.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17832,
+  "seconds": 429.8,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_hdlc",
+  "try": 3,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16674,
+  "seconds": 407.3,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_hdlc",
+  "try": 4,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13641,
+  "seconds": 331.1,
+  "error": ""
+ },
+ {
+  "model": "glimmer15iq3",
+  "task": "c_hdlc",
+  "try": 5,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19309,
+  "seconds": 476.0,
+  "error": ""
+ }
+]

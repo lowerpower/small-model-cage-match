@@ -1,0 +1,482 @@
+[
+ {
+  "model": "cascade3",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14355,
+  "seconds": 79.5,
+  "error": "^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 57, in _parse_field\n    raise ValueError(f\"Invalid number '{part}' in field '{spec}'\")\nValueError: Invalid number '*' in field '*'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/w/t.py\", line 131, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 93, in next_run\n    raise ValueError(f'Invalid Cron Expression: {e}')\nValueError: Invalid Cron Expression: Invalid number '*' in field '*'"
+ },
+ {
+  "model": "cascade3",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6804,
+  "seconds": 36.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 98, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "cascade3",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2190,
+  "seconds": 11.6,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15697,
+  "seconds": 87.6,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11110,
+  "seconds": 60.5,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18277,
+  "seconds": 102.8,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 31811,
+  "seconds": 188.3,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3813,
+  "seconds": 20.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 72, in <module>\n    assert P('\"x,\"\"y\"\"\\r\\nz\",2')==[['x,\"y\"\\r\\nz',\"2\"]]\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 42, in parse_csv\n    raise ValueError(f'Unexpected double quote inside unquoted field at index {i}')\nValueError: Unexpected double quote inside unquoted field at index 0"
+ },
+ {
+  "model": "cascade3",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6108,
+  "seconds": 32.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 223, in <module>\n    assert S(\"1.2.9\",\"~1.2.3\") and not S(\"1.3.0\",\"~1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "cascade3",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8874,
+  "seconds": 48.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 143, in <module>\n    assert S(\"1.9.0\",\"^1.2.3\") and not S(\"2.0.0\",\"^1.2.3\") and not S(\"1.2.2\",\"^1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "cascade3",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 26106,
+  "seconds": 151.3,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6167,
+  "seconds": 33.2,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 27840,
+  "seconds": 162.2,
+  "error": "ression()\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 131, in parse_expression\n    node = self.parse_term()\n           ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 144, in parse_term\n    node = self.parse_unary()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 164, in parse_unary\n    return self.parse_power()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 167, in parse_power\n    base = self.parse_primary()\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 199, in parse_primary\n    raise SyntaxError(f'Unexpected token {tok}')\nSyntaxError: Unexpected token ('EOF', None)"
+ },
+ {
+  "model": "cascade3",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 39268,
+  "seconds": 239.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 189, in <module>\n    eq(E(\" 1e3 + .5 \"),1000.5); eq(E(\"2.5E-3\"),.0025); eq(E(\"min(3, 1+1, 5)\"),2); eq(E(\"max(4)\"),4)\n                                                          ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 40, in evaluate\n    raise ValueError(f'Unexpected character {c!r} at position {i}')\nValueError: Unexpected character ',' at position 5"
+ },
+ {
+  "model": "cascade3",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 29296,
+  "seconds": 172.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 153, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 111, in apply_patch\n    raise ValueError(f'Context/Delete mismatch at original line {cursor + 1}.')\nValueError: Context/Delete mismatch at original line 4."
+ },
+ {
+  "model": "cascade3",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8534,
+  "seconds": 46.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 103, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 50, in apply_patch\n    raise ValueError('Context line out of bounds.')\nValueError: Context line out of bounds."
+ },
+ {
+  "model": "cascade3",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14336,
+  "seconds": 79.7,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8764,
+  "seconds": 47.7,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3400,
+  "seconds": 18.1,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5617,
+  "seconds": 30.2,
+  "error": ""
+ },
+ {
+  "model": "cascade3",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7778,
+  "seconds": 42.0,
+  "error": "t: /w/t.c:70: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "cascade3",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5467,
+  "seconds": 29.4,
+  "error": "t: /w/t.c:88: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "cascade3",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2399,
+  "seconds": 12.9,
+  "error": "t: /w/t.c:159: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "cascade3",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13491,
+  "seconds": 74.8,
+  "error": "t: /w/t.c:204: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 48280,
+  "seconds": 482.9,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8078,
+  "seconds": 77.4,
+  "error": "parse_field(fields[0], 0, 59)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 57, in parse_field\n    raise ValueError(f'Value out of range in field {token}')\nValueError: Value out of range in field *\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/w/t.py\", line 99, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 66, in next_run\n    raise ValueError(str(e))\nValueError: Value out of range in field *"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9153,
+  "seconds": 87.8,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3944,
+  "seconds": 37.7,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16530,
+  "seconds": 159.6,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 27418,
+  "seconds": 268.0,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 28257,
+  "seconds": 276.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 137, in <module>\n    assert P(\"a\\n\\nb\")==[[\"a\"],[\"\"],[\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2954,
+  "seconds": 28.3,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15176,
+  "seconds": 146.4,
+  "error": "nt call last):\n  File \"/w/t.py\", line 127, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 119, in satisfies\n    if not check_comparator(v_ver, comp):\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 77, in check_comparator\n    op, ver_str = get_comparator_op_and_ver(comp)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 74, in get_comparator_op_and_ver\n    raise ValueError(f'Invalid comparator format: {comp_str}')\nValueError: Invalid comparator format: 1.2.3"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8233,
+  "seconds": 78.9,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4507,
+  "seconds": 43.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 77, in <module>\n    cyc({\"a\":[\"b\"],\"b\":[\"c\"],\"c\":[\"a\"]}); cyc({\"s\":[\"a\"],\"a\":[\"b\"],\"b\":[\"a\",\"x\"],\"t\":[\"s\"]})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 74, in cyc\n    assert all(c[i+1] in d.get(c[i],[]) for i in range(len(c)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5551,
+  "seconds": 53.1,
+  "error": ">\n    assert len(B(big))==5000\n               ^^^^^^\n  File \"/w/t.py\", line 55, in build_waves\n    cycle_res = find_cycle()\n                ^^^^^^^^^^^^\n  File \"/w/t.py\", line 51, in find_cycle\n    cycle_res = dfs(node)\n                ^^^^^^^^^\n  File \"/w/t.py\", line 43, in dfs\n    result = dfs(neighbor)\n             ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 43, in dfs\n    result = dfs(neighbor)\n             ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 43, in dfs\n    result = dfs(neighbor)\n             ^^^^^^^^^^^^^\n  [Previous line repeated 994 more times]\nRecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 501.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9565,
+  "seconds": 91.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 179, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n       ^^^^^^^^^^\n  File \"/w/t.py\", line 170, in evaluate\n    return evaluator.evaluate()\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 15, in evaluate\n    result = self.expression()\n             ^^^^^^^^^^^^^^^\nAttributeError: 'ExpressionEvaluator' object has no attribute 'expression'"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 29548,
+  "seconds": 289.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 144, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 120, in apply_patch\n    process_line(bline[0], bline[1:])\n  File \"/w/t.py\", line 84, in process_line\n    if cur_orig_idx >= len(orig_lines) or lcontent != orig_lines[cur_orig_idx]:\n       ^^^^^^^^^^^^\nUnboundLocalError: cannot access local variable 'cur_orig_idx' where it is not associated with a value"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12083,
+  "seconds": 116.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 130, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 90, in apply_patch\n    raise ValueError('Context or deleted line does not match')\nValueError: Context or deleted line does not match"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21183,
+  "seconds": 205.7,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5961,
+  "seconds": 57.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 50, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11830,
+  "seconds": 113.8,
+  "error": ""
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7746,
+  "seconds": 74.2,
+  "error": "t: /w/t.c:89: main: Assertion `ring_write(&r,(const uint8_t*)\"abcde\",5)==5' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12951,
+  "seconds": 124.6,
+  "error": "/w/t.c:94:8: error: redefinition of 'cobs_encode'\n   94 | size_t cobs_encode(const uint8_t *src, size_t len, uint8_t *dst, size_t dst_cap) {\n      |        ^~~~~~~~~~~\n/w/t.c:12:8: note: previous definition of 'cobs_encode' with type 'size_t(const uint8_t *, size_t,  uint8_t *, size_t)' {aka 'long unsigned int(const unsigned char *, long unsigned int,  unsigned char *, long unsigned int)'}\n   12 | size_t cobs_encode(const uint8_t *src, size_t len, uint8_t *dst, size_t dst_cap) {\n      |        ^~~~~~~~~~~"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13966,
+  "seconds": 134.6,
+  "error": "t: /w/t.c:127: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 27065,
+  "seconds": 264.7,
+  "error": "t: /w/t.c:173: main: Assertion `hdlc_encode((const uint8_t*)\"123456789\",9,o,12)==0&&hdlc_encode((const uint8_t*)\"123456789\",9,o,13)==13' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "cascade3bf16",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14135,
+  "seconds": 136.3,
+  "error": " member named 'escaped'\n  148 |             s->escaped = 0;\n      |              ^~\n/w/t.c:156:24: error: 'hdlc_rx_state_t' has no member named 'escaped'\n  156 |     int was_escaped = s->escaped;\n      |                        ^~\n/w/t.c:157:6: error: 'hdlc_rx_state_t' has no member named 'escaped'\n  157 |     s->escaped = 0;\n      |      ^~\n/w/t.c:172:6: error: 'hdlc_rx_state_t' has no member named 'buf'\n  172 |     s->buf[s->len++] = actual_byte;\n      |      ^~\n/w/t.c:172:13: error: 'hdlc_rx_state_t' has no member named 'len'\n  172 |     s->buf[s->len++] = actual_byte;\n      |             ^~"
+ }
+]

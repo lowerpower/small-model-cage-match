@@ -1,0 +1,2642 @@
+[
+ {
+  "model": "bonsai1",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17339,
+  "seconds": 227.9,
+  "error": "module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 88, in next_run\n    valid_days = get_valid_days(yr, mo)\n                 ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 62, in get_valid_days\n    cal_dow = calendar.weekday(d, month, year)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/calendar.py\", line 158, in weekday\n    return Day(datetime.date(year, month, day).weekday())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: day is out of range for month"
+ },
+ {
+  "model": "bonsai1",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13480,
+  "seconds": 172.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 86, in <module>\n    assert next_run(\"*/15 9-17 * * 1-5\", D(2026,12,18,17,45)) == D(2026,12,21,9,0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "bonsai1",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9250,
+  "seconds": 115.7,
+  "error": ""
+ },
+ {
+  "model": "bonsai1",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7117,
+  "seconds": 87.5,
+  "error": ""
+ },
+ {
+  "model": "bonsai1",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15233,
+  "seconds": 197.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 67, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "bonsai1",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 35335,
+  "seconds": 515.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 104, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "bonsai1",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18507,
+  "seconds": 245.0,
+  "error": "Killed"
+ },
+ {
+  "model": "bonsai1",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 41022,
+  "seconds": 617.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 87, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "bonsai1",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18164,
+  "seconds": 240.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 148, in <module>\n    assert S(\"1.9.0\",\"^1.2.3\") and not S(\"2.0.0\",\"^1.2.3\") and not S(\"1.2.2\",\"^1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "bonsai1",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12134,
+  "seconds": 154.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 89, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 80, in satisfies\n    comps = [parse_comparator(c) for c in comps_strs]\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 30, in parse_comparator\n    raise ValueError(f'Invalid comparator format: {c}')\nValueError: Invalid comparator format: 1.2.3"
+ },
+ {
+  "model": "bonsai1",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15064,
+  "seconds": 195.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 81, in <module>\n    assert len(B(big))==5000\n               ^^^^^^\n  File \"/w/t.py\", line 39, in build_waves\n    res = dfs(t)\n          ^^^^^^\n  File \"/w/t.py\", line 32, in dfs\n    res = dfs(v)\n          ^^^^^^\n  File \"/w/t.py\", line 32, in dfs\n    res = dfs(v)\n          ^^^^^^\n  File \"/w/t.py\", line 32, in dfs\n    res = dfs(v)\n          ^^^^^^\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "model": "bonsai1",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9895,
+  "seconds": 123.8,
+  "error": ""
+ },
+ {
+  "model": "bonsai1",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18699,
+  "seconds": 247.8,
+  "error": "self.add_expr()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 73, in add_expr\n    node = self.mul_expr()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 81, in mul_expr\n    node = self.unary_expr()\n           ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 102, in unary_expr\n    return self.power_expr()\n           ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 105, in power_expr\n    node = self.primary_expr()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 134, in primary_expr\n    self.error('Invalid token')\n  File \"/w/t.py\", line 61, in error\n    raise ValueError(msg)\nValueError: Invalid token"
+ },
+ {
+  "model": "bonsai1",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 789.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "bonsai1",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15919,
+  "seconds": 207.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 100, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 22, in apply_patch\n    raise ValueError('Invalid hunk header')\nValueError: Invalid hunk header"
+ },
+ {
+  "model": "bonsai1",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 790.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "bonsai1",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9906,
+  "seconds": 124.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 55, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "bonsai1",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9331,
+  "seconds": 117.1,
+  "error": ""
+ },
+ {
+  "model": "bonsai1",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11292,
+  "seconds": 142.9,
+  "error": "t: /w/t.c:103: main: Assertion `ring_read(&r,t,3)==3&&!memcmp(t,\"abc\",3)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "bonsai1",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11208,
+  "seconds": 141.3,
+  "error": "presents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==12==ABORTING"
+ },
+ {
+  "model": "bonsai1",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 48646,
+  "seconds": 765.0,
+  "error": "t: /w/t.c:89: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "bonsai1",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11628,
+  "seconds": 147.0,
+  "error": "t: /w/t.c:59: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "bonsai1",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 793.4,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "bonsai1",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 790.8,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "gemma26",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11011,
+  "seconds": 82.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 96, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 35, in next_run\n    minutes_set = parse_field(fields[0], 0, 59)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 30, in parse_field\n    res.add(int(part))\n            ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '*'"
+ },
+ {
+  "model": "gemma26",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10750,
+  "seconds": 80.4,
+  "error": "File \"/w/t.py\", line 21\n    for part in f_s_split := f_str.split(','):\n                          ^^\nSyntaxError: invalid syntax"
+ },
+ {
+  "model": "gemma26",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7291,
+  "seconds": 53.8,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7807,
+  "seconds": 57.4,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7863,
+  "seconds": 57.9,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12502,
+  "seconds": 94.0,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15307,
+  "seconds": 116.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 89, in <module>\n    assert P(\"a\\n\\nb\")==[[\"a\"],[\"\"],[\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma26",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8675,
+  "seconds": 64.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 89, in <module>\n    assert P(\"a\\n\\nb\")==[[\"a\"],[\"\"],[\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma26",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11376,
+  "seconds": 85.3,
+  "error": "File \"/w/t.py\", line 23\n    if (self.set_tuple := (self.major, self.minor, self.patch)) > (other.major, other.minor, other.patch):\n        ^^^^^^^^^^^^^^\nSyntaxError: cannot use assignment expressions with attribute"
+ },
+ {
+  "model": "gemma26",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9831,
+  "seconds": 73.3,
+  "error": "module>\n    assert S(\"1.9.0\",\"^1.2.3\") and not S(\"2.0.0\",\"^1.2.3\") and not S(\"1.2.2\",\"^1.2.3\")\n                                       ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 107, in satisfies\n    if not evaluate_op(op, target, v):\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 90, in evaluate_op\n    return v >= target and v < limit\n                           ^^^^^^^^^\n  File \"/w/t.py\", line 32, in __lt__\n    return len(self.prereleas) < len(other.prerelease)\n               ^^^^^^^^^^^^^^\nAttributeError: 'Version' object has no attribute 'prereleas'. Did you mean: 'prerelease'?"
+ },
+ {
+  "model": "gemma26",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9007,
+  "seconds": 66.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 94, in <module>\n    assert len(B(big))==5000\n               ^^^^^^\n  File \"/w/t.py\", line 49, in build_waves\n    find_cycle_dfs(t, [], set())\n  File \"/w/t.py\", line 44, in find_cycle_dfs\n    find_cycle_dfs(v, path, path_set)\n  File \"/w/t.py\", line 44, in find_cycle_dfs\n    find_cycle_dfs(v, path, path_set)\n  File \"/w/t.py\", line 44, in find_cycle_dfs\n    find_cycle_dfs(v, path, path_set)\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "model": "gemma26",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8632,
+  "seconds": 64.0,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12262,
+  "seconds": 92.6,
+  "error": "File \"/w/t.py\", line 14\n    token_pattern = re                re.compile(r\"\"\"\n                                      ^^\nSyntaxError: invalid syntax"
+ },
+ {
+  "model": "gemma26",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16322,
+  "seconds": 125.1,
+  "error": "File \"/w/t.py\", line 13\n    token_pattern = re'\n                      ^\nSyntaxError: unterminated string literal (detected at line 13)"
+ },
+ {
+  "model": "gemma26",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8706,
+  "seconds": 64.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 98, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 84, in apply_patch\n    raise ValueError('Context or deleted lines do not match the original.')\nValueError: Context or deleted lines do not match the original."
+ },
+ {
+  "model": "gemma26",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11376,
+  "seconds": 85.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 96, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 57, in apply_patch\n    hunks = parse_patch(patch)\n            ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 47, in parse_patch\n    if current_s_hunk is not None:\n       ^^^^^^^^^^^^^^\nUnboundLocalError: cannot access local variable 'current_s_hunk' where it is not associated with a value"
+ },
+ {
+  "model": "gemma26",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5806,
+  "seconds": 42.6,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6228,
+  "seconds": 46.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 72, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma26",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6924,
+  "seconds": 50.9,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4828,
+  "seconds": 35.1,
+  "error": ""
+ },
+ {
+  "model": "gemma26",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12960,
+  "seconds": 97.8,
+  "error": "t: /w/t.c:90: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma26",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 28659,
+  "seconds": 230.4,
+  "error": "/w/t.c: In function 'cobs_decode':\n/w/t.c:69:33: warning: comparison between pointer and integer\n   69 |         if (src_idx + group_len > (src + len)) return -1;\n      |                                 ^\nt: /w/t.c:97: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma26",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14729,
+  "seconds": 112.3,
+  "error": "t: /w/t.c:93: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma26",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10202,
+  "seconds": 76.6,
+  "error": "t: /w/t.c:150: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma31",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5176,
+  "seconds": 154.8,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8563,
+  "seconds": 260.7,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2278,
+  "seconds": 67.5,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2871,
+  "seconds": 85.3,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3088,
+  "seconds": 91.8,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3255,
+  "seconds": 96.6,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5349,
+  "seconds": 160.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 79, in <module>\n    assert P('a,\"b\"')==[[\"a\",\"b\"]] and P('\"a\"\\r\\n\"b\"')==[[\"a\"],[\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma31",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7839,
+  "seconds": 237.8,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2802,
+  "seconds": 83.8,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9909,
+  "seconds": 303.7,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3100,
+  "seconds": 92.4,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4537,
+  "seconds": 136.0,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9635,
+  "seconds": 294.8,
+  "error": "   result = parser.parse_expr()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 43, in parse_expr\n    node = self.parse_term()\n           ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 51, in parse_term\n    node = self.parse_unary()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 72, in parse_unary\n    return self.parse_power()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 75, in parse_power\n    node = self.parse_factor()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 111, in parse_factor\n    return max(*args)\n           ^^^^^^^^^^\nTypeError: 'float' object is not iterable"
+ },
+ {
+  "model": "gemma31",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5915,
+  "seconds": 178.3,
+  "error": "^^^^^^^^^\n  File \"/w/t.py\", line 135, in evaluate\n    result = parse_expr()\n             ^^^^^^^^^^^^\n  File \"/w/t.py\", line 42, in parse_expr\n    node = parse_term()\n           ^^^^^^^^^^^^\n  File \"/w/t.py\", line 54, in parse_term\n    node = parse_unary()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 76, in parse_unary\n    return parse_power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 80, in parse_power\n    node = parse_primary()\n           ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 119, in parse_primary\n    return max(*args)\n           ^^^^^^^^^^\nTypeError: 'float' object is not iterable"
+ },
+ {
+  "model": "gemma31",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8656,
+  "seconds": 264.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 101, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 63, in apply_patch\n    raise ValueError('Context line mismatch')\nValueError: Context line mismatch"
+ },
+ {
+  "model": "gemma31",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9735,
+  "seconds": 297.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 114, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 76, in apply_patch\n    raise ValueError('Context line mismatch')\nValueError: Context line mismatch"
+ },
+ {
+  "model": "gemma31",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3433,
+  "seconds": 103.0,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3084,
+  "seconds": 92.4,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2785,
+  "seconds": 83.0,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2402,
+  "seconds": 71.3,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9412,
+  "seconds": 287.7,
+  "error": "t: /w/t.c:85: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma31",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11446,
+  "seconds": 352.1,
+  "error": "t: /w/t.c:124: main: Assertion `cobs_decode((const uint8_t*)\"\",0,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x03\\x11\",2,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x02\\0\",2,d,9)==-1&&cobs_decode((const uint8_t*)\"\\0\",1,d,9)==-1&&cobs_decode((const uint8_t*)\"\\x03\\x11\\x22\",3,d,1)==-1&&cobs_decode((const uint8_t*)\"\\x01\",1,d,0)==0' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma31",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4090,
+  "seconds": 123.0,
+  "error": ""
+ },
+ {
+  "model": "gemma31",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4142,
+  "seconds": 124.5,
+  "error": "t: /w/t.c:116: main: Assertion `bad==1&&sb[10]==0xAA' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6770,
+  "seconds": 184.7,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4814,
+  "seconds": 130.2,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2952,
+  "seconds": 79.2,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2741,
+  "seconds": 73.3,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3226,
+  "seconds": 86.4,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3260,
+  "seconds": 87.2,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3055,
+  "seconds": 81.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 68, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5347,
+  "seconds": 144.7,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3008,
+  "seconds": 81.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 113, in <module>\n    assert S(\"1.9.0\",\"^1.2.3\") and not S(\"2.0.0\",\"^1.2.3\") and not S(\"1.2.2\",\"^1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 73, in satisfies\n    v_target = Version(v_target_str)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 9, in __init__\n    self.major = int(base[0])\n                 ^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '^1'"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9292,
+  "seconds": 256.9,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5022,
+  "seconds": 136.0,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5245,
+  "seconds": 142.3,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4198,
+  "seconds": 113.4,
+  "error": "\", line 118, in parse_primary\n    return float(max(*args))\n                 ^^^^^^^^^^\nTypeError: 'float' object is not iterable\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/w/t.py\", line 147, in <module>\n    eq(E(\" 1e3 + .5 \"),1000.5); eq(E(\"2.5E-3\"),.0025); eq(E(\"min(3, 1+1, 5)\"),2); eq(E(\"max(4)\"),4)\n                                                                                     ^^^^^^^^^^^\n  File \"/w/t.py\", line 136, in evaluate\n    raise ValueError('Syntax error in expression')\nValueError: Syntax error in expression"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8842,
+  "seconds": 243.8,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10721,
+  "seconds": 298.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 109, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6435,
+  "seconds": 175.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 129, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2054,
+  "seconds": 55.4,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3310,
+  "seconds": 89.5,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 1708,
+  "seconds": 45.7,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2819,
+  "seconds": 75.6,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13221,
+  "seconds": 371.2,
+  "error": "t: /w/t.c:145: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10423,
+  "seconds": 289.2,
+  "error": "t: /w/t.c:84: main: Assertion `cobs_decode(e,257,d,1300)==255&&!memcmp(a,d,255)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemma31qat",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4739,
+  "seconds": 129.0,
+  "error": ""
+ },
+ {
+  "model": "gemma31qat",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4577,
+  "seconds": 124.3,
+  "error": ""
+ },
+ {
+  "model": "gemmae4b",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4515,
+  "seconds": 34.7,
+  "error": "File \"/w/t.py\", line 231\n    elif month not in allowed_values[3]:\n    ^^^^\nSyntaxError: invalid syntax"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5030,
+  "seconds": 38.4,
+  "error": "nError: Error parsing stepped component '*/15': invalid literal for int() with base 10: '*'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/w/t.py\", line 198, in <module>\n    assert next_run(\"*/15 9-17 * * 1-5\", D(2026,12,18,17,45)) == D(2026,12,21,9,0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 135, in next_run\n    raise ValueError(f'Invalid cron field syntax: {e}')\nValueError: Invalid cron field syntax: Error parsing stepped component '*/15': invalid literal for int() with base 10: '*'"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3407,
+  "seconds": 25.9,
+  "error": "File \"/w/t.py\", line 198\n    print(f\"Check A: {'A' in cache}. {'A' not in cache -> Eviction successful.'}\")\n                                                       ^^\nSyntaxError: f-string: expecting '=', or '!', or ':', or '}'"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3157,
+  "seconds": 23.8,
+  "error": ""
+ },
+ {
+  "model": "gemmae4b",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3801,
+  "seconds": 28.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 143, in <module>\n    assert iv==sorted(iv) and all(x<y for x,y in iv) and all(iv[i][1]<iv[i+1][0] for i in range(len(iv)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4026,
+  "seconds": 30.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 126, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                     ^^^^^^^^^^\n  File \"/w/t.py\", line 40, in add\n    if start_idx == end_idx and (self._intervals and self._intervals[start_idx][0] > end or self._intervals[start_idx][1] < start):\n                                                                                            ~~~~~~~~~~~~~~~^^^^^^^^^^^\nIndexError: list index out of range"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3829,
+  "seconds": 29.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 2, in <module>\n    from typing import list\nImportError: cannot import name 'list' from 'typing' (/usr/lib/python3.12/typing.py). Did you mean: 'List'?"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4484,
+  "seconds": 34.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 3, in <module>\n    def parse_csv(text: str, delimiter: str=',') -> typing.list[typing.list[str]]:\n                                                    ^^^^^^^^^^^\nAttributeError: module 'typing' has no attribute 'list'. Did you mean: 'List'?"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5133,
+  "seconds": 39.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 189, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6496,
+  "seconds": 50.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 251, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3283,
+  "seconds": 24.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 1, in <module>\n    from typing import dict, list, Set, Optional\nImportError: cannot import name 'dict' from 'typing' (/usr/lib/python3.12/typing.py). Did you mean: 'Dict'?"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3505,
+  "seconds": 26.6,
+  "error": "=5000\n               ^^^^^^\n  File \"/w/t.py\", line 61, in build_waves\n    cycle = dfs_cycle_check(target, [])\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 53, in dfs_cycle_check\n    cycle = dfs_cycle_check(v, path)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 53, in dfs_cycle_check\n    cycle = dfs_cycle_check(v, path)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 53, in dfs_cycle_check\n    cycle = dfs_cycle_check(v, path)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5448,
+  "seconds": 41.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 274, in <module>\n    eq(E(\"10-4-3\"),3); eq(E(\"100/10/5\"),2); eq(E(\"-7%3\"),2); eq(E(\"2*-3\"),-6); eq(E(\"--3\"),3); eq(E(\"2^-2^2\"),2**-4)\n    ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 268, in eq\n    def eq(a,b): assert abs(a-b)<1e-9,(a,b)\n                        ^^^^^^^^^^^^^\nAssertionError: (9.0, 3)"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6172,
+  "seconds": 47.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 283, in <module>\n    eq(E(\"1+2*3\"),7); eq(E(\"(1+2)*3\"),9); eq(E(\"-2^2\"),-4); eq(E(\"2^-1\"),.5); eq(E(\"2^3^2\"),512)\n       ^^^^^^^^^^\n  File \"/w/t.py\", line 271, in evaluate\n    values.append(process_op(top_op, is_unary=False))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 132, in process_op\n    raise ValueError('Syntax Error: Binary operator requires two operands.')\nValueError: Syntax Error: Binary operator requires two operands."
+ },
+ {
+  "model": "gemmae4b",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4794,
+  "seconds": 36.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 169, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 67, in apply_patch\n    raise ValueError(f'Hunk {hunk_index + 1} start mismatch. Expected original line {current_original_line_index + 1} (based on previous hunks), but hunk claims start line {old_start}.')\nValueError: Hunk 1 start mismatch. Expected original line 1 (based on previous hunks), but hunk claims start line 2."
+ },
+ {
+  "model": "gemmae4b",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4990,
+  "seconds": 38.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 140, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4052,
+  "seconds": 30.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 77, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3682,
+  "seconds": 28.0,
+  "error": ""
+ },
+ {
+  "model": "gemmae4b",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2252,
+  "seconds": 16.9,
+  "error": "presents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==12==ABORTING"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 2235,
+  "seconds": 16.8,
+  "error": ""
+ },
+ {
+  "model": "gemmae4b",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3349,
+  "seconds": 25.3,
+  "error": "t: /w/t.c:217: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3154,
+  "seconds": 23.8,
+  "error": "t: /w/t.c:193: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3825,
+  "seconds": 29.1,
+  "error": "t: /w/t.c:283: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "gemmae4b",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5668,
+  "seconds": 43.6,
+  "error": "t: /w/t.c:410: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "glm47",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 48893,
+  "seconds": 585.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 103, in <module>\n    assert next_run(\"0 12 13 * 5\", D(2026,12,13,12,0)) == D(2026,12,18,12,0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "glm47",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 28797,
+  "seconds": 291.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 129, in <module>\n    assert next_run(\"0 12 13 * 5\", D(2026,12,13,12,0)) == D(2026,12,18,12,0)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "glm47",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18708,
+  "seconds": 172.9,
+  "error": ""
+ },
+ {
+  "model": "glm47",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11337,
+  "seconds": 95.6,
+  "error": ""
+ },
+ {
+  "model": "glm47",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 602.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 602.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 602.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 603.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 605.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 3, in <module>\n    S=satisfies\n      ^^^^^^^^^\nNameError: name 'satisfies' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 31872,
+  "seconds": 332.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 161, in <module>\n    assert S(\"1.2.9\",\"~1.2.3\") and not S(\"1.3.0\",\"~1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "glm47",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 37044,
+  "seconds": 403.8,
+  "error": ""
+ },
+ {
+  "model": "glm47",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 28072,
+  "seconds": 283.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 95, in <module>\n    assert len(B(big))==5000\n               ^^^^^^\n  File \"/w/t.py\", line 48, in build_waves\n    if state[t] == 0 and dfs(t):\n                         ^^^^^^\n  File \"/w/t.py\", line 38, in dfs\n    if dfs(d):\n       ^^^^^^\n  File \"/w/t.py\", line 38, in dfs\n    if dfs(d):\n       ^^^^^^\n  File \"/w/t.py\", line 38, in dfs\n    if dfs(d):\n       ^^^^^^\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "model": "glm47",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 604.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 604.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 603.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 604.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "glm47",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8208,
+  "seconds": 66.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 48, in <module>\n    assert [(d[\"k\"],d[\"s\"]) for d in M([a,b],key=lambda d:d[\"k\"])]==[(1,\"a\"),(1,\"b\"),(2,\"a\"),(2,\"b\")]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 19, in merge_sorted\n    heapq.heappush(heap, (key(nxt), stream_idx[0], nxt, it))\nTypeError: '<' not supported between instances of 'dict' and 'dict'"
+ },
+ {
+  "model": "glm47",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13547,
+  "seconds": 119.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 49, in <module>\n    assert list(M([[None,1],[0,2]],key=lambda x:-1 if x is None else x))==[None,0,1,2]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "glm47",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9300,
+  "seconds": 76.4,
+  "error": "     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:123:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:126:5: error: unknown type name 'uint8_t'\n  126 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:126:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "glm47",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3557,
+  "seconds": 27.0,
+  "error": ""
+ },
+ {
+  "model": "glm47",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17120,
+  "seconds": 156.0,
+  "error": "/w/t.c: In function 'cobs_encode':\n/w/t.c:18:28: error: 'dst_end' undeclared (first use in this function)\n   18 |             if (dst_ptr >= dst_end) return 0;\n      |                            ^~~~~~~\n/w/t.c:18:28: note: each undeclared identifier is reported only once for each function it appears in\n/w/t.c:19:23: error: assignment of read-only location '*code_ptr'\n   19 |             *code_ptr = (uint8_t)code;\n      |                       ^\n/w/t.c:54:15: error: assignment of read-only location '*code_ptr'\n   54 |     *code_ptr = (uint8_t)code;\n      |               ^"
+ },
+ {
+  "model": "glm47",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9992,
+  "seconds": 83.0,
+  "error": "t: /w/t.c:93: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "glm47",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 20317,
+  "seconds": 191.3,
+  "error": "ation for 'crc16_table')\n/w/t.c:76:61: warning: excess elements in array initializer\n   76 |     0x02C0, 0x12E1, 0x32E2, 0x22E3, 0x12E1, 0x02C0, 0x32E2, 0x22E3\n      |                                                             ^~~~~~\n/w/t.c:76:61: note: (near initialization for 'crc16_table')\n/w/t.c: In function 'crc16_update':\n/w/t.c:82:25: error: 'table' undeclared (first use in this function)\n   82 |     return (crc << 8) ^ table[x] ^ ((x << 1) & 0xFF);\n      |                         ^~~~~\n/w/t.c:82:25: note: each undeclared identifier is reported only once for each function it appears in"
+ },
+ {
+  "model": "glm47",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 22980,
+  "seconds": 222.2,
+  "error": "declaration of function 'hdlc_encode' [-Wimplicit-function-declaration]\n  168 |   size_t n=hdlc_encode((const uint8_t*)\"123456789\",9,o,sizeof o); assert(n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90); assert(fcs((const uint8_t*)\"123456789\",9)==0x906E);\n      |            ^~~~~~~~~~~\n/w/t.c:171:3: warning: implicit declaration of function 'hdlc_rx_init'; did you mean 'hdlc_rx_byte'? [-Wimplicit-function-declaration]\n  171 |   hdlc_rx_init(&r,b,sizeof b); assert(feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4));\n      |   ^~~~~~~~~~~~\n      |   hdlc_rx_byte"
+ },
+ {
+  "model": "muse30",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8167,
+  "seconds": 198.6,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 6098,
+  "seconds": 148.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 94, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 58, in next_run\n    minute_set = _parse_field(min_s, 0, 59)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 36, in _parse_field\n    v = int(part)\n        ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '*'"
+ },
+ {
+  "model": "muse30",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5334,
+  "seconds": 128.9,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3983,
+  "seconds": 96.1,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4147,
+  "seconds": 99.9,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3926,
+  "seconds": 94.6,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13118,
+  "seconds": 323.4,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9953,
+  "seconds": 244.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 78, in <module>\n    assert P('\"\"')==[[\"\"]] and P('\"\",\"\"\\n')==[[\"\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "muse30",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8435,
+  "seconds": 206.1,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5887,
+  "seconds": 142.9,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7574,
+  "seconds": 184.4,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7776,
+  "seconds": 189.4,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14951,
+  "seconds": 370.0,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14898,
+  "seconds": 368.8,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 18182,
+  "seconds": 453.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 141, in <module>\n    assert A(\"a\\n\\nb\\n\",\"@@ -1,3 +1,3 @@\\n a\\n\\n-b\\n+B\\n\")==\"a\\n\\nB\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 48, in apply_patch\n    raise ValueError('hunk line count does not match header')\nValueError: hunk line count does not match header"
+ },
+ {
+  "model": "muse30",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17476,
+  "seconds": 435.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 125, in <module>\n    assert A(\"a\\n\\nb\\n\",\"@@ -1,3 +1,3 @@\\n a\\n\\n-b\\n+B\\n\")==\"a\\n\\nB\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 43, in apply_patch\n    raise ValueError('hunk line counts do not match header')\nValueError: hunk line counts do not match header"
+ },
+ {
+  "model": "muse30",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4857,
+  "seconds": 117.7,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5291,
+  "seconds": 128.4,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3207,
+  "seconds": 77.2,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4152,
+  "seconds": 100.2,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15026,
+  "seconds": 372.4,
+  "error": "t: /w/t.c:82: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "muse30",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12436,
+  "seconds": 306.1,
+  "error": "t: /w/t.c:79: main: Assertion `cobs_encode(a,255,e,1300)==257&&e[255]==1&&e[256]==1' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "muse30",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14595,
+  "seconds": 361.9,
+  "error": ""
+ },
+ {
+  "model": "muse30",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14011,
+  "seconds": 346.1,
+  "error": "t: /w/t.c:128: main: Assertion `hdlc_encode((const uint8_t*)\"123456789\",9,o,12)==0&&hdlc_encode((const uint8_t*)\"123456789\",9,o,13)==13' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "opus27",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3427,
+  "seconds": 78.0,
+  "error": ""
+ },
+ {
+  "model": "opus27",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10325,
+  "seconds": 242.4,
+  "error": "timed out after 90 seconds"
+ },
+ {
+  "model": "opus27",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 1433,
+  "seconds": 32.7,
+  "error": ""
+ },
+ {
+  "model": "opus27",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 3854,
+  "seconds": 88.4,
+  "error": ""
+ },
+ {
+  "model": "opus27",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9925,
+  "seconds": 232.0,
+  "error": ""
+ },
+ {
+  "model": "opus27",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4919,
+  "seconds": 113.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 311, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "opus27",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2373,
+  "seconds": 54.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 82, in <module>\n    assert P(\"\")==[] and P(\"a,b\\n\")==[[\"a\",\"b\"]] and P(\"a,b\")==[[\"a\",\"b\"]]\n                         ^^^^^^^^^^\n  File \"/w/t.py\", line 52, in parse_csv\n    elif in_quoted:\n         ^^^^^^^^^\nUnboundLocalError: cannot access local variable 'in_quoted' where it is not associated with a value"
+ },
+ {
+  "model": "opus27",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1958,
+  "seconds": 44.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 72, in <module>\n    assert P('\"\"')==[[\"\"]] and P('\"\",\"\"\\n')==[[\"\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "opus27",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3407,
+  "seconds": 78.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 162, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "opus27",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4176,
+  "seconds": 96.1,
+  "error": ""
+ },
+ {
+  "model": "opus27",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2034,
+  "seconds": 46.4,
+  "error": "File \"/w/t.py\", line 65\n    stack = [(start, iter(sorted(adj[start])))].  # Sorted for determinism\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax"
+ },
+ {
+  "model": "opus27",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5618,
+  "seconds": 129.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 95, in <module>\n    cyc({\"a\":[\"b\"],\"b\":[\"c\"],\"c\":[\"a\"]}); cyc({\"s\":[\"a\"],\"a\":[\"b\"],\"b\":[\"a\",\"x\"],\"t\":[\"s\"]})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 92, in cyc\n    assert all(c[i+1] in d.get(c[i],[]) for i in range(len(c)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "opus27",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4115,
+  "seconds": 94.4,
+  "error": "   left = parse_term()\n           ^^^^^^^^^^^^\n  File \"/w/t.py\", line 81, in parse_term\n    left = parse_unary()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 104, in parse_unary\n    return parse_power()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 110, in parse_power\n    right = parse_power()\n            ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 107, in parse_power\n    left = parse_factor()\n           ^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 162, in parse_factor\n    error(f'Unexpected token: {tok!r}')\n  File \"/w/t.py\", line 78, in error\n    raise ValueError(msg)\nValueError: Unexpected token: '-'"
+ },
+ {
+  "model": "opus27",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5874,
+  "seconds": 135.7,
+  "error": " line 132, in parse_mulmod\n    result = self.parse_unary()\n             ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 156, in parse_unary\n    return self.parse_power()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 162, in parse_power\n    exponent = self.parse_power()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 159, in parse_power\n    base = self.parse_atom()\n           ^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 199, in parse_atom\n    raise ValueError(f'Unexpected token at position {self.current().position}: {self.current().type}')\nValueError: Unexpected token at position 2: MINUS"
+ },
+ {
+  "model": "opus27",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1334.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "opus27",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7615,
+  "seconds": 177.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 153, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 117, in apply_patch\n    raise ValueError(f\"Context line mismatch at original line {orig_idx + 1}: expected '{line}', got '{(original_lines[orig_idx] if orig_idx < len(original_lines) else '(end of file)')}'\")\nValueError: Context line mismatch at original line 4: expected '', got 'd'"
+ },
+ {
+  "model": "opus27",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1223,
+  "seconds": 28.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 62, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "opus27",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 4118,
+  "seconds": 95.0,
+  "error": ""
+ },
+ {
+  "model": "opus27",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2213,
+  "seconds": 50.6,
+  "error": "t: /w/t.c:103: main: Assertion `ring_find(&r,'i')==5&&ring_find(&r,'z')==-1&&ring_find(&r,'a')==-1' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "opus27",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1289,
+  "seconds": 29.5,
+  "error": "|     if(rand()&1){ uint8_t w[20]; for(size_t j=0;j<n;j++) w[j]=rand()%9; size_t e=n<13-mc?n:13-mc; assert(ring_write(&r,w,n)==e); memcpy(m+mc,w,e); mc+=e; }\n      |                   ^~~~~~~\n/w/t.c:97:19: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:100:5: error: unknown type name 'uint8_t'\n  100 |     uint8_t v=rand()%9; long f=-1; for(size_t j=0;j<mc;j++) if(m[j]==v){f=(long)j;break;} assert(ring_find(&r,v)==f); }\n      |     ^~~~~~~\n/w/t.c:100:5: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "opus27",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 10595,
+  "seconds": 248.8,
+  "error": "presents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==12==ABORTING"
+ },
+ {
+  "model": "opus27",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1325.4,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "opus27",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5240,
+  "seconds": 121.4,
+  "error": "t: /w/t.c:305: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "opus27",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 5851,
+  "seconds": 134.5,
+  "error": "t: /w/t.c:169: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen35s",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2450,
+  "seconds": 19.6,
+  "error": "== D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 133, in next_run\n    result = get_next_match(after, expr)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 123, in get_next_match\n    if matches_cron(dt, expr_parsed):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 91, in matches_cron\n    day_of_week_match = dt_weekday_normalized in day_of_week or day_of_week == get_all_values(0, 6)\n                        ^^^^^^^^^^^^^^^^^^^^^\nNameError: name 'dt_weekday_normalized' is not defined. Did you mean: 'cron_weekday_normalized'?"
+ },
+ {
+  "model": "qwen35s",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3622,
+  "seconds": 29.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 150, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 112, in next_run\n    dow_set = parse_dow(dow_field)\n                        ^^^^^^^^^\nNameError: name 'dow_field' is not defined"
+ },
+ {
+  "model": "qwen35s",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 47145,
+  "seconds": 437.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 75, in <module>\n    k.put(\"a\",1); k.put(\"b\",2); assert k.get(\"a\")==1\n                  ^^^^^^^^^^^^\n  File \"/w/t.py\", line 58, in put\n    if self.__len__() == self.capacity:\n       ^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 20, in __len__\n    if not self._is_expired(v):\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 15, in _is_expired\n    return now >= entry['expiry']\n                  ~~~~~^^^^^^^^^^\nTypeError: tuple indices must be integers or slices, not str"
+ },
+ {
+  "model": "qwen35s",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6231,
+  "seconds": 51.0,
+  "error": ""
+ },
+ {
+  "model": "qwen35s",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 468.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "qwen35s",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1592,
+  "seconds": 12.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 76, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n                                                    ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+ },
+ {
+  "model": "qwen35s",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 468.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "qwen35s",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3098,
+  "seconds": 25.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 54, in <module>\n    assert P(\"\")==[] and P(\"a,b\\n\")==[[\"a\",\"b\"]] and P(\"a,b\")==[[\"a\",\"b\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen35s",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 32766,
+  "seconds": 292.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 234, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen35s",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4771,
+  "seconds": 38.9,
+  "error": "e 248, in all_comparators_satisfied\n    if not version_satisfies_range(version, comp):\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 214, in version_satisfies_range\n    major2, minor2, patch2, prerelease2 = parse_version_str(ver_str)\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 168, in parse_version_str\n    return parse_version(version_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 22, in parse_version\n    raise ValueError(f'Invalid version format: {version}')\nValueError: Invalid version format: ^1.2.3"
+ },
+ {
+  "model": "qwen35s",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4574,
+  "seconds": 37.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 78, in <module>\n    assert B({\"app\":[\"lib\",\"util\"],\"lib\":[\"core\"],\"util\":[\"core\",\"core\"]})==[[\"core\"],[\"lib\",\"util\"],[\"app\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen35s",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 9472,
+  "seconds": 78.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 90, in <module>\n    cyc({\"a\":[\"b\"],\"b\":[\"c\"],\"c\":[\"a\"]}); cyc({\"s\":[\"a\"],\"a\":[\"b\"],\"b\":[\"a\",\"x\"],\"t\":[\"s\"]})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 87, in cyc\n    assert all(c[i+1] in d.get(c[i],[]) for i in range(len(c)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen35s",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4081,
+  "seconds": 33.2,
+  "error": "^^^^^^^^^^^^\n  File \"/w/t.py\", line 193, in parse_multiplicative\n    left = self.parse_unary()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 218, in parse_unary\n    return self.parse_power()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 222, in parse_power\n    left = self.parse_primary()\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 234, in parse_primary\n    result = self.parse_expression()\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 176, in parse_expression\n    raise ValueError(f'Unexpected token: {self.peek().type}')\nValueError: Unexpected token: RPAREN"
+ },
+ {
+  "model": "qwen35s",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 2627,
+  "seconds": 21.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 114, in <module>\n    def tokenize(expr: str) -> List[str]:\n                               ^^^^\nNameError: name 'List' is not defined. Did you mean: 'list'?"
+ },
+ {
+  "model": "qwen35s",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 469.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "qwen35s",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 4184,
+  "seconds": 34.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 186, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 22, in apply_patch\n    raise ValueError(f'Invalid hunk header: {line}')\nValueError: Invalid hunk header: @@ -2,2 +2,2 @@ ctx"
+ },
+ {
+  "model": "qwen35s",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 23401,
+  "seconds": 202.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 47, in <module>\n    assert list(M([[1,4],[2,3],[]]))==[1,2,3,4] and list(M([]))==[]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen35s",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 7947,
+  "seconds": 65.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 58, in <module>\n    assert list(M([[None,1],[0,2]],key=lambda x:-1 if x is None else x))==[None,0,1,2]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen35s",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 3069,
+  "seconds": 25.0,
+  "error": "presents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==12==ABORTING"
+ },
+ {
+  "model": "qwen35s",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 469.5,
+  "error": "xt+0x3af): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:16:(.text+0x3d6): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:17:(.text+0x409): undefined reference to `ring_init'\n/usr/bin/ld: /w/t.c:19:(.text+0x701): undefined reference to `ring_write'\n/usr/bin/ld: /w/t.c:21:(.text+0xa1d): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:22:(.text+0xbcf): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:20:(.text+0xc4e): undefined reference to `ring_read'\n/usr/bin/ld: /w/t.c:21:(.text+0xd80): undefined reference to `ring_peek'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "qwen35s",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 24796,
+  "seconds": 215.4,
+  "error": "t: /w/t.c:260: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen35s",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 469.6,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "qwen35s",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 1815,
+  "seconds": 14.8,
+  "error": "t: /w/t.c:140: main: Assertion `n==13&&o[0]==0x7E&&o[12]==0x7E&&o[10]==0x6E&&o[11]==0x90' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen35s",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 470.2,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "qwen36",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13907,
+  "seconds": 90.5,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16667,
+  "seconds": 110.7,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9024,
+  "seconds": 57.3,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 8968,
+  "seconds": 57.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 69, in <module>\n    assert k.get(\"a\")==9 and k.get(\"b\") is None\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen36",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11565,
+  "seconds": 74.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 93, in <module>\n    assert iv==sorted(iv) and all(x<y for x,y in iv) and all(iv[i][1]<iv[i+1][0] for i in range(len(iv)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen36",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13927,
+  "seconds": 91.5,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16168,
+  "seconds": 106.1,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14469,
+  "seconds": 95.1,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15005,
+  "seconds": 98.3,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12899,
+  "seconds": 84.6,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10760,
+  "seconds": 69.1,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11197,
+  "seconds": 72.4,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 386.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "qwen36",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17653,
+  "seconds": 118.0,
+  "error": "^^^\n  File \"/w/t.py\", line 47, in parse_mul\n    left, self.pos = self.parse_unary()\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 59, in parse_unary\n    return self.parse_power()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 65, in parse_power\n    right, self.pos = self.parse_power()\n                      ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 62, in parse_power\n    left, self.pos = self.parse_primary()\n                     ^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 90, in parse_primary\n    raise ValueError(f'Unexpected token: {tok}')\nValueError: Unexpected token: -"
+ },
+ {
+  "model": "qwen36",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17351,
+  "seconds": 115.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 116, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 70, in apply_patch\n    raise ValueError(f'Hunk out of order or overlap at line {a}')\nValueError: Hunk out of order or overlap at line 2"
+ },
+ {
+  "model": "qwen36",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15637,
+  "seconds": 103.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 90, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 47, in apply_patch\n    raise ValueError('Hunk old count mismatch')\nValueError: Hunk old count mismatch"
+ },
+ {
+  "model": "qwen36",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 47120,
+  "seconds": 362.7,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17529,
+  "seconds": 117.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 54, in <module>\n    aa=[{\"k\":1,\"s\":\"a1\"},{\"k\":1,\"s\":\"a2\"}]; assert [d[\"s\"] for d in M([aa,b],key=lambda d:d[\"k\"])]==[\"a1\",\"a2\",\"b\",\"b\"]\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen36",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7956,
+  "seconds": 50.6,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7055,
+  "seconds": 44.8,
+  "error": ""
+ },
+ {
+  "model": "qwen36",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11942,
+  "seconds": 77.5,
+  "error": "t: /w/t.c:64: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen36",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 14400,
+  "seconds": 94.6,
+  "error": "t: /w/t.c:51: chk: Assertion `cobs_encode((const uint8_t*)in,n,e,sizeof e)==m&&!memcmp(e,out,m)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen36",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17450,
+  "seconds": 116.5,
+  "error": "t: /w/t.c:158: main: Assertion `feed(&r,q,2*n-1,&bad,&good)==9&&good==2&&bad==0' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen36",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 13865,
+  "seconds": 91.4,
+  "error": "t: /w/t.c:140: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14410,
+  "seconds": 355.6,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13698,
+  "seconds": 338.7,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10406,
+  "seconds": 254.0,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8758,
+  "seconds": 213.0,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12891,
+  "seconds": 317.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 92, in <module>\n    assert iv==sorted(iv) and all(x<y for x,y in iv) and all(iv[i][1]<iv[i+1][0] for i in range(len(iv)-1))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1380.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 13743,
+  "seconds": 339.0,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 16936,
+  "seconds": 421.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 102, in <module>\n    assert P(\"\\n\")==[[\"\"]] and P(\",\")==[[\"\",\"\"]] and P(\"a,\\n\")==[[\"a\",\"\"]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12160,
+  "seconds": 299.0,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15080,
+  "seconds": 373.7,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 11009,
+  "seconds": 269.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 75, in <module>\n    assert len(B(big))==5000\n               ^^^^^^\n  File \"/w/t.py\", line 33, in build_waves\n    dfs(target)\n  File \"/w/t.py\", line 28, in dfs\n    dfs(v)\n  File \"/w/t.py\", line 28, in dfs\n    dfs(v)\n  File \"/w/t.py\", line 28, in dfs\n    dfs(v)\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 12771,
+  "seconds": 313.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 80, in <module>\n    assert len(B(big))==5000\n               ^^^^^^\n  File \"/w/t.py\", line 36, in build_waves\n    detect_cycle(t)\n  File \"/w/t.py\", line 22, in detect_cycle\n    detect_cycle(v)\n  File \"/w/t.py\", line 22, in detect_cycle\n    detect_cycle(v)\n  File \"/w/t.py\", line 22, in detect_cycle\n    detect_cycle(v)\n  [Previous line repeated 995 more times]\nRecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15149,
+  "seconds": 375.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 159, in <module>\n    eq(E(\" 1e3 + .5 \"),1000.5); eq(E(\"2.5E-3\"),.0025); eq(E(\"min(3, 1+1, 5)\"),2); eq(E(\"max(4)\"),4)\n       ^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 146, in evaluate\n    raise ValueError('Syntax error')\nValueError: Syntax error"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15232,
+  "seconds": 377.0,
+  "error": " eq(E(\"2^3^2\"),512)\n       ^^^^^^^^^^\n  File \"/w/t.py\", line 168, in evaluate\n    return Parser(tokenize(expr), variables).parse()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 75, in parse\n    val = self.expr()\n          ^^^^^^^^^^^\n  File \"/w/t.py\", line 80, in expr\n    left = self.term()\n           ^^^^^^^^^^^\n  File \"/w/t.py\", line 89, in term\n    left = self.factor()\n           ^^^^^^^^^^^^^\n  File \"/w/t.py\", line 107, in factor\n    if self.cur.type == 'OP' and self.cur.value in '+-':\n       ^^^^^^^^^^^^^\nAttributeError: 'tuple' object has no attribute 'type'"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17660,
+  "seconds": 441.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 85, in <module>\n    assert A(o,\"--- x\\n+++ y\\n@@ -2,2 +2,2 @@ ctx\\n b\\n-c\\n+C\\n\")==\"a\\nb\\nC\\nd\\n\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 34, in apply_patch\n    raise ValueError('Hunks out of order or overlap')\nValueError: Hunks out of order or overlap"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21288,
+  "seconds": 538.0,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 27591,
+  "seconds": 713.5,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21372,
+  "seconds": 540.4,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9878,
+  "seconds": 241.5,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5639,
+  "seconds": 135.5,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 15251,
+  "seconds": 378.6,
+  "error": "t: /w/t.c:69: chk: Assertion `cobs_decode(e,m,d,sizeof d)==(long)n&&!memcmp(d,in,n)' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 17551,
+  "seconds": 438.0,
+  "error": "t: /w/t.c:81: main: Assertion `cobs_encode(a,255,e,1300)==257&&e[255]==1&&e[256]==1' failed.\nAborted (core dumped)"
+ },
+ {
+  "model": "qwen36dense",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 40224,
+  "seconds": 1082.2,
+  "error": ""
+ },
+ {
+  "model": "qwen36dense",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 19493,
+  "seconds": 490.5,
+  "error": "t: /w/t.c:145: main: Assertion `feed(&r,o,n,&bad,&good)==4&&good==1&&bad==0&&!memcmp(b,\"\\x7e\\x7d\\x03\\x20\",4)' failed.\nAborted (core dumped)"
+ }
+]

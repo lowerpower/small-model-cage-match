@@ -117,5 +117,104 @@
     "sampling": {
       "top_k": 64
     }
+  },
+  "qwen36": {
+    "about": "Qwen3.6-35B-A3B UD-Q4_K_M, 4-bit, the generation before Qwen4 (huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)",
+    "gguf": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf"
+  },
+  "qwen36dense": {
+    "about": "Qwen3.6-27B Q4_K_M, 4-bit, dense (huggingface.co/lmstudio-community/Qwen3.6-27B-GGUF)",
+    "gguf": "models/Qwen3.6-27B-Q4_K_M.gguf"
+  },
+  "gemma31": {
+    "about": "Gemma 4 31B Q4_K_M, 4-bit; Google's top-k 64 (huggingface.co/lmstudio-community/gemma-4-31B-it-GGUF)",
+    "gguf": "models/gemma-4-31B-it-Q4_K_M.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "gemma31qat": {
+    "about": "Gemma 4 31B QAT Q4_0, Google's own 4-bit QAT build; Google's top-k 64 (huggingface.co/lmstudio-community/gemma-4-31B-it-QAT-GGUF)",
+    "gguf": "models/gemma-4-31B-it-QAT-Q4_0.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "gemma26": {
+    "about": "Gemma 4 26B-A4B Q4_K_M, 4-bit, the April 2026 upload; Google's top-k 64 (huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-GGUF)",
+    "gguf": "models/gemma-4-26B-A4B-it-Q4_K_M.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "gemmae4b": {
+    "about": "Gemma 4 E4B Q4_K_M, 4-bit, the July 2026 upload; Google's top-k 64 (huggingface.co/ggml-org/gemma-4-E4B-it-GGUF)",
+    "gguf": "models/gemma-4-E4B-it-Q4_K_M.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "bonsai1": {
+    "about": "Bonsai 27B Q1_0, 1-bit build of Qwen3.6-27B; its makers' temperature 0.7 (huggingface.co/lmstudio-community/Bonsai-27B-GGUF)",
+    "gguf": "models/Bonsai-27B-Q1_0.gguf",
+    "sampling": {
+      "temperature": 0.7
+    }
+  },
+  "glm47": {
+    "about": "GLM-4.7-Flash Q4_K_M, 4-bit (huggingface.co/lmstudio-community/GLM-4.7-Flash-GGUF)",
+    "gguf": "models/GLM-4.7-Flash-Q4_K_M.gguf"
+  },
+  "opus27": {
+    "about": "Qwen3.5-27B Claude-4.6-Opus-Reasoning-Distilled Q4_K_S, 4-bit community tune by Jackrong; his repo no longer has this file, so download.sh fetches a byte-identical copy (huggingface.co/Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF)",
+    "gguf": "models/Qwen3.5-27B.Q4_K_S.gguf"
+  },
+  "qwen35s": {
+    "about": "Qwen3.5-9B Q4_K_M, 4-bit, what the DeepSeek 9B in part five was tuned from (huggingface.co/lmstudio-community/Qwen3.5-9B-GGUF)",
+    "gguf": "models/Qwen3.5-9B-Q4_K_M.gguf"
+  },
+  "muse30": {
+    "about": "Muse Glimmer 30B (version 1.0), Meta's 17 GB 4-bit build, the August 2026 upload; top-k 64 (huggingface.co/lmstudio-community/Muse-Glimmer-30B-GGUF)",
+    "gguf": "models/muse-glimmer-30B-kquant-17gb.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "glimmer15iq3": {
+    "about": "Muse Glimmer 1.5 30B IQ3_XXS, 3-bit, Magnitude's quant of Meta's weights; Meta's top-k 64 (huggingface.co/magnitudedev/Muse-Glimmer-1.5-30B-GGUF)",
+    "gguf": "models/Muse-Glimmer-1.5-30B-IQ3_XXS.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "glimmer15iq2": {
+    "about": "Muse Glimmer 1.5 30B IQ2_XXS, 2-bit, Magnitude's quant of Meta's weights; Meta's top-k 64 (huggingface.co/magnitudedev/Muse-Glimmer-1.5-30B-GGUF)",
+    "gguf": "models/Muse-Glimmer-1.5-30B-IQ2_XXS.gguf",
+    "sampling": {
+      "top_k": 64
+    }
+  },
+  "cascade3": {
+    "about": "Nemotron-Labs-Cascade-3-30B-A3B Q4_K_S, 4-bit (mradermacher static quant; the Q4_K_M is 24.5 GB and doesn't fit), Nvidia's hybrid Mamba MoE, 31.6B total, about 3B active; Nvidia's sampling: top-k off (huggingface.co/mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF)",
+    "gguf": "models/Nemotron-Labs-Cascade-3-30B-A3B.Q4_K_S.gguf",
+    "sampling": {
+      "top_k": 0
+    }
+  },
+  "cascade3bf16": {
+    "about": "Nemotron-Labs-Cascade-3-30B-A3B at full size: Nvidia's BF16 safetensors (revision 69f8b672) converted to a BF16 GGUF with convert_hf_to_gguf.py at the match's llama.cpp commit; 63.2 GB, run on a Mac Studio; top-k off (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)",
+    "gguf": "models/Nemotron-Labs-Cascade-3-30B-A3B-BF16.gguf",
+    "sampling": {
+      "top_k": 0
+    }
+  },
+  "nemochonk": {
+    "about": "Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) UD-Q8_K_XL, Unsloth's lossless conversion of Mistral's checkpoint (MXFP4 experts, the rest BF16), MoE, 95B total, about 7B active; 58.1 GB, run on a Mac Studio with llama.cpp 50283ac0e because the match's build predates the model; Mistral's sampling: top-p 1.0, min-p 0.005, top-k off (huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF)",
+    "gguf": "models/NemoChonk-Nano-95B-A7B-Preview-UD-Q8_K_XL-00001-of-00002.gguf",
+    "sampling": {
+      "top_p": 1.0,
+      "top_k": 0,
+      "min_p": 0.005
+    }
   }
 }

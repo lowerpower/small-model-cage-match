@@ -1,0 +1,242 @@
+[
+ {
+  "model": "nemochonk",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 20372,
+  "seconds": 328.5,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17746,
+  "seconds": 285.7,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7925,
+  "seconds": 125.8,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7604,
+  "seconds": 121.4,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10039,
+  "seconds": 159.7,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14213,
+  "seconds": 228.7,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 21288,
+  "seconds": 343.0,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10721,
+  "seconds": 170.4,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10976,
+  "seconds": 175.0,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17289,
+  "seconds": 277.8,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 8374,
+  "seconds": 133.0,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 6325,
+  "seconds": 100.4,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 17921,
+  "seconds": 287.5,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19354,
+  "seconds": 311.5,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 821.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "nemochonk",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 822.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "nemochonk",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12910,
+  "seconds": 206.2,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5806,
+  "seconds": 92.6,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 7279,
+  "seconds": 115.5,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5816,
+  "seconds": 92.2,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 36214,
+  "seconds": 590.4,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 18035,
+  "seconds": 289.4,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11825,
+  "seconds": 188.9,
+  "error": ""
+ },
+ {
+  "model": "nemochonk",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19506,
+  "seconds": 314.3,
+  "error": ""
+ }
+]

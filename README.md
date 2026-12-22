@@ -147,6 +147,90 @@ Meta released Muse Glimmer 1.5, a dense 30B open-weights model, on 18 December 2
 
 Eight problems in 60 is wider than part seven's six, and Glimmer led in both batches.
 
+## The gauntlet: the other 11
+
+The recap video puts Glimmer 1.5 against all 23 models it has beaten on this card. Twelve of them have answers in parts one to eight. The other 11 ran on the same 3090 with the same settings, two tries each, but never got a part of their own. Here they are.
+
+| Model | Solved | Python | C |
+|---|---|---|---|
+| Gemma 4 31B QAT, Google's own 4-bit | **17 of 24** | 13 of 18 | 4 of 6 |
+| Muse Glimmer 30B (version 1.0), Meta's 4-bit | **17 of 24** | 14 of 18 | 3 of 6 |
+| Gemma 4 31B, 4-bit | **16 of 24** | 13 of 18 | 3 of 6 |
+| Qwen3.6-35B-A3B, 4-bit | **13 of 24** | 11 of 18 | 2 of 6 |
+| Qwen3.6-27B, 4-bit | **13 of 24** | 10 of 18 | 3 of 6 |
+| Gemma 4 26B-A4B, 4-bit | **8 of 24** | 6 of 18 | 2 of 6 |
+| Qwen3.5-27B Claude Opus distill, 4-bit | **6 of 24** | 6 of 18 | 0 of 6 |
+| GLM-4.7-Flash, 4-bit | **4 of 24** | 3 of 18 | 1 of 6 |
+| Bonsai 27B, 1-bit | **4 of 24** | 4 of 18 | 0 of 6 |
+| Gemma 4 E4B, 4-bit | **3 of 24** | 2 of 18 | 1 of 6 |
+| Qwen3.5-9B, 4-bit | **1 of 24** | 1 of 18 | 0 of 6 |
+
+- **Three files have been replaced** on Hugging Face since. `download.sh` fetches the uploads the match used: Gemma 26B from April, Gemma E4B from July and Glimmer 1.0 from August.
+- **The Opus distill's maker has removed its Q4_K_S** from his repo. `download.sh` fetches a copy from another repo, and the SHA-256 check proves it's the same file, byte for byte.
+- **GLM ran out of room** at 50,000 tokens on 9 of its 24 runs.
+
+## Glimmer 1.5 at 3-bit and 2-bit
+
+After part eight, posts on X claimed Glimmer 1.5 holds up below 4 bits, one saying a 3-bit build beats Meta's own 4-bit. These are Magnitude's IQ3_XXS and IQ2_XXS files, run on the same 3090 with five tries each, against part eight's 4-bit runs.
+
+| | 4-bit, Meta | 3-bit, Magnitude | 2-bit, Magnitude |
+|---|---|---|---|
+| **Solved, all 60 runs** | **58 of 60** | **59 of 60** | **56 of 60** |
+| Tries 1 and 2 | 23 of 24 | 23 of 24 | 23 of 24 |
+| Tries 3 to 5 | 35 of 36 | 36 of 36 | 33 of 36 |
+| Python | 44 of 45 | 44 of 45 | 44 of 45 |
+| C | 14 of 15 | 15 of 15 | 12 of 15 |
+| Runs at the 50,000-token limit | 0 | 0 | 3 |
+| Tokens, all 60 runs | 655,286 | 765,976 | 1,114,736 |
+| VRAM with 64K context | 15.0 GB | 10.9 GB | 8.5 GB |
+| Time for 60 runs | 255 minutes | 310 minutes | 416 minutes |
+
+- **3-bit lost nothing here.** 59 to 58 is a tie, in 4 GB less, for about 17% more tokens. Its one miss is its first Patch tool try.
+- **2-bit is where it cracks,** on the hardest C problem. It failed the COBS codec on 3 of 5 tries, two of them out of room at 50,000 tokens, and it used 70% more tokens than the 4-bit. It still beat Inkling's 50 of 60 from part eight, in 8.5 GB.
+- **Same settings as part eight:** top-k 64 and the default reasoning, which for Glimmer is xhigh.
+
+## Nemotron Cascade 3
+
+A post on X said Nvidia's Nemotron-Labs Cascade 3 30B-A3B beat Claude Opus 5 on Terminal-Bench 2.1, 85.3 to 84.6. Nvidia's own card lists the 85.3 next to Qwen4 at 85.7 and Inkling 2 Mini at 71.6, and doesn't compare it with Claude.
+
+| | 4-bit, on the 3090 | Full size, on the Mac Studio |
+|---|---|---|
+| **Solved** | **11 of 24** | **9 of 24** |
+| Python | 9 of 18 | 8 of 18 |
+| C | 2 of 6 | 1 of 6 |
+| Tokens | 317,502 | 394,114 |
+| Time | 30 minutes | 64 minutes |
+
+- **The 4-bit is [mradermacher's Q4_K_S](https://huggingface.co/mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF)** (21.9 GB). Cascade's layer sizes don't divide into K-quant blocks, so its Q4_K_M is 24.5 GB and doesn't fit the card.
+- **Full size didn't do better,** so the low score isn't the 4-bit's fault. Two problems apart on 24 runs is noise.
+- **There's no full-size GGUF to download.** I converted Nvidia's weights with the converter from the match's llama.cpp commit:
+
+```bash
+hf download nvidia/Nemotron-Labs-Cascade-3-30B-A3B --revision 69f8b672dd1512d2c3025183798d2276ef400c52 --local-dir cascade3-hf
+pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
+python3 llama.cpp/convert_hf_to_gguf.py cascade3-hf --outtype bf16 --outfile models/Nemotron-Labs-Cascade-3-30B-A3B-BF16.gguf
+```
+
+Mine came out at 63,181,504,448 bytes, SHA-256 `8488a198ae70e160af71c7e50c8c87c1fd599f22784260cba133888e43ea0780`.
+
+## Mistral 5 Nano (NemoChonk), on a Mac Studio
+
+Posts on X called Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) the best local model overall, at the level of Claude Opus 5.5 at low effort. It has 95B parameters, about 7B active per token, so it doesn't fit a 24 GB card at any size: even Unsloth's 2-bit file is 26.8 GB. It ran on the Mac Studio as [Unsloth's UD-Q8_K_XL](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) (58.1 GB), which keeps Mistral's MXFP4 experts and the rest at BF16, a lossless conversion of Mistral's checkpoint.
+
+| | Mistral 5 Nano, 8-bit |
+|---|---|
+| **Solved** | **22 of 24** |
+| Python | 16 of 18 |
+| C | 6 of 6 |
+| Runs at the 50,000-token limit | 2 |
+| Tokens | 407,538 |
+| Time | 110 minutes |
+
+- **Its only misses** are both tries at the Patch tool, which ran out of room.
+- **Mistral's sampling:** temperature 1.0, top-p 1.0, min-p 0.005, top-k off, and its default reasoning effort, high.
+- **A newer llama.cpp.** The match build (`08c00f2be`, 15 December) is older than the model, so this ran on `50283ac0e` (21 December). Every other model here ran on `08c00f2be`, and each answer file records its commit.
+- **On this test,** a 95B model at near full precision solved one problem fewer than Glimmer 1.5's 23, at 4-bit or at 2-bit on a 3090.
+
 ## Check the scores (no GPU)
 
 You need Python 3.9 or newer and Docker. This regrades the saved answers and takes a minute or two.
@@ -162,6 +246,10 @@ cd small-model-cage-match
 ./cagematch.py grade --set part6   # part six: Inkling's 24 answers
 ./cagematch.py grade --set part7   # part seven: ISTA and full size, 60 answers each
 ./cagematch.py grade --set part8   # part eight: Glimmer 1.5 and Inkling, 60 each, and Glimmer at BF16, 24
+./cagematch.py grade --set gauntlet         # the gauntlet's other 11 models, 24 answers each
+./cagematch.py grade --set glimmer-lowbit   # Glimmer 1.5 at 3-bit and 2-bit, 60 each
+./cagematch.py grade --set cascade3         # Cascade 3 at 4-bit and full size, 24 each
+./cagematch.py grade --set nemochonk        # Mistral 5 Nano, 24 answers
 ```
 
 ## Run the match yourself
@@ -233,8 +321,11 @@ Saved answers are in `answers/match/` (the 72 from parts one and two), `answers/
 
 ## What this doesn't show
 
-- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between. Bonsai against Gemma, at six, is probably real. Inkling against stock, at three, is not. Glimmer against Inkling, 58 to 50 over 60 runs each, is real.
+- **It is a small test.** With 24 runs each, a single run can swing by about five problems, so smaller gaps are noise. ISTA against Fable is a real gap. ISTA against stock is not, and ISTA against gpt-oss is in between. Bonsai against Gemma, at six, is probably real. Inkling against stock, at three, is not. Glimmer against Inkling, 58 to 50 over 60 runs each, is real. Glimmer's 3-bit against its 4-bit, 59 to 58, is not.
 - **Part seven only partly tests the claim that 3-bit matches full precision.** The BF16 model doesn't fit on this card, so it ran on a Mac Studio, at the default reasoning, with ISTA on the smaller n-gram table. ISTA-DASLab used the highest reasoning effort and the full-size table.
+- **The top is crowded.** Glimmer 1.5 at three sizes and Mistral 5 Nano all solved 22 or 23 of tries 1 and 2. This set tells weak models from good ones better than it tells good from great.
+- **Low-bit Glimmer is one quantizer's files.** Other 2-bit and 3-bit builds may do better or worse.
+- **Mistral 5 Nano ran on a newer llama.cpp** than every other model, because the match build is older than it.
 - **The n-gram tables differ.** Stock carries its own inside the file. ISTA and Fable shared the smaller IQ4_NL one.
 - **One ISTA answer ran out of room** at 50,000 tokens and counts as a fail.
 - **Gemma ran on Unsloth's June upload.** In July, Unsloth updated the file with Google's official chat template. `download.sh` fetches the June file the match used. I reran all 24 on the July file, and the answers came back word for word the same, reasoning included, so Gemma's 8 holds on either file.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16
+# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p models
 get() {   # repo, path in the repo, sha256, revision (default main)
@@ -29,5 +29,22 @@ case "${1:-}" in
   deepseek9) get mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q6_K.gguf a0abb45272377b819c80dcf666e32f5249e7afda1f22cd1bed930baa35a785da ;;   # 7.6 GB
   glimmer15) get meta-models/Muse-Glimmer-1.5-30B-GGUF Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91 ;;   # 15.7 GB
   glimmer15bf16) get ggml-org/Muse-Glimmer-1.5-30B-GGUF Muse-Glimmer-1.5-30B-BF16.gguf 651f3e7ef198452db679b9c8d45f77a04dc74d8a8d60df0a569a4440044deecb ;;   # 55.7 GB, run on a Mac Studio
-  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16"; exit 2 ;;
+  qwen36) get unsloth/Qwen3.6-35B-A3B-GGUF Qwen3.6-35B-A3B-UD-Q4_K_M.gguf ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61 ;;   # 22.1 GB
+  qwen36dense) get lmstudio-community/Qwen3.6-27B-GGUF Qwen3.6-27B-Q4_K_M.gguf 33625d8dc3a5dd8d88c324d47db58561b11f7072816287078bfe58b4c55782f9 ;;   # 16.5 GB
+  gemma31) get lmstudio-community/gemma-4-31B-it-GGUF gemma-4-31B-it-Q4_K_M.gguf 8f3479643461601703f717931e399cc440dbd5ada598c025d6296c8165d94be9 ;;   # 18.7 GB
+  gemma31qat) get lmstudio-community/gemma-4-31B-it-QAT-GGUF gemma-4-31B-it-QAT-Q4_0.gguf 6f63619c9e33826a2a8ab195a344c79ecae7c82341d5567e28fd8863df056a7b ;;   # 17.7 GB
+  gemma26) get lmstudio-community/gemma-4-26B-A4B-it-GGUF gemma-4-26B-A4B-it-Q4_K_M.gguf 84963bde792fe780d8ed421ef8d3dc803026192c79a08ff18d0296cad1c64e47 562a44d035896c21928aa001de303c19fec46136 ;;   # 16.8 GB, the April upload
+  gemmae4b) get ggml-org/gemma-4-E4B-it-GGUF gemma-4-E4B-it-Q4_K_M.gguf 90ce98129eb3e8cc57e62433d500c97c624b1e3af1fcc85dd3b55ad7e0313e9f 1762c8e8713fa329fd1097249145f8a54e380703 ;;   # 5.3 GB, the July upload
+  bonsai1) get lmstudio-community/Bonsai-27B-GGUF Bonsai-27B-Q1_0.gguf 71d6871836886267f39f1ac69b1b1dd8a783970708d7a189960112ed02978901 ;;   # 3.8 GB
+  glm47) get lmstudio-community/GLM-4.7-Flash-GGUF GLM-4.7-Flash-Q4_K_M.gguf a53ccc46b2a48e4b29b97f1d5828902a9d8701e74c3f7c2f5331c136b66c728b ;;   # 18.1 GB
+  opus27) get KittyCat9Lives/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF Qwen3.5-27B.Q4_K_S.gguf 1805c9e4ac813d390181fbd4dfb49cb7337ac524e85b3956b3f9df5c8d32104d ;;   # 15.6 GB, a byte-identical copy: Jackrong's repo no longer has this file
+  qwen35s) get lmstudio-community/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13 ;;   # 5.6 GB
+  muse30) get lmstudio-community/Muse-Glimmer-30B-GGUF muse-glimmer-30B-kquant-17gb.gguf 7e9b74b7c8875e9e265695df9613bf6290f2392e479ce740495a129019c488d8 528a2e75f558c828e7decb07fb4526d57ff7e9da ;;   # 16.8 GB, the August upload
+  glimmer15iq3) get magnitudedev/Muse-Glimmer-1.5-30B-GGUF IQ3_XXS/Muse-Glimmer-1.5-30B-IQ3_XXS.gguf f2e16f3fdda411b990fb04526c3515382f00a2fe6e30a0e3bfeeebdb2afc8f98 ;;   # 11.3 GB
+  glimmer15iq2) get magnitudedev/Muse-Glimmer-1.5-30B-GGUF IQ2_XXS/Muse-Glimmer-1.5-30B-IQ2_XXS.gguf 2d4db48ba22cf7182cb9933c182e950f9e4d90fc034c7b83c5ae41be34a92d49 ;;   # 8.6 GB
+  cascade3) get mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF Nemotron-Labs-Cascade-3-30B-A3B.Q4_K_S.gguf 80a08b4d3018154be419ca75b24042629108a0f4b9d7a548db1eeb039ce546a6 ;;   # 21.9 GB
+  cascade3bf16) echo "There is no GGUF to download: convert Nvidia's weights yourself, as the Cascade 3 section of README.md says."; exit 2 ;;
+  nemochonk) for x in 1:6ec65a7884ab65aa334d30bdfd8f918a779ee9d35745221f1950abf883701392 2:9186494fce5b6b12c1dd8a3dfc8ce05d28cc10bd8b6d5e82c95be21d1b286c26; do
+      get unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF "UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q8_K_XL-0000${x%%:*}-of-00002.gguf" "${x#*:}"; done ;;   # 58.1 GB, run on a Mac Studio
+  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk"; exit 2 ;;
 esac
