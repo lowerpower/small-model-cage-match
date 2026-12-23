@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0).
 
 All three contenders are builds of Qwen4-35B-A3B.
 
@@ -126,7 +126,7 @@ Six problems in 60 is a clearer gap than any single 24-run match here, but part 
 
 ## Part eight: Glimmer 1.5 vs Inkling 2 Mini, for the title
 
-Meta released Muse Glimmer 1.5, a dense 30B open-weights model, on 18 December 2026. Two days later it took on the champ, Inkling 2 Mini, on the same RTX 3090, with five tries each for the title. Inkling's tries 1 and 2 are the same runs as in part six.
+Meta released Muse Glimmer 1.5, a dense 30B open-weights model, on 18 December 2026. Two days later it took on the champ, Inkling 2 Mini, on the same RTX 3090, with five tries each for the title. Inkling's tries 1 and 2 are the same runs as in part six. Watch it on [YouTube](https://youtu.be/sO0aTX7tkT0).
 
 | | Glimmer 1.5, 4-bit | Inkling 2 Mini, 4-bit |
 |---|---|---|
