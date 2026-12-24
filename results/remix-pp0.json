@@ -1,0 +1,152 @@
+[
+ {
+  "model": "loyal6gb",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1562.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^\nNameError: name 'next_run' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1564.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^\nNameError: name 'next_run' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 37270,
+  "seconds": 1129.0,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 6, in <module>\n    c=C(); k=TTLCache(2,10,c)\n             ^^^^^^^^\nNameError: name 'TTLCache' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1558.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 6, in <module>\n    c=C(); k=TTLCache(2,10,c)\n             ^^^^^^^^\nNameError: name 'TTLCache' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1565.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1552.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1565.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1567.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 3, in <module>\n    S=satisfies\n      ^^^^^^^^^\nNameError: name 'satisfies' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1566.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 3, in <module>\n    B=build_waves\n      ^^^^^^^^^^^\nNameError: name 'build_waves' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1567.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1567.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1568.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    M=merge_sorted\n      ^^^^^^^^^^^^\nNameError: name 'merge_sorted' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 41757,
+  "seconds": 1280.7,
+  "error": "/w/t.c: In function 'ring_peek':\n/w/t.c:96:20: error: 'second' undeclared (first use in this function)\n   96 |     return first + second;\n      |                    ^~~~~~\n/w/t.c:96:20: note: each undeclared identifier is reported only once for each function it appears in"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1566.1,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1569.3,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ }
+]

@@ -1,0 +1,482 @@
+[
+ {
+  "model": "loyal6gb",
+  "task": "cron_next",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1564.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^\nNameError: name 'next_run' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "cron_next",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1602.7,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    assert next_run(\"* * * * *\", D(2026,1,1,0,0,30)) == D(2026,1,1,0,1)\n           ^^^^^^^^\nNameError: name 'next_run' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 40849,
+  "seconds": 1252.9,
+  "error": ""
+ },
+ {
+  "model": "loyal6gb",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 31115,
+  "seconds": 949.9,
+  "error": ""
+ },
+ {
+  "model": "loyal6gb",
+  "task": "interval_set",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1571.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "interval_set",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1604.6,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    s=IntervalSet(); s.add(1,5); s.add(5,8); assert s.intervals()==[(1,8)]\n      ^^^^^^^^^^^\nNameError: name 'IntervalSet' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1574.4,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1608.1,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 8, in <module>\n    P=parse_csv\n      ^^^^^^^^^\nNameError: name 'parse_csv' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "semver",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 45634,
+  "seconds": 1425.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 126, in <module>\n    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n           ^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 4, in satisfies\n    v = parse_version(version)\n        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 22, in parse_version\n    pre_part = m.group(2) or ''\n               ^^^^^^^^^^\nIndexError: no such group"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "semver",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 42984,
+  "seconds": 1356.8,
+  "error": "    assert S(\"1.2.3\",\"1.2.3\") and S(\"1.2.3\",\"=1.2.3\") and not S(\"1.2.4\",\"1.2.3\")\n                                  ^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 83, in satisfies\n    parsed_comps = [(op, c) for op, c in map(parse_comparator, tokens)]\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 61, in parse_comparator\n    return ('=', parse_version(token))\n                 ^^^^^^^^^^^^^^^^^^^^\n  File \"/w/t.py\", line 12, in parse_version\n    raise ValueError(f'invalid major.minor.patch in {value!r}')\nValueError: invalid major.minor.patch in '=1.2.3'"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "build_waves",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1578.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 3, in <module>\n    B=build_waves\n      ^^^^^^^^^^^\nNameError: name 'build_waves' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "build_waves",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1604.9,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 3, in <module>\n    B=build_waves\n      ^^^^^^^^^^^\nNameError: name 'build_waves' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1582.3,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1604.8,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    E=evaluate\n      ^^^^^^^^\nNameError: name 'evaluate' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1588.2,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1605.5,
+  "error": "Traceback (most recent call last):\n  File \"/w/t.py\", line 4, in <module>\n    A=apply_patch\n      ^^^^^^^^^^^\nNameError: name 'apply_patch' is not defined"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 32460,
+  "seconds": 988.7,
+  "error": ""
+ },
+ {
+  "model": "loyal6gb",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 41461,
+  "seconds": 1302.4,
+  "error": ""
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_ring",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1594.5,
+  "error": "xt+0x3af): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:16:(.text+0x3d6): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:17:(.text+0x409): undefined reference to `ring_init'\n/usr/bin/ld: /w/t.c:19:(.text+0x701): undefined reference to `ring_write'\n/usr/bin/ld: /w/t.c:21:(.text+0xa1d): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:22:(.text+0xbcf): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:20:(.text+0xc4e): undefined reference to `ring_read'\n/usr/bin/ld: /w/t.c:21:(.text+0xd80): undefined reference to `ring_peek'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_ring",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1602.4,
+  "error": "xt+0x3af): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:16:(.text+0x3d6): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:17:(.text+0x409): undefined reference to `ring_init'\n/usr/bin/ld: /w/t.c:19:(.text+0x701): undefined reference to `ring_write'\n/usr/bin/ld: /w/t.c:21:(.text+0xa1d): undefined reference to `ring_peek'\n/usr/bin/ld: /w/t.c:22:(.text+0xbcf): undefined reference to `ring_find'\n/usr/bin/ld: /w/t.c:20:(.text+0xc4e): undefined reference to `ring_read'\n/usr/bin/ld: /w/t.c:21:(.text+0xd80): undefined reference to `ring_peek'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1596.8,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "stop",
+  "completion_tokens": 49128,
+  "seconds": 1569.7,
+  "error": "                                               ^~~~~~~\n/w/t.c:57:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:57:83: error: unknown type name 'uint8_t'\n   57 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:57:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1598.8,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "loyal6gb",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 1601.4,
+  "error": "erence to `hdlc_encode'\n/usr/bin/ld: /w/t.c:16:(.text+0x7c7): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:17:(.text+0x891): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:23:(.text+0x11bf): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x1296): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:23:(.text+0x136e): undefined reference to `hdlc_encode'\n/usr/bin/ld: /w/t.c:24:(.text+0x13ee): undefined reference to `hdlc_rx_init'\n/usr/bin/ld: /w/t.c:24:(.text+0x1740): undefined reference to `hdlc_encode'\ncollect2: error: ld returned 1 exit status"
+ },
+ {
+  "model": "sabinoema15",
+  "task": "cron_next",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 22345,
+  "seconds": 886.1,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "cron_next",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 23847,
+  "seconds": 954.0,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "ttl_lru",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10367,
+  "seconds": 403.5,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "ttl_lru",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11020,
+  "seconds": 425.1,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "interval_set",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 19315,
+  "seconds": 770.0,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "interval_set",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 11570,
+  "seconds": 446.2,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "csv_parse",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 5402,
+  "seconds": 208.5,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "csv_parse",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10547,
+  "seconds": 407.0,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "semver",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15013,
+  "seconds": 592.9,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "semver",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 20675,
+  "seconds": 821.8,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "build_waves",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16823,
+  "seconds": 665.8,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "build_waves",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14997,
+  "seconds": 585.9,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "expr_eval",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 23290,
+  "seconds": 936.2,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "expr_eval",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 27705,
+  "seconds": 1124.3,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "apply_patch",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 31398,
+  "seconds": 1289.8,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "apply_patch",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 24304,
+  "seconds": 977.4,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "bugfix_merge",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 10010,
+  "seconds": 387.0,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "bugfix_merge",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 9275,
+  "seconds": 357.8,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "c_ring",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 12413,
+  "seconds": 481.0,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "c_ring",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 14107,
+  "seconds": 550.4,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "c_cobs",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 30177,
+  "seconds": 1230.2,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "c_cobs",
+  "try": 2,
+  "passed": false,
+  "finish_reason": "length",
+  "completion_tokens": 50000,
+  "seconds": 2164.0,
+  "error": "                                               ^~~~~~~\n/w/t.c:17:60: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?\n/w/t.c:17:83: error: unknown type name 'uint8_t'\n   17 |     assert(cobs_decode(x,m,y,n)==(long)n&&!memcmp(a,y,n)); uint8_t g[2]; if(m>3){ uint8_t*c=malloc(m-1); assert(cobs_encode(a,n,c,m-1)==0); free(c);} (void)g; free(x); free(y); }\n      |                                                                                   ^~~~~~~\n/w/t.c:17:83: note: 'uint8_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?"
+ },
+ {
+  "model": "sabinoema15",
+  "task": "c_hdlc",
+  "try": 1,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 16929,
+  "seconds": 665.7,
+  "error": ""
+ },
+ {
+  "model": "sabinoema15",
+  "task": "c_hdlc",
+  "try": 2,
+  "passed": true,
+  "finish_reason": "stop",
+  "completion_tokens": 15688,
+  "seconds": 616.8,
+  "error": ""
+ }
+]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk|gemma12new|fableq8|laguna
+# Download a model from the match into models/ and check its SHA-256:  ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk|gemma12new|fableq8|laguna|sabinoema15|loyal6gb
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p models
 get() {   # repo, path in the repo, sha256, revision (default main)
@@ -50,5 +50,9 @@ case "${1:-}" in
   fableq8) get banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF-Q8_0.gguf ea0c8acee4956d221c2f203792110028f823dcc4d6adf0991fff36909cde6fb0; ngram ;;   # 39.6 GB, run on a Mac Studio
   laguna) for x in 1:49ab96cc27e2198a076085a9c4316fae2316e0f21879568f097e11a204f3a9a2 2:f6a0356469e49f5918408c9d1d68eb8afd261c2228bde6ac9d537d14fa54cebf; do
       get lmstudio-community/Laguna-S-2.1-GGUF "Laguna-S-2.1-Q4_K_M-0000${x%%:*}-of-00002.gguf" "${x#*:}"; done ;;   # 71.2 GB, run on a Mac Studio
-  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk|gemma12new|fableq8|laguna"; exit 2 ;;
+  sabinoema15) get sabicap/sabi-noema-1.5-GGUF sabi-noema-1.5-Q4_K_M.gguf fb1e6e524689e2fce023fcd0b2d44c5158059afd8bba42efad564414035fdaa8
+      get sabicap/sabi-noema-1.5-GGUF llama_cpp_loopres.patch c350f12bfeb8b63703f90889020d7f2204fdd1a04db68043cc306fcd729c3f69 ;;   # 16.6 GB, plus the patch its llama.cpp needs (README)
+  loyal6gb) get LoyalAI/loyal-6gb loyal-6gb.gguf fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079
+      get LoyalAI/loyal-6gb runtime/llama-cpp-explicit-post.patch ca5c760cb0879a83279f9d0675892b1b8b9e0f7b62a736bb960a87f8784c39b6 ;;   # 6.2 GB, plus the patch its llama.cpp needs (README)
+  *) echo "usage: ./download.sh ista|fable|stock|gptoss20|bonsai25|gemma12|qwen38|inkling2|qwen4full|r1d14|r1d7|r1d32|deepseek4|deepseek9orig|deepseek9|glimmer15|glimmer15bf16|qwen36|qwen36dense|gemma31|gemma31qat|gemma26|gemmae4b|bonsai1|glm47|opus27|qwen35s|muse30|glimmer15iq3|glimmer15iq2|cascade3|cascade3bf16|nemochonk|gemma12new|fableq8|laguna|sabinoema15|loyal6gb"; exit 2 ;;
 esac

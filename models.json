@@ -236,5 +236,16 @@
   "laguna": {
     "about": "poolside's Laguna-S 2.1 Q4_K_M, 4-bit, 71.2 GB in two files, run on a Mac Studio (huggingface.co/lmstudio-community/Laguna-S-2.1-GGUF)",
     "gguf": "models/Laguna-S-2.1-Q4_K_M-00001-of-00002.gguf"
+  },
+  "sabinoema15": {
+    "about": "Sabi-Noema 1.5 Q4_K_M, 4-bit, sabicap's tune of Qwen3.8-27B that runs its middle layers a second time (LoopRes); needs llama.cpp cbe28bb3c with the makers' llama_cpp_loopres.patch, see README; makers' sampling = match defaults (huggingface.co/sabicap/sabi-noema-1.5-GGUF)",
+    "gguf": "models/sabi-noema-1.5-Q4_K_M.gguf"
+  },
+  "loyal6gb": {
+    "about": "Loyal 6GB, LoyalAI's ternary Qwen3.8-27B (TQ1_0 in a rotated basis), 6.2 GB; needs llama.cpp 1f1e6cb26 with the makers' llama-cpp-explicit-post.patch, see README; match sampling plus the makers' presence penalty 1.5 (a first run at 0 looped: answers/remix-pp0) (huggingface.co/LoyalAI/loyal-6gb)",
+    "gguf": "models/loyal-6gb.gguf",
+    "sampling": {
+      "presence_penalty": 1.5
+    }
   }
 }

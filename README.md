@@ -4,6 +4,16 @@ People make big claims about small models. This repo is how I tested a few of th
 
 **Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0).
 
+## The 3090 Leaderboard
+
+Every model that ran on the RTX 3090, all on the same 12 problems, two tries each.
+
+![The 3090 Leaderboard: 31 models that fit a 24 GB RTX 3090, ranked by problems solved out of 24](images/3090-leaderboard.png)
+
+The scores come straight from the graded answers in `results/`. `python3 tools/leaderboard.py` redraws the chart after a new run (it needs `pip install cairocffi`). Models with the same score are ordered by VRAM, lowest first. Glimmer 1.5 and Inkling 2 Mini ran five tries each for the title, so they're ranked on their first two like everyone else. Models that only fit the Mac Studio (full-size Qwen4, Glimmer 1.5 at BF16, Cascade 3 at full size, Mistral 5 Nano, Fable at 8-bit, Laguna-S 2.1) aren't on it. A rerun can move a score by a few points (see "What to expect" below), so read a gap of one or two as a tie.
+
+## Parts one and two: ISTA vs Fable, ISTA vs stock
+
 All three contenders are builds of Qwen4-35B-A3B.
 
 | | ISTA, 3-bit | Stock, 4-bit | Fable, 4-bit |
@@ -231,6 +241,35 @@ Posts on X called Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) the best local
 - **A newer llama.cpp.** The match build (`08c00f2be`, 15 December) is older than the model, so this ran on `50283ac0e` (21 December). Every other model here ran on `08c00f2be`, and each answer file records its commit.
 - **On this test,** a 95B model at near full precision solved one problem fewer than Glimmer 1.5's 23, at 4-bit or at 2-bit on a 3090.
 
+## Two Qwen3.8 remixes: Sabi-Noema 1.5 and Loyal 6GB
+
+Two remixes of Qwen3.8-27B, which solved 18 of 24 as it comes in part four. Each needs its makers' own patch to llama.cpp, so each ran on its own build, with the match's settings otherwise, on the same RTX 3090.
+
+| | Sabi-Noema 1.5, 4-bit | Qwen3.8 27B, 4-bit | Loyal 6GB, ternary |
+|---|---|---|---|
+| **Solved** | **23 of 24** | **18 of 24** | **4 of 24** |
+| Python | 18 of 18 | 14 of 18 | 4 of 18 |
+| C | 5 of 6 | 4 of 6 | 0 of 6 |
+| Runs at the 50,000-token limit | 1 | 4 | 17 |
+| Tokens | 447,217 | 852,261 | 1,133,631 |
+| Time | 299 minutes | 379 minutes | 599 minutes |
+| VRAM with 64K context | 19.8 GB | 17.8 GB | 8.6 GB |
+| File | 16.6 GB | 16.8 GB | 6.2 GB |
+
+- **[Sabi-Noema 1.5](https://huggingface.co/sabicap/sabi-noema-1.5-GGUF)** is sabicap's post-training of Qwen3.8-27B, and it runs its middle layers (16 to 48) a second time on every token, which its makers call LoopRes. Stock llama.cpp runs each layer once, so the patch matters: the startup log of the patched build says `loopres = R=2`. It solved every Python problem and one more C problem than plain Qwen3.8, on about half the tokens. Its one miss is the COBS codec's second try, out of room. On tries 1 and 2 that ties the three Glimmer 1.5 builds at the top of the leaderboard.
+- **[Loyal 6GB](https://huggingface.co/LoyalAI/loyal-6gb)** packs Qwen3.8-27B into ternary weights, a 6.2 GB file. Its makers suggest a presence penalty of 1.5 for tool-call chats and lowering it for exact code, so the first run used none. It got stuck repeating itself in its reasoning: 0 of its first 15 answers, 13 of them out of room, saved in `answers/remix-pp0`. With the penalty at 1.5 it stopped repeating but still thinks past the limit: 17 of its 24 answers ran out of room, and it solved the expiring cache and the bug hunt, both tries each.
+
+To run them, build each one's llama.cpp. `./download.sh sabinoema15` and `./download.sh loyal6gb` fetch the patches into `models/` along with the models.
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp llama.cpp-sabi && cd llama.cpp-sabi
+git checkout cbe28bb3cb0758f0c566a9a3561766821aeb0748 && git apply ../models/llama_cpp_loopres.patch
+cmake -B build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build -j --target llama-server && cd ..
+LLAMA_SERVER=$PWD/llama.cpp-sabi/build/bin/llama-server ./cagematch.py run sabinoema15
+```
+
+Loyal is the same with commit `1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c` and `models/llama-cpp-explicit-post.patch`.
+
 ## Also ran
 
 Three more runs that didn't get a video.
@@ -265,6 +304,8 @@ cd small-model-cage-match
 ./cagematch.py grade --set cascade3         # Cascade 3 at 4-bit and full size, 24 each
 ./cagematch.py grade --set nemochonk        # Mistral 5 Nano, 24 answers
 ./cagematch.py grade --set also-ran         # also ran: Fable at 8-bit, Gemma's July upload, Laguna-S 2.1
+./cagematch.py grade --set remix            # Sabi-Noema 1.5 and Loyal 6GB, 24 each
+./cagematch.py grade --set remix-pp0        # Loyal 6GB's first run, without a presence penalty, 15 answers
 ```
 
 ## Run the match yourself
