@@ -227,19 +227,25 @@ Mine came out at 63,181,504,448 bytes, SHA-256 `8488a198ae70e160af71c7e50c8c87c1
 
 Posts on X called Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) the best local model overall, at the level of Claude Opus 5.5 at low effort. It has 95B parameters, about 7B active per token, so it doesn't fit a 24 GB card at any size: even Unsloth's 2-bit file is 26.8 GB. It ran on the Mac Studio as [Unsloth's UD-Q8_K_XL](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) (58.1 GB), which keeps Mistral's MXFP4 experts and the rest at BF16, a lossless conversion of Mistral's checkpoint.
 
-| | Mistral 5 Nano, 8-bit |
-|---|---|
-| **Solved** | **22 of 24** |
-| Python | 16 of 18 |
-| C | 6 of 6 |
-| Runs at the 50,000-token limit | 2 |
-| Tokens | 407,538 |
-| Time | 110 minutes |
+It ran five tries per problem, like the title fight, so it can be set next to Glimmer 1.5's 60 runs from part eight.
 
-- **Its only misses** are both tries at the Patch tool, which ran out of room.
+| | Mistral 5 Nano, 8-bit (Mac Studio) | Glimmer 1.5, 4-bit (RTX 3090) |
+|---|---|---|
+| **Solved, 60 runs** | **54 of 60** | **58 of 60** |
+| Tries 1 and 2 | 22 of 24 | 23 of 24 |
+| Tries 3 to 5 | 32 of 36 | 35 of 36 |
+| Python | 39 of 45 | 44 of 45 |
+| C | 15 of 15 | 14 of 15 |
+| Runs at the 50,000-token limit | 5 | 0 |
+| Tokens | 979,519 | 655,286 |
+| Time | 264 minutes | 255 minutes |
+| Model file | 58.1 GB | 15.7 GB |
+
+- **The Patch tool beat it every time:** all five tries ran out of room at 50,000 tokens. Its only other miss is the calculator, on try 4. It solved every C problem on every try.
+- **Glimmer 1.5's two misses** in part eight were the COBS codec (try 2) and the calculator (try 5).
 - **Mistral's sampling:** temperature 1.0, top-p 1.0, min-p 0.005, top-k off, and its default reasoning effort, high.
 - **A newer llama.cpp.** The match build (`08c00f2be`, 15 December) is older than the model, so this ran on `50283ac0e` (21 December). Every other model here ran on `08c00f2be`, and each answer file records its commit.
-- **On this test,** a 95B model at near full precision solved one problem fewer than Glimmer 1.5's 23, at 4-bit or at 2-bit on a 3090.
+- **On this test,** a 95B model at near full precision scored four fewer than Glimmer 1.5 at 4-bit, from a file nearly four times the size. The two ran on different machines with different llama.cpp builds, and the same model can move a few points between machines, so read the gap as Glimmer ahead, not as a precise margin.
 
 ## Two Qwen3.8 remixes: Sabi-Noema 1.5 and Loyal 6GB
 
@@ -302,7 +308,7 @@ cd small-model-cage-match
 ./cagematch.py grade --set gauntlet         # the gauntlet's other 11 models, 24 answers each
 ./cagematch.py grade --set glimmer-lowbit   # Glimmer 1.5 at 3-bit and 2-bit, 60 each
 ./cagematch.py grade --set cascade3         # Cascade 3 at 4-bit and full size, 24 each
-./cagematch.py grade --set nemochonk        # Mistral 5 Nano, 24 answers
+./cagematch.py grade --set nemochonk        # Mistral 5 Nano, 60 answers
 ./cagematch.py grade --set also-ran         # also ran: Fable at 8-bit, Gemma's July upload, Laguna-S 2.1
 ./cagematch.py grade --set remix            # Sabi-Noema 1.5 and Loyal 6GB, 24 each
 ./cagematch.py grade --set remix-pp0        # Loyal 6GB's first run, without a presence penalty, 15 answers
