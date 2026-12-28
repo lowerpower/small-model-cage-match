@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0), then the gauntlet, Glimmer 1.5 against every model on the 3090, on [YouTube](https://youtu.be/xeN7VRYebJw).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0), then the gauntlet, Glimmer 1.5 against every model on the 3090, on [YouTube](https://youtu.be/xeN7VRYebJw), then how small Glimmer 1.5 can get, at 3-bit and 2-bit, on [YouTube](https://youtu.be/_p8OFn7yxJY).
 
 ## The 3090 Leaderboard
 
@@ -181,7 +181,7 @@ The [recap video](https://youtu.be/xeN7VRYebJw) puts Glimmer 1.5 against all 23 
 
 ## Glimmer 1.5 at 3-bit and 2-bit
 
-After part eight, posts on X claimed Glimmer 1.5 holds up below 4 bits, one saying a 3-bit build beats Meta's own 4-bit. These are Magnitude's IQ3_XXS and IQ2_XXS files, run on the same 3090 with five tries each, against part eight's 4-bit runs.
+After part eight, posts on X claimed Glimmer 1.5 holds up below 4 bits, one saying a 3-bit build beats Meta's own 4-bit. These are Magnitude's IQ3_XXS and IQ2_XXS files, run on the same 3090 with five tries each, against part eight's 4-bit runs. Watch it on [YouTube](https://youtu.be/_p8OFn7yxJY).
 
 | | 4-bit, Meta | 3-bit, Magnitude | 2-bit, Magnitude |
 |---|---|---|---|
