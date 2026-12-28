@@ -229,7 +229,7 @@ Posts on X called Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) the best local
 
 It ran five tries per problem, like the title fight, so it can be set next to Glimmer 1.5's 60 runs from part eight.
 
-| | Mistral 5 Nano, 8-bit (Mac Studio) | Glimmer 1.5, 4-bit (RTX 3090) |
+| | Mistral 5 Nano, full quality (Mac Studio) | Glimmer 1.5, 4-bit (RTX 3090) |
 |---|---|---|
 | **Solved, 60 runs** | **54 of 60** | **58 of 60** |
 | Tries 1 and 2 | 22 of 24 | 23 of 24 |
