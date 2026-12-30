@@ -2,11 +2,11 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0), then the gauntlet, Glimmer 1.5 against every model on the 3090, on [YouTube](https://youtu.be/xeN7VRYebJw), then how small Glimmer 1.5 can get, at 3-bit and 2-bit, on [YouTube](https://youtu.be/_p8OFn7yxJY).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0), then the gauntlet, Glimmer 1.5 against every model on the 3090, on [YouTube](https://youtu.be/xeN7VRYebJw), then how small Glimmer 1.5 can get, at 3-bit and 2-bit, on [YouTube](https://youtu.be/_p8OFn7yxJY), then the 3090 Leaderboard, all 31 models, on [YouTube](https://youtu.be/kdOWuAwqsQM).
 
 ## The 3090 Leaderboard
 
-Every model that ran on the RTX 3090, all on the same 12 problems, two tries each.
+Every model that ran on the RTX 3090, all on the same 12 problems, two tries each. Watch it on [YouTube](https://youtu.be/kdOWuAwqsQM).
 
 ![The 3090 Leaderboard: 31 models that fit a 24 GB RTX 3090, ranked by problems solved out of 24](images/3090-leaderboard.png)
 
