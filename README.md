@@ -2,7 +2,7 @@
 
 People make big claims about small models. This repo is how I tested a few of them on one RTX 3090: 12 coding problems, two tries each, graded by tests the model never sees. Everything is here, including all the models' answers, so you can check the scores or run the match yourself.
 
-**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0), then the gauntlet, Glimmer 1.5 against every model on the 3090, on [YouTube](https://youtu.be/xeN7VRYebJw), then how small Glimmer 1.5 can get, at 3-bit and 2-bit, on [YouTube](https://youtu.be/_p8OFn7yxJY), then the 3090 Leaderboard, all 31 models, on [YouTube](https://youtu.be/kdOWuAwqsQM).
+**Watch the matches:** ISTA vs Fable on [X](https://x.com/mycal_1/status/2133256626715107708) or [YouTube](https://youtu.be/DjtOSngTXpk), then ISTA vs stock on [YouTube](https://youtu.be/0C8dOgFJNAs), then ISTA vs gpt-oss 20B on [YouTube](https://youtu.be/dos02w2hEp0), then Bonsai 2.5 vs Gemma 4 12B on [YouTube](https://youtu.be/hTZU7lmeg18), then DeepSeek R1 Distill 14B vs Gemma 4 12B on [YouTube](https://youtu.be/yA9dnKtXjI4), then Inkling 2 Mini vs stock Qwen4 on [YouTube](https://youtu.be/ShCzqCvW1Bk), then ISTA vs full-size Qwen4 on [YouTube](https://youtu.be/0HGwlbl6jQg), then Glimmer 1.5 vs Inkling 2 Mini on [YouTube](https://youtu.be/sO0aTX7tkT0), then the gauntlet, Glimmer 1.5 against every model on the 3090, on [YouTube](https://youtu.be/xeN7VRYebJw), then how small Glimmer 1.5 can get, at 3-bit and 2-bit, on [YouTube](https://youtu.be/_p8OFn7yxJY), then the 3090 Leaderboard, all 31 models, on [YouTube](https://youtu.be/kdOWuAwqsQM), then Mistral 5 Nano vs Glimmer 1.5, on a Mac Studio, on [YouTube](https://youtu.be/nFJLzTMvVM4).
 
 ## The 3090 Leaderboard
 
@@ -227,7 +227,7 @@ Mine came out at 63,181,504,448 bytes, SHA-256 `8488a198ae70e160af71c7e50c8c87c1
 
 Posts on X called Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) the best local model overall, at the level of Claude Opus 5.5 at low effort. It has 95B parameters, about 7B active per token, so it doesn't fit a 24 GB card at any size: even Unsloth's 2-bit file is 26.8 GB. It ran on the Mac Studio as [Unsloth's UD-Q8_K_XL](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) (58.1 GB), which keeps Mistral's MXFP4 experts and the rest at BF16, a lossless conversion of Mistral's checkpoint.
 
-It ran five tries per problem, like the title fight, so it can be set next to Glimmer 1.5's 60 runs from part eight.
+It ran five tries per problem, like the title fight, so it can be set next to Glimmer 1.5's 60 runs from part eight. Watch it on [YouTube](https://youtu.be/nFJLzTMvVM4).
 
 | | Mistral 5 Nano, full quality (Mac Studio) | Glimmer 1.5, 4-bit (RTX 3090) |
 |---|---|---|
